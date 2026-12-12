@@ -336,7 +336,7 @@
   }
   .kv-row.total { border-top: 2px solid var(--line); border-bottom: none; font-weight: 800; font-size: 15px; padding-top: 12px; margin-top: 4px; }
 
-  /* Kitchen Prep Timer Widget (KoraFocus style!) */
+  /* Kitchen Prep Timer Widget */
   .timer-display {
     font-family: 'IBM Plex Mono', monospace; font-size: 46px; font-weight: 700;
     text-align: center; padding: 22px; background: var(--ink); color: #fff;
@@ -400,21 +400,11 @@
   .pricing-cta.current { background: var(--bg-warm); color: var(--ink-faint); border-color: var(--line); cursor: default; }
   .pricing-cta.current:hover { background: var(--bg-warm); }
 
-  .selar-unlock-bar {
-    max-width: 820px; margin: 36px auto 0; background: var(--card);
-    border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    box-shadow: var(--shadow-sm);
+  .selar-note-bar {
+    max-width: 780px; margin: 32px auto 0; background: var(--teal-tint);
+    border: 1px solid rgba(23,114,109,0.25); border-radius: var(--radius); padding: 16px 22px;
+    text-align: center; font-size: 13.5px; color: var(--teal-dark); font-weight: 600;
   }
-  .selar-unlock-bar p { font-size: 13px; color: var(--ink-dim); }
-  .selar-unlock-bar strong { color: var(--ink); }
-  .unlock-inputs { display: flex; gap: 8px; flex-wrap: wrap; }
-  .unlock-inputs input { width: 210px; padding: 9px 12px; font-size: 13.5px; }
-  .unlock-inputs button {
-    background: var(--ink); color: #fff; border: none; padding: 9px 16px;
-    border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer;
-  }
-  .unlock-inputs button:hover { background: var(--teal-dark); }
 
   /* ===== MODAL ===== */
   .modal-backdrop {
@@ -472,7 +462,7 @@
       <div class="hero-stats">
         <div class="stat-item"><strong>6 Engines</strong><span>Cook &bull; Plan &bull; Cater &bull; Save</span></div>
         <div class="stat-item"><strong>AI + Offline</strong><span>Gemini AI &amp; instant rules</span></div>
-        <div class="stat-item"><strong>MoMo &amp; Card</strong><span>Instant Selar activation</span></div>
+        <div class="stat-item"><strong>Auto-Unlock</strong><span>Direct redirect after Selar payment</span></div>
       </div>
     </div>
 
@@ -502,7 +492,7 @@
   <div class="section-head center">
     <div class="eyebrow">KoraPlan Suite</div>
     <h2>Six powerful engines in one workspace</h2>
-    <p>Built like KoraFocus Studio — clean, fast, and packed with practical tools for home cooks, students, meal-preppers, and commercial caterers.</p>
+    <p>Built clean and fast — packed with practical tools for home cooks, students, meal-preppers, and commercial caterers.</p>
   </div>
   <div class="modules">
     <div class="module-card">
@@ -551,7 +541,7 @@
         <span class="module-status exec">Executive (GHS 500)</span>
       </div>
       <div class="module-name">05. Kitchen Prep &amp; Batch Timer</div>
-      <div class="module-desc">KoraFocus-inspired kitchen execution timer with multi-stage prep tracking, chime alerts, and batch completion logs.</div>
+      <div class="module-desc">Multi-stage kitchen execution timer with quick presets, completion alerts, and batch workflow logs.</div>
       <button class="module-cta" onclick="openStudioTab('timer')">Open Prep Timer &rarr;</button>
     </div>
 
@@ -825,7 +815,7 @@
         <div class="locked-callout">
           <div class="lock-icon">👑</div>
           <h3>KoraPlan Executive Feature</h3>
-          <p>Run multi-stage kitchen prep timers with audio chimes and batch logs—built for busy meal-preppers and commercial kitchens. Unlock on KoraPlan Executive (GHS 500/mo).</p>
+          <p>Run multi-stage kitchen prep timers with alerts and batch logs—built for busy meal-preppers and commercial kitchens. Unlock on KoraPlan Executive (GHS 500/mo).</p>
           <a class="pricing-cta" style="background:var(--purple); color:#fff; border-color:var(--purple); max-width:300px;" href="#pricing">Unlock Executive (GHS 500)</a>
         </div>
       </div>
@@ -877,7 +867,7 @@
   <div class="section-head center">
     <div class="eyebrow">Simple Pricing via Selar</div>
     <h2>Pay securely with Mobile Money or Card</h2>
-    <p>Start free on Starter, or upgrade via Selar to unlock unlimited engines, catering quote calculators, and the KoraPlan Executive suite.</p>
+    <p>Start free on Starter, or upgrade via Selar — you'll be redirected right back here with your plan unlocked automatically.</p>
   </div>
 
   <div class="pricing-grid">
@@ -947,16 +937,8 @@
     </div>
   </div>
 
-  <!-- SELAR ACCESS CODE ACTIVATION -->
-  <div class="selar-unlock-bar">
-    <div>
-      <strong>Already paid on Selar?</strong>
-      <p>Enter the access code from your Selar receipt to unlock your plan immediately.</p>
-    </div>
-    <div class="unlock-inputs">
-      <input type="text" id="accessCodeInput" placeholder="e.g. KP-HOME-250">
-      <button type="button" onclick="activateSelarCode()">Activate Plan</button>
-    </div>
+  <div class="selar-note-bar">
+    ⚡ Instant Access: Complete your payment via Mobile Money or Card on Selar and you will be redirected straight back to KoraPlan with your features automatically unlocked.
   </div>
 </section>
 
@@ -978,23 +960,29 @@
 </footer>
 
 <script>
-  // ===== SELAR PLAN & ACCESS CODE SYSTEM =====
-  // Put these exact codes in your Selar product "Receipt / Thank You Note"!
-  const VALID_CODES = {
-    'KP-HOME-250': 'home',
-    'KORAHOME': 'home',
-    'KP-BIZ-300': 'business',
-    'KORABIZ': 'business',
-    'KP-EXEC-500': 'executive',
-    'KORAEXEC': 'executive'
-  };
-
+  // ===== AUTOMATIC REDIRECT UNLOCK SYSTEM =====
   const TIER_LEVEL = { starter: 0, home: 1, business: 2, executive: 3 };
   let currentTier = localStorage.getItem('koraplan_tier') || 'starter';
   let starterUses = parseInt(sessionStorage.getItem('koraplan_uses') || '0', 10);
   const STARTER_LIMIT = 3;
   let activeGoal = 'dietary';
   let latestGeneratedItem = null;
+
+  // Check if buyer just arrived from Selar redirect (?unlock=home | business | executive)
+  (function handleAutoRedirectUnlock() {
+    const params = new URLSearchParams(window.location.search);
+    const unlockTier = (params.get('unlock') || '').toLowerCase();
+    if (['home', 'business', 'executive'].includes(unlockTier)) {
+      currentTier = unlockTier;
+      localStorage.setItem('koraplan_tier', unlockTier);
+      // Clean the URL bar immediately so ?unlock=... isn't left sitting in the address bar
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+      setTimeout(() => {
+        alert('🎉 Payment confirmed! Your KoraPlan ' + unlockTier.toUpperCase() + ' plan is now unlocked.');
+      }, 250);
+    }
+  })();
 
   function hasTier(required) {
     return (TIER_LEVEL[currentTier] || 0) >= (TIER_LEVEL[required] || 0);
@@ -1066,29 +1054,11 @@
     renderVault();
   }
 
-  function activateSelarCode() {
-    const raw = document.getElementById('accessCodeInput').value.trim().toUpperCase();
-    if (!raw) {
-      alert('Please enter the access code from your Selar receipt.');
-      return;
-    }
-    const matchedTier = VALID_CODES[raw];
-    if (matchedTier) {
-      currentTier = matchedTier;
-      localStorage.setItem('koraplan_tier', matchedTier);
-      applyTierUI();
-      alert('🎉 Success! Your KoraPlan ' + matchedTier.toUpperCase() + ' plan is now active.');
-      document.getElementById('accessCodeInput').value = '';
-    } else {
-      alert('Invalid code. Check your Selar receipt or DM @korabora on Instagram for help.');
-    }
-  }
-
   function handleSelarClick(e, planName) {
     const link = e.currentTarget.getAttribute('href');
     if (link === 'https://selar.com') {
       e.preventDefault();
-      alert('Setup Tip: Replace href="https://selar.com" in index.html with your exact Selar checkout link for ' + planName + '.\n\nTo test unlocking right now, enter KP-HOME-250, KP-BIZ-300, or KP-EXEC-500 in the activation box below!');
+      alert('Setup Tip: Replace href="https://selar.com" in index.html with your exact Selar checkout link for ' + planName + '.\n\nSet that Selar product to redirect buyers to:\n• Home: https://faith728.github.io/koraplan/?unlock=home\n• Business: https://faith728.github.io/koraplan/?unlock=business\n• Executive: https://faith728.github.io/koraplan/?unlock=executive');
     }
   }
 
@@ -1255,7 +1225,6 @@ Imported breakfast cereal`;
       ? `Scale by ${document.getElementById('scaleMultiplier').value}x`
       : (activeGoal === 'dietary' ? document.getElementById('dietarySelect').value : document.getElementById('healthierSelect').value);
 
-    // Check if Gemini AI is connected
     const aiText = await callGemini(`Rewrite this recipe for goal: ${goalDetail}. Keep it concise with bulleted ingredient swaps and numbered steps:\n\n${raw}`);
     btn.disabled = false;
     btn.textContent = 'Rewrite Recipe Now';
@@ -1280,7 +1249,6 @@ Imported breakfast cereal`;
       return;
     }
 
-    // Built-in offline smart engine
     let modeLabel = '';
     let swaps = [];
     let steps = [];
