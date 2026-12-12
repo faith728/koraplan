@@ -4,1672 +4,1081 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="WXQgc_L6qR3iD4Y_-zJhdrlyY4TcXi1mKblhNUzvP_w" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KoraPlan — Smart Kitchen, Meal Planning & Catering OS by Kora Bora</title>
+<title>KoraPlan Studio — Smart Kitchen, Meal Planning & Catering OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF8F4;
-    --bg-warm: #F2EDE2;
-    --card: #FFFFFF;
-    --ink: #13212E;
-    --ink-dim: #506172;
-    --ink-faint: #8796A4;
-    --line: #E2DCC7;
-    --teal: #17726D;
-    --teal-dark: #0F4F4B;
-    --teal-tint: #E1F2F0;
-    --amber: #D9821E;
-    --amber-tint: #FDF1DF;
-    --purple: #6D3DF2;
-    --purple-tint: #EFE9FE;
-    --coral: #D1493B;
-    --coral-tint: #FDECEB;
-    --green: #1B7A48;
-    --green-tint: #E4F5EC;
+    --bg: #0D1418;
+    --bg-elevated: #131D23;
+    --card: #18252D;
+    --card-hover: #1E2E38;
+    --line: #263844;
+    --ink: #F2F7F9;
+    --ink-dim: #9BB0BD;
+    --ink-faint: #647B8A;
+    --teal: #1FB6AA;
+    --teal-dark: #148279;
+    --teal-tint: rgba(31, 182, 170, 0.14);
+    --amber: #F59E0B;
+    --amber-tint: rgba(245, 158, 11, 0.14);
+    --purple: #8B5CF6;
+    --purple-tint: rgba(139, 92, 246, 0.16);
+    --coral: #F43F5E;
+    --coral-tint: rgba(244, 63, 94, 0.14);
+    --green: #10B981;
+    --green-tint: rgba(16, 185, 129, 0.14);
     --radius: 14px;
-    --shadow-sm: 0 4px 16px -4px rgba(19, 33, 46, 0.08);
-    --shadow-lg: 0 24px 54px -18px rgba(19, 33, 46, 0.18);
+    --shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--ink);
     font-family: 'Plus Jakarta Sans', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
-
   .display { font-family: 'Sora', sans-serif; }
   .mono { font-family: 'IBM Plex Mono', monospace; }
-  a { color: var(--teal); text-decoration: none; }
 
-  /* ===== HEADER ===== */
-  header {
+  /* ===== TOP APP BAR (KORAFOCUS STYLE) ===== */
+  .app-topbar {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(250, 248, 244, 0.9);
-    backdrop-filter: blur(12px);
+    background: rgba(13, 20, 24, 0.92);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .header-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 24px; max-width: 1180px; margin: 0 auto; gap: 14px;
+  .brand-cluster { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    display: flex; align-items: center; gap: 9px;
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 18px; color: var(--ink);
+    cursor: pointer;
   }
-  .logo-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .logo {
-    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 21px;
-    letter-spacing: -0.025em; display: flex; align-items: center; gap: 9px; color: var(--ink);
+  .brand-icon {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--teal), #0D9488);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    box-shadow: 0 4px 14px rgba(31, 182, 170, 0.35);
   }
-  .logo-mark {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--teal), #26A69A);
-    color: #fff; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 17px; box-shadow: 0 4px 12px rgba(23, 114, 109, 0.3);
-  }
-  .logo span.accent { color: var(--teal); }
-  .byline {
-    font-size: 11.5px; font-weight: 700; color: var(--ink-dim);
-    background: var(--bg-warm); padding: 3px 10px; border-radius: 20px; border: 1px solid var(--line);
-  }
-  .plan-pill {
-    font-size: 11.5px; font-weight: 800; color: var(--teal-dark); background: var(--teal-tint);
-    padding: 4px 12px; border-radius: 20px; cursor: pointer; border: 1px solid rgba(23,114,109,0.25);
-  }
-  .plan-pill.exec {
-    background: var(--purple-tint); color: var(--purple); border-color: rgba(109,61,242,0.3);
-  }
-  nav { display: flex; align-items: center; gap: 18px; }
-  nav a { font-size: 14px; font-weight: 600; color: var(--ink-dim); transition: color .15s; }
-  nav a:hover { color: var(--ink); }
-  .nav-btn-ai {
-    background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
-    padding: 7px 13px; border-radius: 20px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
-  }
-  .nav-btn-ai:hover { border-color: var(--teal); color: var(--teal-dark); }
-  .nav-btn-ai.connected { border-color: var(--green); background: var(--green-tint); color: var(--green); }
-  .nav-cta {
-    background: var(--teal); color: #fff !important; padding: 8px 18px; border-radius: 24px;
-    font-weight: 700; font-size: 13.5px; transition: transform .15s, background .15s;
-    box-shadow: 0 4px 12px rgba(23, 114, 109, 0.25);
-  }
-  .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
-  @media (max-width: 880px) {
-    nav a:not(.nav-cta) { display: none; }
+  .brand-logo span { color: var(--teal); }
+  .brand-sub {
+    font-size: 11px; font-weight: 700; color: var(--ink-dim);
+    background: var(--card); border: 1px solid var(--line);
+    padding: 3px 9px; border-radius: 20px;
   }
 
-  /* ===== HERO ===== */
-  .hero {
-    padding: 72px 24px 80px;
-    background: radial-gradient(circle at 85% 15%, rgba(23,114,109,0.09), transparent 45%),
-                radial-gradient(circle at 12% 85%, rgba(109,61,242,0.07), transparent 45%);
+  .app-nav-tabs {
+    display: flex; gap: 6px; background: var(--bg-elevated);
+    padding: 5px; border-radius: 12px; border: 1px solid var(--line);
+    overflow-x: auto;
   }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
-    max-width: 1180px; margin: 0 auto;
+  .nav-tab {
+    background: transparent; border: none; color: var(--ink-dim);
+    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 12.5px;
+    padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 6px; transition: all .15s;
   }
-  @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 44px 20px 54px; } }
-  .eyebrow-pill {
-    display: inline-flex; align-items: center; gap: 8px; background: var(--amber-tint); color: #8A4F08;
-    font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 24px; margin-bottom: 18px;
-    border: 1px solid rgba(217,130,30,0.28);
-  }
-  .eyebrow-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
-  h1.title {
-    font-family: 'Sora', sans-serif;
-    font-size: clamp(34px, 4.6vw, 52px); font-weight: 800; line-height: 1.09; letter-spacing: -0.025em;
-    margin-bottom: 18px;
-  }
-  h1.title .accent { color: var(--teal); }
-  .hero-sub { font-size: 16.5px; color: var(--ink-dim); max-width: 520px; margin-bottom: 28px; }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn-primary, .btn-secondary {
-    padding: 14px 24px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px; transition: all .15s ease;
-  }
-  .btn-primary {
-    background: var(--teal); color: #fff; border: none;
-    box-shadow: 0 10px 24px -8px rgba(23, 114, 109, 0.5);
-  }
-  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
-  .btn-secondary { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
-  .btn-secondary:hover { border-color: var(--teal); color: var(--teal-dark); }
+  .nav-tab:hover { color: var(--ink); background: var(--card); }
+  .nav-tab.active { background: var(--teal); color: #061A18; }
 
-  .hero-stats {
-    display: flex; gap: 28px; margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line);
-    flex-wrap: wrap;
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .tier-badge {
+    font-size: 11.5px; font-weight: 800; padding: 5px 11px; border-radius: 20px;
+    background: var(--teal-tint); color: var(--teal); border: 1px solid rgba(31,182,170,0.3);
+    cursor: pointer; white-space: nowrap;
   }
-  .stat-item strong { display: block; font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 800; color: var(--ink); }
-  .stat-item span { font-size: 12.5px; color: var(--ink-dim); }
+  .tier-badge.exec { background: var(--purple-tint); color: #C4B5FD; border-color: rgba(139,92,246,0.4); }
+  .upgrade-pill-btn {
+    background: linear-gradient(135deg, var(--amber), #D97706);
+    color: #1A1002; border: none; font-weight: 800; font-size: 12px;
+    padding: 7px 14px; border-radius: 20px; cursor: pointer; white-space: nowrap;
+  }
+  .profile-btn {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--card);
+    border: 1px solid var(--line); color: var(--ink); font-weight: 800; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
 
-  /* Hero Preview Card */
-  .hero-visual { position: relative; display: flex; justify-content: center; }
-  .mock-stack { position: relative; width: 100%; max-width: 380px; }
-  .mock-card-back {
-    position: absolute; top: 18px; right: -14px; width: 100%; height: 100%;
-    background: var(--teal-tint); border: 1px solid rgba(23,114,109,0.25);
-    border-radius: var(--radius); transform: rotate(3deg); z-index: 1;
+  /* ===== MAIN WORKSPACE LAYOUT ===== */
+  .workspace-shell {
+    max-width: 1380px; width: 100%; margin: 0 auto; padding: 20px;
+    display: grid; grid-template-columns: 1fr 370px; gap: 20px; flex-grow: 1;
   }
-  .mock-card {
-    position: relative; z-index: 2;
+  @media (max-width: 1060px) {
+    .workspace-shell { grid-template-columns: 1fr; }
+  }
+
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  .panel-card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    box-shadow: var(--shadow-lg); padding: 24px; transform: rotate(-1.5deg);
+    padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
   }
-  .mock-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .mock-brand { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink-faint); text-transform: uppercase; }
-  .mock-badge { background: var(--green-tint); color: var(--green); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
-  .mock-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 14px; }
-  .mock-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; }
-  .mock-row.old { background: var(--coral-tint); color: var(--coral); text-decoration: line-through; }
-  .mock-row.new { background: var(--green-tint); color: var(--green); font-weight: 600; }
-  .mock-foot {
-    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--bg-warm);
-    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-dim); font-weight: 700;
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px; flex-wrap: wrap;
   }
+  .panel-title {
+    font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pill-tag {
+    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .pill-tag.free { background: var(--green-tint); color: var(--green); }
+  .pill-tag.home { background: var(--teal-tint); color: var(--teal); }
+  .pill-tag.biz { background: var(--amber-tint); color: var(--amber); }
+  .pill-tag.exec { background: var(--purple-tint); color: #C4B5FD; }
 
-  /* ===== SECTION HEADERS ===== */
-  .section { padding: 76px 24px; }
-  .section-head { max-width: 640px; margin-bottom: 42px; }
-  .section-head.center { margin: 0 auto 42px; text-align: center; }
-  .eyebrow {
-    font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--teal);
-    text-transform: uppercase; margin-bottom: 8px;
+  /* ===== HERO FLIGHT/COOK DECK (KORAFOCUS TOP CARD) ===== */
+  .prep-deck {
+    background: radial-gradient(circle at top right, rgba(31, 182, 170, 0.16), transparent 55%),
+                linear-gradient(145deg, #16242C, #10191F);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
   }
-  .section-head h2 {
-    font-family: 'Sora', sans-serif; font-size: clamp(26px, 3.5vw, 34px);
-    font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+  .deck-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mission-bar {
+    background: rgba(13, 20, 24, 0.7); border: 1px solid var(--line);
+    border-radius: 11px; padding: 10px 14px; display: flex; align-items: center;
+    justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
   }
-  .section-head p { color: var(--ink-dim); margin-top: 10px; font-size: 15.5px; }
+  .timer-hero {
+    display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center;
+  }
+  @media (max-width: 680px) { .timer-hero { grid-template-columns: 1fr; } }
+  .clock-box {
+    background: #0A1014; border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; text-align: center;
+  }
+  .clock-digits {
+    font-family: 'IBM Plex Mono', monospace; font-size: 42px; font-weight: 700;
+    color: var(--teal); letter-spacing: 2px;
+  }
+  .clock-controls { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
 
-  /* ===== MODULE CARDS ===== */
-  .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1180px; margin: 0 auto; }
-  @media (max-width: 920px) { .modules { grid-template-columns: 1fr; } }
-  .module-card {
-    background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
-    padding: 26px; display: flex; flex-direction: column; gap: 12px;
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    box-shadow: var(--shadow-sm);
-  }
-  .module-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--teal); }
-  .module-top { display: flex; align-items: center; justify-content: space-between; }
-  .module-icon {
-    width: 42px; height: 42px; border-radius: 10px; background: var(--teal-tint);
-    color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 20px;
-  }
-  .module-status { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
-  .module-status.free { background: var(--green-tint); color: var(--green); }
-  .module-status.home { background: var(--teal-tint); color: var(--teal-dark); }
-  .module-status.biz { background: var(--amber-tint); color: #8A4F08; }
-  .module-status.exec { background: var(--purple-tint); color: var(--purple); }
-  .module-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 18px; }
-  .module-desc { color: var(--ink-dim); font-size: 14px; flex-grow: 1; }
-  .module-cta {
-    font-size: 13.5px; font-weight: 700; color: var(--teal-dark); background: var(--teal-tint); border: none;
-    text-align: center; padding: 11px; border-radius: 10px; cursor: pointer; transition: all .15s ease;
-  }
-  .module-cta:hover { background: var(--teal); color: #fff; }
-
-  /* ===== INTERACTIVE STUDIO WORKSPACE ===== */
-  .studio-section {
-    background: var(--bg-warm);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .studio-tabs {
-    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
-    max-width: 1140px; margin: 0 auto 30px; background: var(--card);
-    padding: 8px; border-radius: 14px; border: 1.5px solid var(--line); box-shadow: var(--shadow-sm);
-  }
-  .studio-tab {
-    flex: 1; min-width: 155px; padding: 11px 12px; border-radius: 10px; border: none;
-    background: transparent; color: var(--ink-dim); font-family: 'Sora', sans-serif;
-    font-weight: 700; font-size: 12.5px; cursor: pointer; transition: all .15s;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
-  .studio-tab.active {
-    background: var(--teal); color: #fff; box-shadow: 0 4px 12px rgba(23, 114, 109, 0.25);
-  }
-  .studio-tab:hover:not(.active) { background: var(--bg-warm); color: var(--ink); }
-
-  .studio-panel { display: none; max-width: 1180px; margin: 0 auto; }
-  .studio-panel.active { display: block; }
-
-  .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-  @media (max-width: 920px) { .demo-grid { grid-template-columns: 1fr; } }
-
-  .control-box {
-    background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
-    padding: 26px; box-shadow: var(--shadow-sm);
-  }
-  .field-group { margin-bottom: 16px; }
-  .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 520px) { .field-row-2 { grid-template-columns: 1fr; } }
+  /* ===== FORM CONTROLS ===== */
   .field-label {
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-dim);
-    margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
-    text-transform: uppercase;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: var(--ink-dim);
+    text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between;
   }
-  .sample-link {
-    font-size: 11.5px; color: var(--teal); font-weight: 700; text-transform: none;
-    cursor: pointer; background: none; border: none; text-decoration: underline;
+  input[type=text], input[type=number], select, textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; padding: 10px 12px;
+    border-radius: 10px; transition: border-color .15s;
   }
-  textarea, select, input[type=number], input[type=text] {
-    width: 100%; background: var(--bg); border: 1.5px solid var(--line); color: var(--ink);
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; padding: 11px 13px;
-    border-radius: 10px; resize: vertical; transition: border-color .15s, background .15s;
-  }
-  textarea:focus, select:focus, input:focus { outline: none; border-color: var(--teal); background: #fff; }
-  textarea { min-height: 135px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); }
+  textarea { min-height: 115px; resize: vertical; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
-  .goal-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .goal-btn {
-    flex: 1; min-width: 110px; font-size: 12.5px; font-weight: 700; padding: 10px 8px;
-    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink-dim);
-    cursor: pointer; border-radius: 10px; transition: all .15s ease; text-align: center;
+  .btn {
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; transition: all .15s;
   }
-  .goal-btn.active { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-tint); }
-  .goal-btn:hover:not(.active) { border-color: var(--ink-dim); color: var(--ink); }
+  .btn-teal { background: var(--teal); color: #051B19; }
+  .btn-teal:hover { background: #28D1C3; }
+  .btn-ghost { background: var(--bg-elevated); color: var(--ink); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-amber { background: var(--amber); color: #190F01; }
 
-  .run-btn {
-    width: 100%; font-size: 15px; font-weight: 700; padding: 14px; background: var(--teal); color: #fff;
-    border: none; border-radius: 10px; cursor: pointer; transition: all .15s ease;
-    box-shadow: 0 8px 20px -6px rgba(23, 114, 109, 0.45);
+  /* ===== OUTPUT RESULT CARDS ===== */
+  .result-box {
+    background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; margin-top: 14px;
   }
-  .run-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
-  .run-btn:disabled { background: var(--line); color: var(--ink-faint); box-shadow: none; cursor: not-allowed; }
-  .error-msg { color: var(--coral); font-size: 13px; margin-top: 10px; font-weight: 600; }
-
-  /* Output Ticket */
-  .ticket-wrap { min-height: 360px; display: flex; align-items: flex-start; justify-content: center; }
-  .ticket-placeholder {
-    color: var(--ink-faint); font-size: 14.5px; text-align: center; padding: 68px 26px;
-    border: 2px dashed var(--line); border-radius: var(--radius); width: 100%; background: var(--card);
-  }
-  .ticket-placeholder span { display: block; font-size: 32px; margin-bottom: 10px; }
-  .ticket {
-    background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); width: 100%;
-    padding: 24px; box-shadow: var(--shadow-lg); animation: fadeUp .25s ease;
-  }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .ticket-head {
-    border-bottom: 1px solid var(--bg-warm); padding-bottom: 14px; margin-bottom: 14px;
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-  }
-  .ticket-head .tk-brand { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--teal); text-transform: uppercase; }
-  .ticket-head .tk-title { font-family: 'Sora', sans-serif; font-size: 18.5px; font-weight: 800; margin-top: 3px; }
-  .ticket-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .copy-btn {
-    background: var(--bg-warm); border: 1px solid var(--line); color: var(--ink);
-    font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
-  }
-  .copy-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
-  .ticket-note {
-    font-size: 13px; color: #7B4B0A; background: var(--amber-tint);
-    padding: 11px 14px; margin-bottom: 14px; border-radius: 10px; font-weight: 500;
-  }
-  .ticket-section-title {
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-dim);
-    margin: 14px 0 8px; text-transform: uppercase;
-  }
-  .ticket-ing {
+  .swap-row {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 8px 10px; font-size: 13.5px; border-radius: 8px; background: var(--bg); margin-bottom: 6px;
+    padding: 8px 10px; border-radius: 8px; background: var(--card); margin-bottom: 6px; font-size: 13px;
   }
-  .ticket-ing .old { color: var(--coral); text-decoration: line-through; }
-  .ticket-ing .new { color: var(--green); font-weight: 700; text-align: right; }
-  .ticket-step { font-size: 13.5px; padding: 7px 0; border-top: 1px solid var(--bg-warm); }
-  .ticket-step:first-of-type { border-top: none; }
+  .swap-old { color: var(--coral); text-decoration: line-through; }
+  .swap-new { color: var(--green); font-weight: 700; text-align: right; }
 
-  /* Catering Breakdown Box */
-  .price-hero-box {
-    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-    color: #fff; padding: 20px; border-radius: 12px; margin-bottom: 16px;
-    display: flex; justify-content: space-between; align-items: center;
+  /* ===== LIVE KITCHEN ROOMS (KORAFOCUS STUDY ROOMS EQUIVALENT) ===== */
+  .rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 720px) { .rooms-grid { grid-template-columns: 1fr; } }
+  .room-card {
+    background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
   }
-  .price-hero-box .lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
-  .price-hero-box .val { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 800; }
-  .kv-row {
-    display: flex; justify-content: space-between; padding: 8px 0;
-    border-bottom: 1px solid var(--bg-warm); font-size: 13.5px;
-  }
-  .kv-row.total { border-top: 2px solid var(--line); border-bottom: none; font-weight: 800; font-size: 15px; padding-top: 12px; margin-top: 4px; }
+  .room-card.joined { border-color: var(--teal); background: rgba(31, 182, 170, 0.08); }
 
-  /* Kitchen Prep Timer Widget */
-  .timer-display {
-    font-family: 'IBM Plex Mono', monospace; font-size: 46px; font-weight: 700;
-    text-align: center; padding: 22px; background: var(--ink); color: #fff;
-    border-radius: 14px; margin-bottom: 16px; letter-spacing: 2px;
+  /* ===== LOCKED OVERLAY CARD ===== */
+  .locked-box {
+    background: var(--bg-elevated); border: 1.5px dashed var(--line); border-radius: 12px;
+    padding: 28px 20px; text-align: center;
   }
-  .timer-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+  .locked-box h4 { font-family: 'Sora', sans-serif; font-size: 16px; margin: 8px 0 6px; }
+  .locked-box p { font-size: 13px; color: var(--ink-dim); margin-bottom: 14px; }
 
-  /* Locked Callout */
-  .locked-callout {
-    background: var(--card); border: 2px dashed var(--line); border-radius: var(--radius);
-    padding: 40px 26px; text-align: center;
+  /* ===== RIGHT SIDEBAR: KORA AI CHEF CO-PILOT & NOTEBOOK ===== */
+  .sidebar-col { display: flex; flex-direction: column; gap: 18px; }
+  .ai-chat-feed {
+    height: 290px; overflow-y: auto; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 10px;
   }
-  .locked-callout .lock-icon { font-size: 32px; margin-bottom: 10px; }
-  .locked-callout h3 { font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-  .locked-callout p { color: var(--ink-dim); font-size: 14px; margin-bottom: 20px; max-width: 380px; margin-left: auto; margin-right: auto; }
+  .chat-msg {
+    padding: 9px 12px; border-radius: 10px; font-size: 13px; max-width: 92%; white-space: pre-wrap;
+  }
+  .chat-msg.ai { background: var(--card); border: 1px solid var(--line); align-self: flex-start; }
+  .chat-msg.user { background: var(--teal-tint); border: 1px solid rgba(31,182,170,0.35); align-self: flex-end; color: var(--ink); }
+  .attach-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chip-btn {
+    font-size: 11px; font-weight: 700; background: var(--bg-elevated); color: var(--ink-dim);
+    border: 1px solid var(--line); padding: 4px 9px; border-radius: 16px; cursor: pointer;
+  }
+  .chip-btn:hover { border-color: var(--teal); color: var(--teal); }
 
-  /* ===== 4-COLUMN SELAR PRICING ===== */
-  .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 1180px; margin: 0 auto; }
-  @media (max-width: 1080px) { .pricing-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 620px) { .pricing-grid { grid-template-columns: 1fr; } }
-
-  .pricing-card {
-    background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
-    padding: 26px 22px; display: flex; flex-direction: column; gap: 14px; position: relative;
-    box-shadow: var(--shadow-sm);
-  }
-  .pricing-card.featured {
-    border: 2px solid var(--teal);
-    box-shadow: 0 22px 44px -20px rgba(23, 114, 109, 0.35);
-  }
-  .pricing-card.executive {
-    border: 2px solid var(--purple);
-    background: linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 35%);
-    box-shadow: 0 22px 44px -20px rgba(109, 61, 242, 0.28);
-  }
-  .pricing-flag {
-    position: absolute; top: -12px; left: 22px; background: var(--teal); color: #fff; font-size: 10.5px;
-    font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 11px; border-radius: 20px;
-  }
-  .pricing-card.executive .pricing-flag { background: var(--purple); }
-  .pricing-name { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 17.5px; }
-  .pricing-price { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 31px; color: var(--ink); }
-  .pricing-price .per { font-size: 13px; font-weight: 600; color: var(--ink-dim); }
-  .pricing-tagline { font-size: 13px; color: var(--ink-dim); margin-top: -6px; }
-  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 9px; flex-grow: 1; margin: 4px 0; }
-  .pricing-features li { font-size: 13px; display: flex; gap: 8px; align-items: flex-start; color: var(--ink); }
-  .pricing-features li.locked { color: var(--ink-faint); }
-  .pf-icon { flex-shrink: 0; font-weight: 800; color: var(--teal); }
-  .pricing-card.executive .pf-icon { color: var(--purple); }
-  .pricing-features li.locked .pf-icon { color: var(--ink-faint); }
-  .pricing-cta {
-    width: 100%; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
-    border: 1.5px solid var(--teal); background: transparent; color: var(--teal-dark);
-    transition: all .15s ease; text-align: center; display: inline-block;
-  }
-  .pricing-card.featured .pricing-cta { background: var(--teal); color: #fff; border-color: var(--teal); }
-  .pricing-card.executive .pricing-cta { background: var(--purple); color: #fff; border-color: var(--purple); }
-  .pricing-cta:hover { background: var(--teal-tint); }
-  .pricing-card.featured .pricing-cta:hover { background: var(--teal-dark); }
-  .pricing-card.executive .pricing-cta:hover { background: #5628D6; }
-  .pricing-cta.current { background: var(--bg-warm); color: var(--ink-faint); border-color: var(--line); cursor: default; }
-  .pricing-cta.current:hover { background: var(--bg-warm); }
-
-  .selar-note-bar {
-    max-width: 780px; margin: 32px auto 0; background: var(--teal-tint);
-    border: 1px solid rgba(23,114,109,0.25); border-radius: var(--radius); padding: 16px 22px;
-    text-align: center; font-size: 13.5px; color: var(--teal-dark); font-weight: 600;
-  }
-
-  /* ===== MODAL ===== */
+  /* ===== MODALS (UPGRADE / PROFILE / API KEY) ===== */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(19, 33, 46, 0.55); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+    position: fixed; inset: 0; background: rgba(6, 10, 13, 0.78); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
-  .modal-box {
-    background: var(--card); border-radius: var(--radius); max-width: 450px; width: 100%;
-    padding: 28px; box-shadow: var(--shadow-lg); border: 1px solid var(--line);
+  .modal-panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    max-width: 960px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 26px;
+    box-shadow: var(--shadow);
   }
-  .modal-box h3 { font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-  .modal-box p { font-size: 13.5px; color: var(--ink-dim); margin-bottom: 16px; }
-  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
-
-  footer {
-    padding: 44px 24px; text-align: center; font-size: 13.5px; color: var(--ink-dim);
-    border-top: 1px solid var(--line); background: var(--card);
+  .modal-panel.narrow { max-width: 460px; }
+  .plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  @media (max-width: 880px) { .plans-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .plans-grid { grid-template-columns: 1fr; } }
+  .plan-box {
+    background: var(--bg-elevated); border: 1.5px solid var(--line); border-radius: 13px;
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
   }
-  footer strong { color: var(--ink); }
+  .plan-box.pop { border-color: var(--teal); }
+  .plan-box.vip { border-color: var(--purple); background: linear-gradient(180deg, rgba(139,92,246,0.12), var(--bg-elevated)); }
+  .plan-box ul { list-style: none; font-size: 12.5px; color: var(--ink-dim); display: flex; flex-direction: column; gap: 7px; flex-grow: 1; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="logo-group">
-      <a href="#" class="logo">
-        <span class="logo-mark">🍲</span>
-        Kora<span class="accent">Plan</span>
-      </a>
-      <span class="byline">by Kora Bora</span>
-      <span class="plan-pill" id="planPill" onclick="document.getElementById('pricing').scrollIntoView()">Starter Plan</span>
+<!-- ===== TOP APP NAVIGATION ===== -->
+<header class="app-topbar">
+  <div class="brand-cluster">
+    <div class="brand-logo" onclick="switchView('studio')">
+      <div class="brand-icon">🍲</div>
+      Kora<span>Plan</span>
     </div>
-    <nav>
-      <a href="#modules">6 Engines</a>
-      <a href="#studio">Live Studio</a>
-      <a href="#pricing">Selar Plans</a>
-      <button class="nav-btn-ai" id="navAiBtn" onclick="openApiModal()">🔑 <span id="apiStatusLabel">Connect AI</span></button>
-      <a class="nav-cta" href="#pricing">Upgrade</a>
-    </nav>
+    <span class="brand-sub">Culinary &amp; Catering OS</span>
+  </div>
+
+  <div class="app-nav-tabs">
+    <button class="nav-tab active" id="nav-studio" onclick="switchView('studio')">🍳 Kitchen Studio</button>
+    <button class="nav-tab" id="nav-planner" onclick="switchView('planner')">📅 7-Day Meal Plan</button>
+    <button class="nav-tab" id="nav-catering" onclick="switchView('catering')">🍱 Caterer Pricing</button>
+    <button class="nav-tab" id="nav-rooms" onclick="switchView('rooms')">🌍 Live Kitchens (<span id="liveCount">142</span>)</button>
+  </div>
+
+  <div class="top-actions">
+    <span class="tier-badge" id="tierBadge" onclick="openModal('upgradeModal')">Starter Plan</span>
+    <button class="upgrade-pill-btn" onclick="openModal('upgradeModal')">⚡ Upgrade</button>
+    <button class="profile-btn" id="profileAvatarBtn" onclick="openModal('profileModal')" title="Chef Profile & Settings">C</button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow-pill"><span class="dot"></span> 6 Smart Kitchen, Meal-Prep &amp; Catering Engines</div>
-      <h1 class="title">Plan meals, price plates, and <span class="accent">master your kitchen</span>.</h1>
-      <p class="hero-sub">KoraPlan is the complete culinary and food-business operating system by Kora Bora — combining AI recipe rewrites, 7-day meal planners, grocery savers, catering quotes, and live kitchen prep timers.</p>
-      <div class="hero-ctas">
-        <button class="btn-primary" onclick="openStudioTab('recipe')">Launch KoraPlan Studio &rarr;</button>
-        <button class="btn-secondary" onclick="document.getElementById('pricing').scrollIntoView()">View Selar Plans</button>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item"><strong>6 Engines</strong><span>Cook &bull; Plan &bull; Cater &bull; Save</span></div>
-        <div class="stat-item"><strong>AI + Offline</strong><span>Gemini AI &amp; instant rules</span></div>
-        <div class="stat-item"><strong>Auto-Unlock</strong><span>Direct redirect after Selar payment</span></div>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="mock-stack">
-        <div class="mock-card-back"></div>
-        <div class="mock-card">
-          <div class="mock-head">
-            <span class="mock-brand">KoraPlan Studio</span>
-            <span class="mock-badge">AI Optimized</span>
-          </div>
-          <div class="mock-title">Weekend Event Jollof &amp; Grill (50 Plates)</div>
-          <div class="mock-row old"><span>Imported cream &amp; beef cuts</span><span>High Cost</span></div>
-          <div class="mock-row new"><span>Spiced mushrooms &amp; coconut reduction</span><span>-32% Cost</span></div>
-          <div class="mock-row new"><span>Client Quote: GHS 42.50 / plate</span><span>+35% Margin</span></div>
-          <div class="mock-foot">
-            <span>Saved to KoraPlan Vault</span>
-            <span>Ready in 45 mins</span>
-          </div>
+<!-- ===== MAIN WORKSPACE ===== -->
+<div class="workspace-shell">
+  <!-- LEFT / MAIN COLUMN -->
+  <div>
+    <!-- TOP PREP FLIGHT DECK (ALWAYS VISIBLE LIKE KORAFOCUS FLIGHT TIMER) -->
+    <div class="prep-deck">
+      <div class="deck-top">
+        <div>
+          <span class="pill-tag free" id="activeRoomBanner">🏠 Solo Kitchen Station</span>
+          <h2 class="display" style="font-size:19px; margin-top:6px;">Active Prep &amp; Batch Execution</h2>
+        </div>
+        <div style="display:flex; gap:14px; font-size:12.5px; color:var(--ink-dim);">
+          <span>⏱️ <strong id="todayMins" style="color:var(--ink);">0</strong> mins prepped</span>
+          <span>🔥 <strong id="todaySessions" style="color:var(--teal);">0 / 4</strong> batches</span>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="section" id="modules">
-  <div class="section-head center">
-    <div class="eyebrow">KoraPlan Suite</div>
-    <h2>Six powerful engines in one workspace</h2>
-    <p>Built clean and fast — packed with practical tools for home cooks, students, meal-preppers, and commercial caterers.</p>
-  </div>
-  <div class="modules">
-    <div class="module-card">
-      <div class="module-top">
-        <div class="module-icon">🥗</div>
-        <span class="module-status free">Starter Free</span>
-      </div>
-      <div class="module-name">01. Recipe Rewriter Engine</div>
-      <div class="module-desc">Transform any recipe for vegan, halal, keto, gluten-free, lower-calorie, or custom batch scaling with line-by-line ingredient swaps.</div>
-      <button class="module-cta" onclick="openStudioTab('recipe')">Open Rewriter &rarr;</button>
-    </div>
-
-    <div class="module-card">
-      <div class="module-top">
-        <div class="module-icon">🛒</div>
-        <span class="module-status home">Home Cook (GHS 250)</span>
-      </div>
-      <div class="module-name">02. Grocery Price Optimizer</div>
-      <div class="module-desc">Audit your shopping list against your weekly Cedi budget and swap expensive imported items for smart local market equivalents.</div>
-      <button class="module-cta" onclick="openStudioTab('grocery')">Open Optimizer &rarr;</button>
-    </div>
-
-    <div class="module-card">
-      <div class="module-top">
-        <div class="module-icon">📅</div>
-        <span class="module-status home">Home Cook (GHS 250)</span>
-      </div>
-      <div class="module-name">03. 7-Day Meal &amp; Macro Planner</div>
-      <div class="module-desc">Generate a structured weekly breakfast, lunch, and dinner plan tailored to your budget, fitness goal, and Ghanaian or global dishes.</div>
-      <button class="module-cta" onclick="openStudioTab('planner')">Open Meal Planner &rarr;</button>
-    </div>
-
-    <div class="module-card">
-      <div class="module-top">
-        <div class="module-icon">🍱</div>
-        <span class="module-status biz">Food Business (GHS 300)</span>
-      </div>
-      <div class="module-name">04. Micro-Caterer Pricing Engine</div>
-      <div class="module-desc">Calculate food cost, packaging, fuel, prep labor, and profit margin to generate accurate WhatsApp quotes for events and orders.</div>
-      <button class="module-cta" onclick="openStudioTab('cater')">Open Pricing Engine &rarr;</button>
-    </div>
-
-    <div class="module-card">
-      <div class="module-top">
-        <div class="module-icon">⏱️</div>
-        <span class="module-status exec">Executive (GHS 500)</span>
-      </div>
-      <div class="module-name">05. Kitchen Prep &amp; Batch Timer</div>
-      <div class="module-desc">Multi-stage kitchen execution timer with quick presets, completion alerts, and batch workflow logs.</div>
-      <button class="module-cta" onclick="openStudioTab('timer')">Open Prep Timer &rarr;</button>
-    </div>
-
-    <div class="module-card">
-      <div class="module-top">
-        <div class="module-icon">🗄️</div>
-        <span class="module-status exec">Executive (GHS 500)</span>
-      </div>
-      <div class="module-name">06. Saved Vault &amp; AI Strategist</div>
-      <div class="module-desc">Save unlimited rewritten recipes, catering quotes, and menus to your personal KoraPlan Vault with instant copy and export.</div>
-      <button class="module-cta" onclick="openStudioTab('vault')">Open Saved Vault &rarr;</button>
-    </div>
-  </div>
-</section>
-
-<!-- ===== INTERACTIVE STUDIO ===== -->
-<section class="section studio-section" id="studio">
-  <div class="section-head center">
-    <div class="eyebrow">KoraPlan Interactive Studio</div>
-    <h2>Run all six engines live</h2>
-    <p>Connect your free Gemini API key for deep custom AI responses, or run immediately with KoraPlan's built-in offline culinary engine.</p>
-  </div>
-
-  <div class="studio-tabs">
-    <button class="studio-tab active" id="tab-recipe" onclick="switchStudioTab('recipe')">🥗 Rewriter</button>
-    <button class="studio-tab" id="tab-grocery" onclick="switchStudioTab('grocery')">🛒 Groceries</button>
-    <button class="studio-tab" id="tab-planner" onclick="switchStudioTab('planner')">📅 Meal Plan</button>
-    <button class="studio-tab" id="tab-cater" onclick="switchStudioTab('cater')">🍱 Catering</button>
-    <button class="studio-tab" id="tab-timer" onclick="switchStudioTab('timer')">⏱️ Prep Timer</button>
-    <button class="studio-tab" id="tab-vault" onclick="switchStudioTab('vault')">🗄️ Saved Vault (<span id="vaultCount">0</span>)</button>
-  </div>
-
-  <!-- PANEL 1: RECIPE REWRITER -->
-  <div class="studio-panel active" id="panel-recipe">
-    <div class="demo-grid">
-      <div class="control-box">
-        <div class="field-group">
-          <label class="field-label">
-            <span>1. Paste your recipe</span>
-            <button type="button" class="sample-link" onclick="fillSampleRecipe()">Load sample recipe</button>
-          </label>
-          <textarea id="recipeInput" placeholder="Paste any recipe with ingredients and steps..."></textarea>
+      <div class="mission-bar">
+        <div style="font-size:13px;">
+          <span style="color:var(--ink-faint); font-weight:700;">CURRENT BATCH MISSION:</span>
+          <strong id="activeMissionText" style="margin-left:6px;">Prep &amp; cost 50 plates of Event Jollof</strong>
         </div>
+        <button class="btn btn-ghost" style="padding:5px 11px; font-size:12px;" onclick="changeMission()">Switch Task &rarr;</button>
+      </div>
 
-        <div class="field-group">
-          <label class="field-label">2. Pick a goal</label>
-          <div class="goal-row" id="goalRow">
-            <button type="button" class="goal-btn active" data-goal="dietary">Dietary Need</button>
-            <button type="button" class="goal-btn" data-goal="healthier">Healthier 🔒</button>
-            <button type="button" class="goal-btn" data-goal="scale">Scale / Swap 🔒</button>
+      <div class="timer-hero">
+        <div class="clock-box">
+          <div class="clock-digits" id="prepClock">25:00</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">KITCHEN BATCH TIMER</div>
+          <div class="clock-controls">
+            <button class="btn btn-teal" style="padding:7px 12px;" onclick="startPrepTimer()">▶ Start</button>
+            <button class="btn btn-ghost" style="padding:7px 10px;" onclick="pausePrepTimer()">⏸</button>
+            <button class="btn btn-ghost" style="padding:7px 10px;" onclick="resetPrepTimer()">↺</button>
           </div>
         </div>
 
-        <div class="field-group" id="dietaryOptions">
-          <label class="field-label">3. Dietary target</label>
-          <select id="dietarySelect">
-            <option value="vegan">Vegan (100% Plant-Based)</option>
-            <option value="vegetarian">Vegetarian</option>
-            <option value="gluten-free">Gluten-Free</option>
-            <option value="dairy-free">Dairy-Free</option>
-            <option value="keto">Keto / Low-Carb</option>
-            <option value="halal">Halal-Friendly</option>
-          </select>
-        </div>
-
-        <div class="field-group" id="healthierOptions" style="display:none;">
-          <label class="field-label">3. Health target</label>
-          <select id="healthierSelect">
-            <option value="lower calorie">Lower Calorie</option>
-            <option value="lower sugar">Lower Sugar</option>
-            <option value="lower sodium">Lower Sodium</option>
-            <option value="higher protein">Higher Protein</option>
-          </select>
-        </div>
-
-        <div class="field-group" id="scaleOptions" style="display:none;">
-          <label class="field-label">3. Scale multiplier (e.g. 2 = double recipe)</label>
-          <input type="number" id="scaleMultiplier" min="0.5" max="50" step="0.5" value="2" style="margin-bottom:12px;">
-          <label class="field-label">Ingredients you already have (optional)</label>
-          <input type="text" id="haveInput" placeholder="e.g. I have chickpeas and coconut milk">
-        </div>
-
-        <button class="run-btn" id="runRecipeBtn" onclick="rewriteRecipe()">Rewrite Recipe Now</button>
-        <div class="error-msg" id="recipeError" style="display:none;"></div>
-      </div>
-
-      <div class="ticket-wrap" id="recipeOutput">
-        <div class="ticket-placeholder">
-          <span>📋</span>
-          Paste a recipe or click <strong>"Load sample recipe"</strong>, pick your goal, and get an instant rewritten recipe card.
+        <div>
+          <div class="field-label">Kitchen Ambience &amp; Quick Presets</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn btn-ghost" style="font-size:12px; padding:7px 11px;" onclick="setPresetMinutes(15)">⚡ 15m Quick Prep</button>
+            <button class="btn btn-ghost" style="font-size:12px; padding:7px 11px;" onclick="setPresetMinutes(25)">🍲 25m Simmer</button>
+            <button class="btn btn-ghost" style="font-size:12px; padding:7px 11px;" onclick="setPresetMinutes(45)">🔥 45m Oven Roast</button>
+            <button class="btn btn-ghost" style="font-size:12px; padding:7px 11px;" onclick="toggleRainSound()" id="soundBtn">🌧️ Kitchen Rain: Off</button>
+          </div>
+          <div style="font-size:12.5px; color:var(--ink-dim);">
+            Completed prep sprints auto-log to your Chef Flight Log. Upgrade to <strong>Executive (GHS 500)</strong> for unlimited multi-stage batch logs &amp; vault archives.
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- PANEL 2: GROCERY PRICE OPTIMIZER -->
-  <div class="studio-panel" id="panel-grocery">
-    <div class="demo-grid">
-      <div class="control-box" id="groceryFormWrap">
-        <div class="field-group">
-          <label class="field-label">
-            <span>1. Paste your shopping list</span>
-            <button type="button" class="sample-link" onclick="fillSampleGrocery()">Load sample list</button>
-          </label>
-          <textarea id="groceryInput" placeholder="e.g.&#10;2kg boneless chicken breast&#10;1 bottle extra virgin olive oil&#10;Imported parmesan cheese&#10;2 bags fresh baby spinach"></textarea>
+    <!-- VIEW 1: KITCHEN STUDIO (RECIPE REWRITER + GROCERY OPTIMIZER + CHECKLIST) -->
+    <div class="view-section active" id="view-studio">
+      <!-- ENGINE 1: RECIPE REWRITER -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">🥗 01. Smart Recipe Rewriter <span class="pill-tag free">Starter Free</span></div>
+          <button class="btn btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="loadSampleRecipe()">Load Sample Recipe</button>
         </div>
-        <div class="field-group">
-          <label class="field-label">2. Target Weekly Budget (GHS)</label>
-          <input type="number" id="budgetInput" min="10" step="5" value="250">
-        </div>
-        <button class="run-btn" id="runGroceryBtn" onclick="optimizeGroceries()">Optimize Shopping List</button>
-      </div>
-
-      <div id="groceryLockWrap" style="display:none;">
-        <div class="locked-callout">
-          <div class="lock-icon">🔒</div>
-          <h3>Home Cook Plan Required</h3>
-          <p>The Grocery Price Optimizer finds smart, budget-friendly local swaps for pricey supermarket items. Unlock with Home Cook (GHS 250/mo) on Selar.</p>
-          <a class="pricing-cta" style="background:var(--teal); color:#fff; max-width:290px;" href="#pricing">Unlock Home Cook (GHS 250)</a>
-        </div>
-      </div>
-
-      <div class="ticket-wrap" id="groceryOutput">
-        <div class="ticket-placeholder">
-          <span>🛍️</span>
-          Paste your shopping list and target budget to see high-value Cedi-saving swaps.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL 3: 7-DAY MEAL & MACRO PLANNER -->
-  <div class="studio-panel" id="panel-planner">
-    <div class="demo-grid">
-      <div class="control-box" id="plannerFormWrap">
-        <div class="field-group">
-          <label class="field-label">1. Cuisine &amp; Meal Style</label>
-          <select id="mealStyle">
-            <option value="ghanaian-modern">Ghanaian &amp; West African Favorites</option>
-            <option value="student-budget">Quick Student / Hostel Budget Meals</option>
-            <option value="high-protein">High-Protein Fitness &amp; Gym Prep</option>
-            <option value="plant-based">100% Plant-Based / Vegan</option>
-          </select>
-        </div>
-        <div class="field-row-2">
-          <div class="field-group">
-            <label class="field-label">Weekly Food Budget (GHS)</label>
-            <input type="number" id="mealBudget" min="50" step="10" value="300">
+        <div class="grid-2">
+          <div>
+            <div class="field-label">Paste Recipe Ingredients &amp; Steps</div>
+            <textarea id="recipeInput" placeholder="Paste any recipe here..."></textarea>
           </div>
-          <div class="field-group">
-            <label class="field-label">Daily Calorie Target</label>
-            <input type="number" id="mealCalories" min="1200" max="4500" step="100" value="2100">
-          </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Foods to avoid or prioritize (optional)</label>
-          <input type="text" id="mealNotes" placeholder="e.g. No dairy, love jollof, oats, eggs, plantain">
-        </div>
-        <button class="run-btn" id="runPlannerBtn" onclick="generateMealPlan()">Generate 7-Day Meal Plan</button>
-      </div>
-
-      <div id="plannerLockWrap" style="display:none;">
-        <div class="locked-callout">
-          <div class="lock-icon">🔒</div>
-          <h3>Home Cook Plan Required</h3>
-          <p>Generate complete 7-day meal schedules matched to your Cedi budget and calorie target. Unlock with Home Cook (GHS 250/mo) on Selar.</p>
-          <a class="pricing-cta" style="background:var(--teal); color:#fff; max-width:290px;" href="#pricing">Unlock Home Cook (GHS 250)</a>
-        </div>
-      </div>
-
-      <div class="ticket-wrap" id="plannerOutput">
-        <div class="ticket-placeholder">
-          <span>📅</span>
-          Choose your cuisine style, budget, and calorie goal to generate a structured 7-day plan.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL 4: MICRO-CATERER PRICING -->
-  <div class="studio-panel" id="panel-cater">
-    <div class="demo-grid">
-      <div class="control-box" id="caterFormWrap">
-        <div class="field-group">
-          <label class="field-label">Dish or Event Package Name</label>
-          <input type="text" id="dishName" value="Special Assorted Jollof & Grilled Chicken Pack">
-        </div>
-        <div class="field-row-2">
-          <div class="field-group">
-            <label class="field-label">Ingredients / Plate (GHS)</label>
-            <input type="number" id="ingredientCost" min="0" step="0.5" value="22.00">
-          </div>
-          <div class="field-group">
-            <label class="field-label">Packaging &amp; Gas / Plate (GHS)</label>
-            <input type="number" id="overheadCost" min="0" step="0.5" value="4.50">
-          </div>
-        </div>
-        <div class="field-row-2">
-          <div class="field-group">
-            <label class="field-label">Prep Time / Plate (Mins)</label>
-            <input type="number" id="laborMinutes" min="0" value="10">
-          </div>
-          <div class="field-group">
-            <label class="field-label">Your Labor Rate (GHS / Hr)</label>
-            <input type="number" id="laborRate" min="0" step="1" value="30">
-          </div>
-        </div>
-        <div class="field-row-2">
-          <div class="field-group">
-            <label class="field-label">Target Profit Margin (%)</label>
-            <input type="number" id="marginPct" min="5" max="85" value="35">
-          </div>
-          <div class="field-group">
-            <label class="field-label">Order Size (Plates)</label>
-            <input type="number" id="plateCount" min="1" value="30">
-          </div>
-        </div>
-        <button class="run-btn" onclick="calculatePricing()">Calculate Quote &amp; Profit</button>
-      </div>
-
-      <div id="caterLockWrap" style="display:none;">
-        <div class="locked-callout">
-          <div class="lock-icon">🔒</div>
-          <h3>Food Business Plan Required</h3>
-          <p>The Micro-Caterer Pricing Engine calculates exact plate pricing, labor, packaging, and profit quotes for vendors. Unlock on Food Business (GHS 300/mo).</p>
-          <a class="pricing-cta" style="background:var(--teal); color:#fff; max-width:290px;" href="#pricing">Unlock Food Business (GHS 300)</a>
-        </div>
-      </div>
-
-      <div class="ticket-wrap" id="caterOutput">
-        <div class="ticket-placeholder">
-          <span>🧾</span>
-          Enter your per-plate food cost, packaging, and margin to generate a client quote and profit breakdown.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL 5: KITCHEN PREP & BATCH TIMER (EXECUTIVE) -->
-  <div class="studio-panel" id="panel-timer">
-    <div class="demo-grid">
-      <div class="control-box" id="timerFormWrap">
-        <div class="field-group">
-          <label class="field-label">Active Cooking / Prep Stage</label>
-          <input type="text" id="timerTaskName" value="Simmer Jollof Base & Marinate Chicken">
-        </div>
-        <div class="field-row-2">
-          <div class="field-group">
-            <label class="field-label">Duration (Minutes)</label>
-            <input type="number" id="timerMinutesInput" min="1" max="180" value="25">
-          </div>
-          <div class="field-group">
-            <label class="field-label">Quick Presets</label>
-            <select onchange="setTimerPreset(this.value)">
-              <option value="25">25 min — Standard Prep</option>
-              <option value="10">10 min — Parboil / Sear</option>
-              <option value="45">45 min — Oven Bake / Roast</option>
-              <option value="60">60 min — Full Batch Catering</option>
+          <div>
+            <div class="field-label">Transformation Mode</div>
+            <select id="rewriteMode" style="margin-bottom:10px;">
+              <option value="vegan">Vegan (100% Plant-Based — Free)</option>
+              <option value="halal">Halal-Friendly (Free)</option>
+              <option value="gluten-free">Gluten-Free (Free)</option>
+              <option value="keto">Keto / Low-Carb (Free)</option>
+              <option value="lower-calorie">Lower Calorie (Home Cook 🔒)</option>
+              <option value="high-protein">Higher Protein (Home Cook 🔒)</option>
+              <option value="scale-2x">Scale 2x Batch (Home Cook 🔒)</option>
+              <option value="scale-10x">Scale 10x Catering (Food Business 🔒)</option>
             </select>
+            <div class="field-label">Pantry Notes (Optional)</div>
+            <input type="text" id="pantryNotes" placeholder="e.g. Use coconut milk, no peanuts" style="margin-bottom:12px;">
+            <button class="btn btn-teal" style="width:100%;" onclick="runRecipeRewriter()">✨ Rewrite Recipe Now</button>
           </div>
         </div>
-        <div class="timer-display" id="timerClock">25:00</div>
-        <div class="timer-controls">
-          <button class="btn-primary" style="padding:11px 20px;" onclick="startKitchenTimer()">▶ Start</button>
-          <button class="btn-secondary" style="padding:11px 20px;" onclick="pauseKitchenTimer()">⏸ Pause</button>
-          <button class="btn-secondary" style="padding:11px 20px;" onclick="resetKitchenTimer()">↺ Reset</button>
-        </div>
+        <div id="recipeResultArea"></div>
       </div>
 
-      <div id="timerLockWrap" style="display:none;">
-        <div class="locked-callout">
-          <div class="lock-icon">👑</div>
-          <h3>KoraPlan Executive Feature</h3>
-          <p>Run multi-stage kitchen prep timers with alerts and batch logs—built for busy meal-preppers and commercial kitchens. Unlock on KoraPlan Executive (GHS 500/mo).</p>
-          <a class="pricing-cta" style="background:var(--purple); color:#fff; border-color:var(--purple); max-width:300px;" href="#pricing">Unlock Executive (GHS 500)</a>
+      <!-- ENGINE 2: GROCERY PRICE OPTIMIZER -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">🛒 02. Grocery Price Optimizer <span class="pill-tag home">Home Cook • GHS 250</span></div>
+          <button class="btn btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="loadSampleGroceries()">Load Sample List</button>
         </div>
-      </div>
 
-      <div class="ticket-wrap">
-        <div class="ticket">
-          <div class="ticket-head">
+        <div id="groceryUnlocked">
+          <div class="grid-2">
             <div>
-              <div class="tk-brand">KoraPlan Kitchen Log</div>
-              <div class="tk-title">Completed Prep Sessions</div>
+              <div class="field-label">Shopping List</div>
+              <textarea id="groceryInput" placeholder="2kg boneless chicken breast&#10;1 bottle extra virgin olive oil&#10;Imported parmesan cheese"></textarea>
+            </div>
+            <div>
+              <div class="field-label">Target Weekly Budget (GHS)</div>
+              <input type="number" id="groceryBudget" value="250" style="margin-bottom:12px;">
+              <button class="btn btn-teal" style="width:100%;" onclick="runGroceryOptimizer()">💰 Find Cedi-Saving Swaps</button>
             </div>
           </div>
-          <div id="timerLogList">
-            <p style="font-size:13.5px; color:var(--ink-dim);">No completed timers yet. Start a prep session on the left to log your kitchen workflow.</p>
+          <div id="groceryResultArea"></div>
+        </div>
+
+        <div id="groceryLocked" class="locked-box" style="display:none;">
+          <div style="font-size:28px;">🔒</div>
+          <h4>Unlock Grocery Price Optimizer</h4>
+          <p>Automatically spot overpriced supermarket items and swap in smart Ghanaian market alternatives to cut your weekly food bill.</p>
+          <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock with Home Cook (GHS 250/mo)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: 7-DAY MEAL & MACRO PLANNER -->
+    <div class="view-section" id="view-planner">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">📅 03. 7-Day Meal &amp; Macro Planner <span class="pill-tag home">Home Cook • GHS 250</span></div>
+        </div>
+
+        <div id="plannerUnlocked">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <div class="field-label">Cuisine &amp; Diet Style</div>
+              <select id="mealPlanStyle">
+                <option value="ghanaian">Ghanaian &amp; West African Favorites</option>
+                <option value="student">Student / Hostel Budget Plan</option>
+                <option value="protein">High-Protein Gym &amp; Fitness</option>
+                <option value="vegan">100% Plant-Based / Vegan</option>
+              </select>
+            </div>
+            <div>
+              <div class="field-label">Weekly Food Budget (GHS)</div>
+              <input type="number" id="mealPlanBudget" value="300">
+            </div>
           </div>
+          <button class="btn btn-teal" style="width:100%;" onclick="runMealPlanner()">📅 Generate 7-Day Schedule</button>
+          <div id="plannerResultArea"></div>
+        </div>
+
+        <div id="plannerLocked" class="locked-box" style="display:none;">
+          <div style="font-size:28px;">🔒</div>
+          <h4>Unlock 7-Day Meal &amp; Macro Planner</h4>
+          <p>Generate complete Monday–Sunday breakfast, lunch, and dinner plans matched to your weekly Cedi budget.</p>
+          <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock with Home Cook (GHS 250/mo)</button>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- PANEL 6: SAVED VAULT (EXECUTIVE) -->
-  <div class="studio-panel" id="panel-vault">
-    <div id="vaultLockWrap" style="display:none; max-width:560px; margin:0 auto;">
-      <div class="locked-callout">
-        <div class="lock-icon">👑</div>
-        <h3>KoraPlan Executive Vault</h3>
-        <p>Save unlimited rewritten recipes, 7-day meal plans, and catering quotes directly in your KoraPlan Vault for one-click access anytime. Unlock on KoraPlan Executive (GHS 500/mo).</p>
-        <a class="pricing-cta" style="background:var(--purple); color:#fff; border-color:var(--purple); max-width:300px;" href="#pricing">Unlock Executive (GHS 500)</a>
-      </div>
-    </div>
-
-    <div id="vaultContentWrap" class="control-box" style="max-width:920px; margin:0 auto;">
-      <div class="ticket-head">
-        <div>
-          <div class="tk-brand">KoraPlan Executive</div>
-          <div class="tk-title">Your Saved Recipes, Meal Plans &amp; Catering Quotes</div>
+    <!-- VIEW 3: MICRO-CATERER PRICING ENGINE -->
+    <div class="view-section" id="view-catering">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">🍱 04. Micro-Caterer Pricing &amp; Quote Engine <span class="pill-tag biz">Food Business • GHS 300</span></div>
         </div>
-        <button class="copy-btn" onclick="clearVault()">Clear Vault</button>
+
+        <div id="caterUnlocked">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <div class="field-label">Package / Event Menu Name</div>
+              <input type="text" id="caterDish" value="Assorted Jollof & Grilled Chicken Pack">
+            </div>
+            <div>
+              <div class="field-label">Number of Plates</div>
+              <input type="number" id="caterPlates" value="40">
+            </div>
+            <div>
+              <div class="field-label">Ingredient Cost / Plate (GHS)</div>
+              <input type="number" id="caterIng" value="22">
+            </div>
+            <div>
+              <div class="field-label">Packaging, Gas &amp; Labor / Plate (GHS)</div>
+              <input type="number" id="caterOverhead" value="7.5">
+            </div>
+            <div>
+              <div class="field-label">Target Profit Margin (%)</div>
+              <input type="number" id="caterMargin" value="35">
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn btn-amber" style="width:100%;" onclick="runCaterPricing()">🧾 Calculate Client Quote</button>
+            </div>
+          </div>
+          <div id="caterResultArea"></div>
+        </div>
+
+        <div id="caterLocked" class="locked-box" style="display:none;">
+          <div style="font-size:28px;">🔒</div>
+          <h4>Unlock Micro-Caterer Pricing Engine</h4>
+          <p>Never underprice an event order again. Calculate exact per-plate cost, labor, packaging, and net profit margins in seconds.</p>
+          <button class="btn btn-amber" onclick="openModal('upgradeModal')">Unlock with Food Business (GHS 300/mo)</button>
+        </div>
       </div>
-      <div id="vaultItemsList">
-        <p style="font-size:14px; color:var(--ink-dim);">Your vault is empty. Generate a recipe rewrite, meal plan, or catering quote and click <strong>"Save to Vault"</strong>.</p>
+    </div>
+
+    <!-- VIEW 4: LIVE COMMUNITY KITCHENS (KORAFOCUS STUDY ROOMS EQUIVALENT) -->
+    <div class="view-section" id="view-rooms">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">🌍 Live Prep Kitchens &amp; Caterer Co-Working</div>
+          <button class="btn btn-purple" style="padding:6px 12px; font-size:12px;" onclick="createCustomKitchen()">+ Create Private Kitchen 👑</button>
+        </div>
+        <p style="font-size:13px; color:var(--ink-dim); margin-bottom:14px;">
+          Cook, meal-prep, and price orders alongside food founders and home chefs across Ghana and the diaspora.
+        </p>
+        <div class="rooms-grid" id="kitchenRoomsGrid"></div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ===== SELAR PRICING SECTION ===== -->
-<section class="section" id="pricing">
-  <div class="section-head center">
-    <div class="eyebrow">Simple Pricing via Selar</div>
-    <h2>Pay securely with Mobile Money or Card</h2>
-    <p>Start free on Starter, or upgrade via Selar — you'll be redirected right back here with your plan unlocked automatically.</p>
-  </div>
+  <!-- RIGHT SIDEBAR: KORA AI CHEF CO-PILOT & AUTO-SAVING VAULT NOTEBOOK -->
+  <div class="sidebar-col">
+    <!-- KORA AI ASSISTANT -->
+    <div class="panel-card" style="margin-bottom:0;">
+      <div class="panel-header">
+        <div class="panel-title">✨ Kora Chef AI</div>
+        <button class="btn btn-ghost" style="padding:4px 9px; font-size:11.5px;" onclick="openModal('apiModal')">🔑 <span id="aiKeyBadge">API Key</span></button>
+      </div>
 
-  <div class="pricing-grid">
-    <!-- STARTER -->
-    <div class="pricing-card">
-      <div class="pricing-name">Starter</div>
-      <div class="pricing-price">GHS 0<span class="per"> /forever</span></div>
-      <div class="pricing-tagline">Test KoraPlan before upgrading.</div>
-      <ul class="pricing-features">
-        <li><span class="pf-icon">✓</span> Recipe Rewriter (Dietary swaps)</li>
-        <li><span class="pf-icon">✓</span> 3 free rewrites per session</li>
-        <li class="locked"><span class="pf-icon">🔒</span> Healthier &amp; Scaling modes</li>
-        <li class="locked"><span class="pf-icon">🔒</span> Grocery Optimizer &amp; Meal Planner</li>
-        <li class="locked"><span class="pf-icon">🔒</span> Caterer Pricing &amp; Executive Suite</li>
-      </ul>
-      <button class="pricing-cta current" id="btnStarter">Current Plan</button>
+      <div class="ai-chat-feed" id="aiChatFeed">
+        <div class="chat-msg ai">👋 Welcome to <strong>KoraPlan Studio</strong>! Ask me for Ghanaian meal plans, catering menu quotes, ingredient substitutions, or attach your Kitchen Notes below.</div>
+      </div>
+
+      <div class="attach-chips">
+        <button class="chip-btn" onclick="attachNoteToChat()">📎 Attach Kitchen Note</button>
+        <button class="chip-btn" onclick="quickPrompt('Give me a profitable 50-plate Ghanaian wedding catering menu with cost breakdown')">🍱 50-Plate Quote</button>
+        <button class="chip-btn" onclick="quickPrompt('Plan a GHS 250/week high-protein meal prep list')">🛒 GHS 250 Prep</button>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="aiPromptInput" placeholder="Ask Kora Chef AI anything..." onkeydown="if(event.key==='Enter') sendAiChat()">
+        <button class="btn btn-teal" onclick="sendAiChat()">Send</button>
+      </div>
     </div>
 
-    <!-- HOME -->
-    <div class="pricing-card featured">
-      <div class="pricing-flag">Most Popular</div>
-      <div class="pricing-name">Home Cook</div>
-      <div class="pricing-price">GHS 250<span class="per"> /month</span></div>
-      <div class="pricing-tagline">For families, students &amp; smart shoppers.</div>
-      <ul class="pricing-features">
-        <li><span class="pf-icon">✓</span> Unlimited Recipe Rewrites (all modes)</li>
-        <li><span class="pf-icon">✓</span> Grocery Price Optimizer (unlimited)</li>
-        <li><span class="pf-icon">✓</span> 7-Day Meal &amp; Macro Planner</li>
-        <li><span class="pf-icon">✓</span> Gemini AI key support</li>
-        <li class="locked"><span class="pf-icon">🔒</span> Caterer Pricing &amp; Executive Suite</li>
-      </ul>
-      <a class="pricing-cta" id="btnHome" href="https://selar.com/q468g57g29" target="_blank" rel="noopener">Pay on Selar &mdash; GHS 250</a>
-    </div>
-
-    <!-- BUSINESS -->
-    <div class="pricing-card">
-      <div class="pricing-name">Food Business</div>
-      <div class="pricing-price">GHS 300<span class="per"> /month</span></div>
-      <div class="pricing-tagline">For caterers, bakers &amp; food vendors.</div>
-      <ul class="pricing-features">
-        <li><span class="pf-icon">✓</span> Everything in Home Cook</li>
-        <li><span class="pf-icon">✓</span> Micro-Caterer Pricing Engine</li>
-        <li><span class="pf-icon">✓</span> Instant client quote &amp; profit math</li>
-        <li><span class="pf-icon">✓</span> Bulk event scaling up to 50x</li>
-        <li class="locked"><span class="pf-icon">🔒</span> Executive Prep Timer &amp; Vault</li>
-      </ul>
-      <a class="pricing-cta" id="btnBusiness" href="https://selar.com/0otfvt170w" target="_blank" rel="noopener">Pay on Selar &mdash; GHS 300</a>
-    </div>
-
-    <!-- EXECUTIVE (SPECIAL PLAN) -->
-    <div class="pricing-card executive">
-      <div class="pricing-flag">All-Access VIP</div>
-      <div class="pricing-name">KoraPlan Executive</div>
-      <div class="pricing-price">GHS 500<span class="per"> /month</span></div>
-      <div class="pricing-tagline">Complete kitchen &amp; commercial command center.</div>
-      <ul class="pricing-features">
-        <li><span class="pf-icon">✓</span> Everything in Food Business</li>
-        <li><span class="pf-icon">✓</span> Kitchen Prep &amp; Batch Timer Studio</li>
-        <li><span class="pf-icon">✓</span> Unlimited Saved Vault &amp; Archives</li>
-        <li><span class="pf-icon">✓</span> Full Gemini AI Custom Strategist</li>
-        <li><span class="pf-icon">✓</span> Priority 1-on-1 Kora Bora support</li>
-      </ul>
-      <a class="pricing-cta" id="btnExecutive" href="https://selar.com/6771k99nb9" target="_blank" rel="noopener">Pay on Selar &mdash; GHS 500</a>
-    </div>
-  </div>
-
-  <div class="selar-note-bar">
-    ⚡ Instant Access: Complete your payment via Mobile Money or Card on Selar and you will be redirected straight back to KoraPlan with your features automatically unlocked.
-  </div>
-</section>
-
-<!-- OPTIONAL GEMINI API MODAL -->
-<div class="modal-backdrop" id="apiModal">
-  <div class="modal-box">
-    <h3>🔑 Connect Gemini AI (Optional)</h3>
-    <p>KoraPlan works out-of-the-box with built-in smart rules. Paste a free Google AI Studio key below to power custom AI recipe rewrites, meal plans, and grocery swaps (saved locally in your browser).</p>
-    <input type="text" id="geminiKeyInput" placeholder="AIzaSy...">
-    <div class="modal-actions">
-      <button class="btn-secondary" style="padding:9px 16px; font-size:13.5px;" onclick="closeApiModal()">Cancel</button>
-      <button class="btn-primary" style="padding:9px 16px; font-size:13.5px;" onclick="saveApiKey()">Save Key</button>
+    <!-- AUTO-SAVING KITCHEN VAULT NOTEBOOK (KORAFOCUS FOCUS NOTES EQUIVALENT) -->
+    <div class="panel-card" style="margin-bottom:0;">
+      <div class="panel-header">
+        <div class="panel-title">📓 Kitchen Vault Notes</div>
+        <span style="font-size:11px; color:var(--green); font-weight:700;" id="noteSaveStatus">● Auto-saved</span>
+      </div>
+      <textarea id="vaultNotebook" style="min-height:165px; font-size:13px;" placeholder="Write recipes, market lists, or catering client notes here — auto-saved to your browser..." oninput="autoSaveNotebook()"></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+        <span style="font-size:11.5px; color:var(--ink-faint);" id="noteWordCount">0 words</span>
+        <button class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px;" onclick="copyNotebook()">📋 Copy Notes</button>
+      </div>
     </div>
   </div>
 </div>
 
-<footer>
-  <strong>KoraPlan</strong> &bull; Built by <strong>Kora Bora</strong> 🇬🇭🌍 &bull; Payments securely processed via Selar
-</footer>
+<!-- ===== UPGRADE MODAL (ALL 4 PLANS + DIRECT SELAR LINKS) ===== -->
+<div class="modal-backdrop" id="upgradeModal">
+  <div class="modal-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <span class="pill-tag free">Instant Automatic Unlock</span>
+        <h2 class="display" style="font-size:22px; margin-top:6px;">Upgrade Your KoraPlan Studio</h2>
+        <p style="font-size:13.5px; color:var(--ink-dim);">Pay securely via Mobile Money or Card on Selar — you will be redirected straight back here with your tier unlocked automatically.</p>
+      </div>
+      <button class="btn btn-ghost" onclick="closeModal('upgradeModal')">✕</button>
+    </div>
+
+    <div class="plans-grid">
+      <div class="plan-box">
+        <strong class="display">Starter</strong>
+        <div class="display" style="font-size:24px; font-weight:800;">GHS 0 <span style="font-size:12px; color:var(--ink-dim);">/forever</span></div>
+        <ul>
+          <li>✅ Recipe Rewriter (Vegan, Halal, Keto, GF)</li>
+          <li>✅ Kitchen Batch Timer</li>
+          <li>✅ Public Live Kitchens</li>
+          <li>✅ 3 Daily Kora AI Prompts</li>
+        </ul>
+        <button class="btn btn-ghost" disabled>Included</button>
+      </div>
+
+      <div class="plan-box pop">
+        <span class="pill-tag home" style="width:fit-content;">Most Popular</span>
+        <strong class="display">Home Cook</strong>
+        <div class="display" style="font-size:24px; font-weight:800;">GHS 250 <span style="font-size:12px; color:var(--ink-dim);">/mo</span></div>
+        <ul>
+          <li>✅ All Recipe Rewriter &amp; Scaling Modes</li>
+          <li>✅ Grocery Price Optimizer (Cedi Swaps)</li>
+          <li>✅ 7-Day Meal &amp; Macro Planner</li>
+          <li>✅ Unlimited Kora AI Prompts</li>
+        </ul>
+        <a class="btn btn-teal" id="selarHomeBtn" href="https://selar.com/q468g57g29" target="_blank" rel="noopener">Pay on Selar — GHS 250</a>
+      </div>
+
+      <div class="plan-box">
+        <span class="pill-tag biz" style="width:fit-content;">For Caterers</span>
+        <strong class="display">Food Business</strong>
+        <div class="display" style="font-size:24px; font-weight:800;">GHS 300 <span style="font-size:12px; color:var(--ink-dim);">/mo</span></div>
+        <ul>
+          <li>✅ Everything in Home Cook</li>
+          <li>✅ Micro-Caterer Pricing Engine</li>
+          <li>✅ Client Quote &amp; Margin Calculator</li>
+          <li>✅ Bulk Catering Scaling (10x–50x)</li>
+        </ul>
+        <a class="btn btn-amber" id="selarBizBtn" href="https://selar.com/0otfvt170w" target="_blank" rel="noopener">Pay on Selar — GHS 300</a>
+      </div>
+
+      <div class="plan-box vip">
+        <span class="pill-tag exec" style="width:fit-content;">Executive VIP 👑</span>
+        <strong class="display">KoraPlan Executive</strong>
+        <div class="display" style="font-size:24px; font-weight:800;">GHS 500 <span style="font-size:12px; color:var(--ink-dim);">/mo</span></div>
+        <ul>
+          <li>✅ Everything in Food Business</li>
+          <li>✅ Private Live Kitchen Rooms</li>
+          <li>✅ Unlimited Saved Vault &amp; Archives</li>
+          <li>✅ Priority 1-on-1 Kora Bora Support</li>
+        </ul>
+        <a class="btn btn-purple" id="selarExecBtn" href="https://selar.com/6771k99nb9" target="_blank" rel="noopener">Pay on Selar — GHS 500</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHEF PROFILE MODAL ===== -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal-panel narrow">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 class="display">👨‍🍳 Chef &amp; Kitchen Profile</h3>
+      <button class="btn btn-ghost" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div class="field-label">Chef / Brand Display Name</div>
+    <input type="text" id="chefNameInput" placeholder="e.g. Chef Faith • Kora Bora" style="margin-bottom:12px;">
+    <button class="btn btn-teal" style="width:100%; margin-bottom:14px;" onclick="saveChefProfile()">Save Profile Name</button>
+    <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+      <div>Active Plan: <strong id="profileTierLabel">Starter</strong></div>
+      <div style="color:var(--ink-dim); margin-top:4px;">Need higher limits? Upgrade anytime via Selar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GEMINI API KEY MODAL ===== -->
+<div class="modal-backdrop" id="apiModal">
+  <div class="modal-panel narrow">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 class="display">🔑 Connect Gemini API Key</h3>
+      <button class="btn btn-ghost" onclick="closeModal('apiModal')">✕</button>
+    </div>
+    <p style="font-size:13px; color:var(--ink-dim); margin-bottom:12px;">
+      Paste your free Google AI Studio key (`AIzaSy...`) to unlock live custom Gemini AI responses across Kora Chef AI and the Recipe Rewriter.
+    </p>
+    <input type="text" id="geminiKeyField" placeholder="AIzaSy..." style="margin-bottom:12px;">
+    <button class="btn btn-teal" style="width:100%;" onclick="saveGeminiKey()">Save API Key</button>
+  </div>
+</div>
 
 <script>
-  // ===== AUTOMATIC REDIRECT UNLOCK SYSTEM =====
-  const TIER_LEVEL = { starter: 0, home: 1, business: 2, executive: 3 };
+  // ===== 1. AUTOMATIC REDIRECT UNLOCK (?unlock=home | business | executive) =====
+  const TIER_RANK = { starter: 0, home: 1, business: 2, executive: 3 };
   let currentTier = localStorage.getItem('koraplan_tier') || 'starter';
-  let starterUses = parseInt(sessionStorage.getItem('koraplan_uses') || '0', 10);
-  const STARTER_LIMIT = 3;
-  let activeGoal = 'dietary';
-  let latestGeneratedItem = null;
+  let aiPromptsUsed = parseInt(sessionStorage.getItem('koraplan_ai_uses') || '0', 10);
 
-  // Check if buyer just arrived from Selar redirect (?unlock=home | business | executive)
-  (function handleAutoRedirectUnlock() {
+  (function checkSelarRedirect() {
     const params = new URLSearchParams(window.location.search);
-    const unlockTier = (params.get('unlock') || '').toLowerCase();
-    if (['home', 'business', 'executive'].includes(unlockTier)) {
-      currentTier = unlockTier;
-      localStorage.setItem('koraplan_tier', unlockTier);
-      // Clean the URL bar immediately so ?unlock=... isn't left sitting in the address bar
-      const cleanUrl = window.location.origin + window.location.pathname;
-      window.history.replaceState({}, document.title, cleanUrl);
+    const unlock = (params.get('unlock') || '').toLowerCase();
+    if (['home', 'business', 'executive'].includes(unlock)) {
+      currentTier = unlock;
+      localStorage.setItem('koraplan_tier', unlock);
+      window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
       setTimeout(() => {
-        alert('🎉 Payment confirmed! Your KoraPlan ' + unlockTier.toUpperCase() + ' plan is now unlocked.');
+        alert('🎉 Payment verified! Welcome to KoraPlan ' + unlock.toUpperCase() + '. All tier tools are now unlocked.');
       }, 250);
     }
   })();
 
-  function hasTier(required) {
-    return (TIER_LEVEL[currentTier] || 0) >= (TIER_LEVEL[required] || 0);
+  function hasAccess(requiredTier) {
+    return (TIER_RANK[currentTier] || 0) >= (TIER_RANK[requiredTier] || 0);
   }
 
-  function applyTierUI() {
-    const labels = {
+  function syncTierState() {
+    const names = {
       starter: 'Starter Plan',
       home: 'Home Cook (GHS 250) ✓',
       business: 'Food Business (GHS 300) ✓',
       executive: 'Executive VIP (GHS 500) 👑'
     };
-    const pill = document.getElementById('planPill');
-    pill.textContent = labels[currentTier];
-    pill.classList.toggle('exec', currentTier === 'executive');
+    const badge = document.getElementById('tierBadge');
+    badge.textContent = names[currentTier];
+    badge.classList.toggle('exec', currentTier === 'executive');
+    document.getElementById('profileTierLabel').textContent = names[currentTier];
 
-    // Update goal buttons
-    document.querySelectorAll('.goal-btn').forEach(btn => {
-      const g = btn.dataset.goal;
-      if (g === 'healthier') btn.textContent = hasTier('home') ? 'Healthier' : 'Healthier 🔒';
-      if (g === 'scale') btn.textContent = hasTier('home') ? 'Scale / Swap' : 'Scale / Swap 🔒';
-    });
+    // Toggle Gated Engines
+    document.getElementById('groceryUnlocked').style.display = hasAccess('home') ? 'block' : 'none';
+    document.getElementById('groceryLocked').style.display = hasAccess('home') ? 'none' : 'block';
 
-    // Lock / Unlock Panels
-    document.getElementById('groceryFormWrap').style.display = hasTier('home') ? 'block' : 'none';
-    document.getElementById('groceryLockWrap').style.display = hasTier('home') ? 'none' : 'block';
+    document.getElementById('plannerUnlocked').style.display = hasAccess('home') ? 'block' : 'none';
+    document.getElementById('plannerLocked').style.display = hasAccess('home') ? 'none' : 'block';
 
-    document.getElementById('plannerFormWrap').style.display = hasTier('home') ? 'block' : 'none';
-    document.getElementById('plannerLockWrap').style.display = hasTier('home') ? 'none' : 'block';
+    document.getElementById('caterUnlocked').style.display = hasAccess('business') ? 'block' : 'none';
+    document.getElementById('caterLocked').style.display = hasAccess('business') ? 'none' : 'block';
 
-    document.getElementById('caterFormWrap').style.display = hasTier('business') ? 'block' : 'none';
-    document.getElementById('caterLockWrap').style.display = hasTier('business') ? 'none' : 'block';
+    // Update Selar buttons in modal if already unlocked
+    if (hasAccess('home')) document.getElementById('selarHomeBtn').textContent = '✓ Unlocked';
+    if (hasAccess('business')) document.getElementById('selarBizBtn').textContent = '✓ Unlocked';
+    if (hasAccess('executive')) document.getElementById('selarExecBtn').textContent = '✓ Unlocked';
 
-    document.getElementById('timerFormWrap').style.display = hasTier('executive') ? 'block' : 'none';
-    document.getElementById('timerLockWrap').style.display = hasTier('executive') ? 'none' : 'block';
+    // API Key & Profile
+    const key = localStorage.getItem('koraplan_gemini_key');
+    document.getElementById('aiKeyBadge').textContent = key ? 'Gemini On' : 'API Key';
+    const chefName = localStorage.getItem('koraplan_chef_name') || 'Chef';
+    document.getElementById('profileAvatarBtn').textContent = chefName.charAt(0).toUpperCase();
+  }
 
-    document.getElementById('vaultContentWrap').style.display = hasTier('executive') ? 'block' : 'none';
-    document.getElementById('vaultLockWrap').style.display = hasTier('executive') ? 'none' : 'block';
+  // ===== 2. NAVIGATION & MODALS =====
+  function switchView(viewName) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    document.getElementById('nav-' + viewName).classList.add('active');
+    document.getElementById('view-' + viewName).classList.add('active');
+  }
 
-    // Update pricing card buttons
-    const btnMap = [
-      { tier: 'starter', id: 'btnStarter', defaultText: 'Included' },
-      { tier: 'home', id: 'btnHome', defaultText: 'Pay on Selar — GHS 250' },
-      { tier: 'business', id: 'btnBusiness', defaultText: 'Pay on Selar — GHS 300' },
-      { tier: 'executive', id: 'btnExecutive', defaultText: 'Pay on Selar — GHS 500' }
-    ];
-    btnMap.forEach(item => {
-      const el = document.getElementById(item.id);
-      if (currentTier === item.tier) {
-        el.textContent = '✓ Active Plan';
-        el.classList.add('current');
-        if (el.tagName === 'A') el.removeAttribute('href');
-      } else if (hasTier(item.tier)) {
-        el.textContent = '✓ Included in Your Plan';
-        el.classList.add('current');
-        if (el.tagName === 'A') el.removeAttribute('href');
+  function openModal(id) {
+    if (id === 'profileModal') document.getElementById('chefNameInput').value = localStorage.getItem('koraplan_chef_name') || '';
+    if (id === 'apiModal') document.getElementById('geminiKeyField').value = localStorage.getItem('koraplan_gemini_key') || '';
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function saveChefProfile() {
+    const val = document.getElementById('chefNameInput').value.trim() || 'Chef';
+    localStorage.setItem('koraplan_chef_name', val);
+    syncTierState();
+    closeModal('profileModal');
+  }
+
+  function saveGeminiKey() {
+    const val = document.getElementById('geminiKeyField').value.trim();
+    if (val) localStorage.setItem('koraplan_gemini_key', val);
+    else localStorage.removeItem('koraplan_gemini_key');
+    syncTierState();
+    closeModal('apiModal');
+  }
+
+  // ===== 3. PREP BATCH TIMER & AMBIENCE =====
+  let prepSeconds = 25 * 60;
+  let prepTimerId = null;
+  let completedBatches = 0;
+  let totalPreppedMins = 0;
+
+  function renderClock() {
+    const m = String(Math.floor(prepSeconds / 60)).padStart(2, '0');
+    const s = String(prepSeconds % 60).padStart(2, '0');
+    document.getElementById('prepClock').textContent = `${m}:${s}`;
+  }
+  function setPresetMinutes(mins) {
+    pausePrepTimer();
+    prepSeconds = mins * 60;
+    renderClock();
+  }
+  function startPrepTimer() {
+    if (prepTimerId) return;
+    prepTimerId = setInterval(() => {
+      if (prepSeconds > 0) {
+        prepSeconds--;
+        renderClock();
       } else {
-        el.textContent = item.defaultText;
-        el.classList.remove('current');
+        pausePrepTimer();
+        completedBatches++;
+        totalPreppedMins += 25;
+        document.getElementById('todaySessions').textContent = `${completedBatches} / 4`;
+        document.getElementById('todayMins').textContent = totalPreppedMins;
+        alert('⏰ Kitchen Batch Complete: ' + document.getElementById('activeMissionText').textContent);
       }
-    });
+    }, 1000);
+  }
+  function pausePrepTimer() { clearInterval(prepTimerId); prepTimerId = null; }
+  function resetPrepTimer() { pausePrepTimer(); prepSeconds = 25 * 60; renderClock(); }
 
-    // API key indicator
-    const savedKey = localStorage.getItem('koraplan_gemini_key');
-    const aiBtn = document.getElementById('navAiBtn');
-    document.getElementById('apiStatusLabel').textContent = savedKey ? 'Gemini AI On' : 'Connect AI';
-    aiBtn.classList.toggle('connected', Boolean(savedKey));
-
-    renderVault();
+  function changeMission() {
+    const next = prompt('Enter your next kitchen prep or catering task:', document.getElementById('activeMissionText').textContent);
+    if (next && next.trim()) document.getElementById('activeMissionText').textContent = next.trim();
   }
 
-  // ===== STUDIO TABS =====
-  function switchStudioTab(tabName) {
-    document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('tab-' + tabName).classList.add('active');
-    document.getElementById('panel-' + tabName).classList.add('active');
-  }
-
-  function openStudioTab(tabName) {
-    switchStudioTab(tabName);
-    document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  // ===== GOAL SELECTOR =====
-  document.getElementById('goalRow').addEventListener('click', (e) => {
-    const btn = e.target.closest('.goal-btn');
-    if (!btn) return;
-    const goal = btn.dataset.goal;
-    if ((goal === 'healthier' || goal === 'scale') && !hasTier('home')) {
-      alert('🔒 Healthier and Scaling modes require Home Cook (GHS 250/mo) or higher via Selar.');
-      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+  let audioCtx = null, rainNode = null;
+  function toggleRainSound() {
+    const btn = document.getElementById('soundBtn');
+    if (rainNode) {
+      rainNode.disconnect(); rainNode = null;
+      btn.textContent = '🌧️ Kitchen Rain: Off';
       return;
     }
-    activeGoal = goal;
-    document.querySelectorAll('.goal-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    document.getElementById('dietaryOptions').style.display = goal === 'dietary' ? 'block' : 'none';
-    document.getElementById('healthierOptions').style.display = goal === 'healthier' ? 'block' : 'none';
-    document.getElementById('scaleOptions').style.display = goal === 'scale' ? 'block' : 'none';
-  });
-
-  // ===== OPTIONAL GEMINI CALL HELPER =====
-  async function callGemini(promptText) {
-    const apiKey = localStorage.getItem('koraplan_gemini_key');
-    if (!apiKey) return null;
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }]
-        })
-      });
-      if (!res.ok) return null;
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
-    } catch {
-      return null;
-    }
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const bufferSize = 2 * audioCtx.sampleRate;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+    const whiteNoise = audioCtx.createBufferSource();
+    whiteNoise.buffer = buffer; whiteNoise.loop = true;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass'; filter.frequency.value = 450;
+    const gain = audioCtx.createGain(); gain.gain.value = 0.04;
+    whiteNoise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    whiteNoise.start(0);
+    rainNode = gain;
+    btn.textContent = '🌧️ Kitchen Rain: On';
   }
 
-  // ===== SAMPLE DATA =====
-  function fillSampleRecipe() {
+  // ===== 4. RECIPE REWRITER ENGINE =====
+  function loadSampleRecipe() {
     document.getElementById('recipeInput').value =
 `Creamy Chicken & Cheese Pasta (Serves 4)
 - 400g spaghetti pasta
-- 300g chicken breast, diced
+- 300g diced chicken breast
 - 200ml heavy dairy cream
 - 2 tbsp butter
-- 80g parmesan cheese, grated
-- 1 tsp salt and black pepper
-
-1. Boil spaghetti in salted water until tender.
-2. Melt butter in a pan and fry chicken until golden.
-3. Pour in heavy cream and parmesan, simmer 4 mins, toss with pasta.`;
+- 80g parmesan cheese`;
   }
 
-  function fillSampleGrocery() {
+  function runRecipeRewriter() {
+    const raw = document.getElementById('recipeInput').value.trim();
+    const mode = document.getElementById('rewriteMode').value;
+    if (!raw) return alert('Paste a recipe first or click Load Sample Recipe.');
+
+    if (['lower-calorie', 'high-protein', 'scale-2x'].includes(mode) && !hasAccess('home')) {
+      return openModal('upgradeModal');
+    }
+    if (mode === 'scale-10x' && !hasAccess('business')) {
+      return openModal('upgradeModal');
+    }
+
+    const lines = raw.split('\n').map(l => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
+    const mult = mode === 'scale-2x' ? 2 : (mode === 'scale-10x' ? 10 : 1);
+
+    const rows = lines.slice(1).map(item => {
+      if (mult > 1) {
+        const scaled = item.replace(/(\d+(\.\d+)?)/g, m => (parseFloat(m) * mult));
+        return `<div class="swap-row"><span class="swap-old">${escapeHtml(item)}</span><span class="swap-new">&rarr; ${escapeHtml(scaled)}</span></div>`;
+      }
+      let swapped = item;
+      if (/chicken|beef|meat/i.test(item) && mode === 'vegan') swapped = 'Seasoned chickpeas or smoked tofu';
+      else if (/cream|milk/i.test(item)) swapped = mode === 'lower-calorie' ? 'Evaporated skim milk' : 'Unsweetened coconut cream';
+      else if (/butter/i.test(item)) swapped = 'Olive oil or plant spread';
+      else if (/parmesan|cheese/i.test(item)) swapped = 'Nutritional yeast + crushed cashews';
+      else if (/pasta|spaghetti/i.test(item) && mode === 'keto') swapped = 'Zucchini noodles (zoodles)';
+      else if (/pasta|spaghetti/i.test(item) && mode === 'gluten-free') swapped = 'Gluten-free brown rice pasta';
+
+      return swapped !== item
+        ? `<div class="swap-row"><span class="swap-old">${escapeHtml(item)}</span><span class="swap-new">&rarr; ${escapeHtml(swapped)}</span></div>`
+        : `<div class="swap-row"><span>${escapeHtml(item)}</span><span style="color:var(--ink-faint); font-size:11.5px;">Kept</span></div>`;
+    }).join('');
+
+    document.getElementById('recipeResultArea').innerHTML = `
+      <div class="result-box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <strong>✨ ${escapeHtml(lines[0])} (${mode.toUpperCase()})</strong>
+          <button class="btn btn-ghost" style="padding:4px 9px; font-size:11.5px;" onclick="saveOutputToVault('Recipe Rewrite: ${escapeHtml(lines[0])}')">+ Save to Vault</button>
+        </div>
+        ${rows}
+      </div>
+    `;
+  }
+
+  // ===== 5. GROCERY PRICE OPTIMIZER =====
+  function loadSampleGroceries() {
     document.getElementById('groceryInput').value =
 `2kg boneless chicken breast
 1 bottle extra virgin olive oil
 Imported parmesan cheese
-2 bags fresh baby spinach
-4 tubs Greek yogurt
-Imported breakfast cereal`;
+2 bags fresh baby spinach`;
   }
 
-  // ===== ENGINE 01: RECIPE REWRITER =====
-  const SWAP_DICTIONARIES = {
-    vegan: [
-      { match: /chicken|beef|pork|pancetta|bacon|meat|fish|tuna/i, swap: 'seasoned chickpeas or smoked tofu' },
-      { match: /heavy cream|cream|milk/i, swap: 'unsweetened coconut milk or oat cream' },
-      { match: /butter/i, swap: 'olive oil or plant-based margarine' },
-      { match: /parmesan|cheese|cheddar|mozzarella/i, swap: 'nutritional yeast + crushed cashews' },
-      { match: /eggs?/i, swap: 'flax eggs (1 tbsp ground flax + 3 tbsp water per egg)' },
-      { match: /honey/i, swap: 'maple syrup or date syrup' }
-    ],
-    vegetarian: [
-      { match: /chicken|beef|pork|pancetta|bacon|meat/i, swap: 'sliced portobello mushrooms or paneer/tofu' },
-      { match: /fish|tuna|shrimp/i, swap: 'hearts of palm or crispy chickpeas' }
-    ],
-    'gluten-free': [
-      { match: /spaghetti|pasta|macaroni|penne/i, swap: 'certified gluten-free brown rice or corn pasta' },
-      { match: /wheat flour|all-purpose flour|flour/i, swap: 'cassava flour or gluten-free oat flour' },
-      { match: /soy sauce/i, swap: 'tamari or coconut aminos' },
-      { match: /bread|breadcrumbs/i, swap: 'gluten-free breadcrumbs or crushed oats' }
-    ],
-    'dairy-free': [
-      { match: /heavy cream|cream/i, swap: 'full-fat coconut cream' },
-      { match: /milk/i, swap: 'unsweetened almond or oat milk' },
-      { match: /butter/i, swap: 'olive oil or dairy-free spread' },
-      { match: /parmesan|cheese|cheddar|yogurt/i, swap: 'dairy-free cashew cheese / coconut yogurt' }
-    ],
-    keto: [
-      { match: /spaghetti|pasta|rice|noodles/i, swap: 'zucchini noodles (zoodles) or cauliflower rice' },
-      { match: /sugar|honey/i, swap: 'erythritol or stevia sweetener' },
-      { match: /potato/i, swap: 'roasted cauliflower florets' }
-    ],
-    halal: [
-      { match: /pancetta|bacon|pork|ham/i, swap: 'smoked turkey strips or spiced beef' },
-      { match: /wine|beer|alcohol/i, swap: 'rich chicken/vegetable broth + splash of apple cider vinegar' }
-    ],
-    'lower calorie': [
-      { match: /heavy cream|cream/i, swap: 'evaporated skim milk or low-fat Greek yogurt' },
-      { match: /butter|oil/i, swap: '1 tsp olive oil spray (cuts ~180 kcal)' },
-      { match: /parmesan|cheese/i, swap: 'half portion reduced-fat cheese' }
-    ],
-    'lower sugar': [
-      { match: /sugar/i, swap: '50% less sugar + pure vanilla or cinnamon' },
-      { match: /honey|syrup/i, swap: 'unsweetened mashed banana or stevia' }
-    ],
-    'lower sodium': [
-      { match: /salt/i, swap: 'garlic powder, herbs, lemon zest & a pinch of potassium salt' },
-      { match: /soy sauce|stock cube|bouillon/i, swap: 'low-sodium homemade herb broth' }
-    ],
-    'higher protein': [
-      { match: /spaghetti|pasta|rice/i, swap: 'high-protein chickpea/lentil pasta or quinoa' },
-      { match: /cream|yogurt/i, swap: 'high-protein strained Greek yogurt' }
-    ]
-  };
-
-  async function rewriteRecipe() {
-    const raw = document.getElementById('recipeInput').value.trim();
-    const errEl = document.getElementById('recipeError');
-    const btn = document.getElementById('runRecipeBtn');
-    errEl.style.display = 'none';
-
-    if (!raw) {
-      errEl.textContent = 'Please paste a recipe first (or click "Load sample recipe").';
-      errEl.style.display = 'block';
-      return;
-    }
-
-    if (currentTier === 'starter') {
-      if (starterUses >= STARTER_LIMIT) {
-        errEl.innerHTML = 'You reached your 3 free Starter rewrites. <a href="#pricing">Upgrade to Home Cook (GHS 250/mo)</a> for unlimited access.';
-        errEl.style.display = 'block';
-        return;
-      }
-      starterUses++;
-      sessionStorage.setItem('koraplan_uses', String(starterUses));
-    }
-
-    btn.disabled = true;
-    btn.textContent = 'Rewriting...';
-
-    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-    const title = lines[0].replace(/\(serves.*\)/i, '').trim();
-    const goalDetail = activeGoal === 'scale'
-      ? `Scale by ${document.getElementById('scaleMultiplier').value}x`
-      : (activeGoal === 'dietary' ? document.getElementById('dietarySelect').value : document.getElementById('healthierSelect').value);
-
-    const aiText = await callGemini(`Rewrite this recipe for goal: ${goalDetail}. Keep it concise with bulleted ingredient swaps and numbered steps:\n\n${raw}`);
-    btn.disabled = false;
-    btn.textContent = 'Rewrite Recipe Now';
-
-    if (aiText) {
-      latestGeneratedItem = { type: 'Recipe Rewrite', title: `${title} (${goalDetail})`, body: aiText };
-      document.getElementById('recipeOutput').innerHTML = `
-        <div class="ticket">
-          <div class="ticket-head">
-            <div>
-              <div class="tk-brand">KoraPlan Gemini AI &bull; ${escapeHtml(goalDetail)}</div>
-              <div class="tk-title">${escapeHtml(title)}</div>
-            </div>
-            <div class="ticket-actions">
-              <button class="copy-btn" onclick="saveCurrentToVault()">Save to Vault</button>
-              <button class="copy-btn" onclick="copyTicketText('recipeOutput')">Copy</button>
-            </div>
-          </div>
-          <div style="white-space:pre-wrap; font-size:13.5px; line-height:1.65;">${escapeHtml(aiText)}</div>
-        </div>
-      `;
-      return;
-    }
-
-    let modeLabel = '';
-    let swaps = [];
-    let steps = [];
-
-    if (activeGoal === 'scale') {
-      const mult = parseFloat(document.getElementById('scaleMultiplier').value) || 2;
-      const have = document.getElementById('haveInput').value.trim();
-      modeLabel = `Scaled ${mult}x`;
-      lines.slice(1).forEach(line => {
-        if (/^\d+\./.test(line)) steps.push(line);
-        else {
-          const clean = line.replace(/^[-•*]\s*/, '');
-          const scaled = clean.replace(/(\d+(\.\d+)?)/g, (m) => {
-            const val = parseFloat(m) * mult;
-            return Number.isInteger(val) ? val : val.toFixed(1);
-          });
-          swaps.push({ old: clean, next: scaled });
-        }
-      });
-      if (have) swaps.push({ old: 'Pantry note', next: `Prioritized your available items: ${have}` });
-    } else {
-      const target = activeGoal === 'dietary'
-        ? document.getElementById('dietarySelect').value
-        : document.getElementById('healthierSelect').value;
-      modeLabel = target.toUpperCase();
-      const rules = SWAP_DICTIONARIES[target] || [];
-      lines.slice(1).forEach(line => {
-        if (/^\d+\./.test(line)) steps.push(line);
-        else {
-          const clean = line.replace(/^[-•*]\s*/, '');
-          let replaced = null;
-          for (const r of rules) {
-            if (r.match.test(clean)) { replaced = r.swap; break; }
-          }
-          swaps.push(replaced ? { old: clean, next: replaced } : { old: null, next: clean });
-        }
-      });
-    }
-
-    const changedCount = swaps.filter(s => s.old).length;
-    const remainNote = currentTier === 'starter'
-      ? `Starter plan: ${STARTER_LIMIT - starterUses} free rewrites left this session.`
-      : `Unlimited ${currentTier.toUpperCase()} access active.`;
-
-    const plainSummary = swaps.map(s => s.old ? `${s.old} -> ${s.next}` : s.next).join('\n');
-    latestGeneratedItem = { type: 'Recipe Rewrite', title: `${title} (${modeLabel})`, body: plainSummary };
-
-    document.getElementById('recipeOutput').innerHTML = `
-      <div class="ticket">
-        <div class="ticket-head">
-          <div>
-            <div class="tk-brand">KoraPlan Rewritten &bull; ${modeLabel}</div>
-            <div class="tk-title">${escapeHtml(title)}</div>
-          </div>
-          <div class="ticket-actions">
-            <button class="copy-btn" onclick="saveCurrentToVault()">Save to Vault</button>
-            <button class="copy-btn" onclick="copyTicketText('recipeOutput')">Copy</button>
-          </div>
-        </div>
-        <div class="ticket-note">✨ Made <strong>${changedCount} smart adjustment(s)</strong> for ${modeLabel}. ${remainNote}</div>
-        <div class="ticket-section-title">Ingredients</div>
-        ${swaps.map(s => s.old ? `
-          <div class="ticket-ing">
-            <span class="old">${escapeHtml(s.old)}</span>
-            <span class="new">&rarr; ${escapeHtml(s.next)}</span>
-          </div>
-        ` : `
-          <div class="ticket-ing">
-            <span>${escapeHtml(s.next)}</span>
-            <span style="color:var(--ink-faint); font-size:12px;">Kept</span>
-          </div>
-        `).join('')}
-        ${steps.length ? `
-          <div class="ticket-section-title">Method</div>
-          ${steps.map(st => `<div class="ticket-step">${escapeHtml(st)}</div>`).join('')}
-        ` : ''}
-      </div>
-    `;
-  }
-
-  // ===== ENGINE 02: GROCERY PRICE OPTIMIZER =====
-  const GROCERY_RULES = [
-    { match: /boneless chicken|chicken breast/i, swap: 'Whole chicken cut-up or drumsticks', save: 28 },
-    { match: /olive oil/i, swap: 'Local sunflower or vegetable cooking oil', save: 35 },
-    { match: /parmesan|imported cheese|cheddar/i, swap: 'Local wagashi or block mozzarella', save: 30 },
-    { match: /baby spinach|kale/i, swap: 'Fresh kontomire (cocoyam leaves)', save: 22 },
-    { match: /greek yogurt/i, swap: 'Plain natural bulk yogurt tub', save: 18 },
-    { match: /cereal|oats/i, swap: 'Bulk rolled oats or tom brown mix', save: 20 },
-    { match: /beef fillet|steak/i, swap: 'Stewing beef chunks or mackerel', save: 32 }
-  ];
-
-  function optimizeGroceries() {
+  function runGroceryOptimizer() {
     const raw = document.getElementById('groceryInput').value.trim();
-    const budget = parseFloat(document.getElementById('budgetInput').value) || 0;
-    if (!raw) {
-      alert('Please paste your grocery list first (or click "Load sample list").');
-      return;
-    }
+    if (!raw) return alert('Enter your grocery list first.');
+    const items = raw.split('\n').filter(Boolean);
+    let saved = 0;
+    const html = items.map(it => {
+      if (/chicken breast/i.test(it)) { saved += 28; return `<div class="swap-row"><span class="swap-old">${escapeHtml(it)}</span><span class="swap-new">&rarr; Whole cut-up chicken (-GHS 28)</span></div>`; }
+      if (/olive oil/i.test(it)) { saved += 35; return `<div class="swap-row"><span class="swap-old">${escapeHtml(it)}</span><span class="swap-new">&rarr; Local sunflower/vegetable oil (-GHS 35)</span></div>`; }
+      if (/cheese|parmesan/i.test(it)) { saved += 30; return `<div class="swap-row"><span class="swap-old">${escapeHtml(it)}</span><span class="swap-new">&rarr; Local wagashi / block mozzarella (-GHS 30)</span></div>`; }
+      if (/spinach/i.test(it)) { saved += 20; return `<div class="swap-row"><span class="swap-old">${escapeHtml(it)}</span><span class="swap-new">&rarr; Fresh kontomire leaves (-GHS 20)</span></div>`; }
+      return `<div class="swap-row"><span>${escapeHtml(it)}</span><span style="color:var(--ink-faint); font-size:11.5px;">Best price</span></div>`;
+    }).join('');
 
-    const items = raw.split('\n').map(l => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
-    let totalSaved = 0;
+    document.getElementById('groceryResultArea').innerHTML = `
+      <div class="result-box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <strong style="color:var(--green);">💰 Estimated Market Savings: GHS ${saved}</strong>
+          <button class="btn btn-ghost" style="padding:4px 9px; font-size:11.5px;" onclick="saveOutputToVault('Grocery Market List (Saved GHS ${saved})')">+ Save to Vault</button>
+        </div>
+        ${html}
+      </div>
+    `;
+  }
 
-    const results = items.map(item => {
-      for (const r of GROCERY_RULES) {
-        if (r.match.test(item)) {
-          totalSaved += r.save;
-          return { old: item, next: r.swap, save: r.save };
-        }
-      }
-      return { old: null, next: item, save: 0 };
-    });
-
-    const swapCount = results.filter(r => r.old).length;
-    latestGeneratedItem = {
-      type: 'Grocery List',
-      title: `Saved ~GHS ${totalSaved} on Market List`,
-      body: results.map(r => r.old ? `${r.old} -> ${r.next} (-GHS ${r.save})` : r.next).join('\n')
+  // ===== 6. 7-DAY MEAL PLANNER =====
+  function runMealPlanner() {
+    const style = document.getElementById('mealPlanStyle').value;
+    const budget = document.getElementById('mealPlanBudget').value || 300;
+    const plans = {
+      ghanaian: [
+        'Mon: Tom Brown & Eggs • Waakye & Grilled Fish • Kontomire Stew & Yam',
+        'Tue: Oats & Groundnut Paste • Jollof & Spiced Chicken • Okro Soup & Banku',
+        'Wed: Avocado Omelette Toast • Red-Red (Beans & Plantain) • Grilled Tilapia',
+        'Thu: Hausa Koko & Koose • Plain Rice & Palava Sauce • Light Soup & Fufu',
+        'Fri: Fruit Smoothie & Eggs • Fried Rice & Drumstick • Garden Egg Stew & Plantain',
+        'Sat: Honey Pancakes • Assorted Jollof & Salad • Suya Skewers & Cucumber',
+        'Sun: Roasted Plantain & Omelette • Sunday Ampesi & Kontomire • Vegetable Couscous'
+      ],
+      student: [
+        'Mon: Oats & Milk • Gari Foto & Egg • Indomie Veggie Stir-Fry',
+        'Tue: Bread & Groundnut Paste • Rice & Egg Stew • Beans & Gari',
+        'Wed: Tom Brown • Spaghetti & Sardines • Boiled Yam & Sardine',
+        'Thu: Oats & Banana • Jollof & Egg • Gari Soakings & Groundnuts',
+        'Fri: Fried Egg & Bread • Fried Rice & Wing • Noodles & Veggies',
+        'Sat: Tea & Bread • Waakye Pack • Plantain & Egg Stew',
+        'Sun: Pancakes • Sunday Chicken Rice • Leftover Stir-Fry'
+      ],
+      protein: [
+        'Mon: 4-Egg Omelette + Oats • 200g Chicken Breast + Rice • Grilled Tilapia + Kontomire',
+        'Tue: Greek Yogurt + Nuts • Tuna Chickpea Bowl • Lean Beef Stir-Fry',
+        'Wed: Scrambled Eggs + Toast • Turkey Jollof + Avocado • Baked Mackerel + Sweet Potato',
+        'Thu: Protein Oats • Bambara Beans + Chicken • Egg Curry + Veggies',
+        'Fri: Boiled Eggs + Fruit • Grilled Mackerel + Quinoa • Chicken Pepper Soup',
+        'Sat: Protein Pancakes • Suya Chicken Bowl • Tuna Omelette + Salad',
+        'Sun: 3 Eggs + Avocado • Roast Chicken + Yam • Light Fish Soup'
+      ],
+      vegan: [
+        'Mon: Coconut Oats • Red-Red (Beans & Plantain) • Mushroom Kontomire + Yam',
+        'Tue: Peanut Butter Toast • Veggie Jollof + Chickpeas • Okro Mushroom Soup + Banku',
+        'Wed: Smoothie Bowl • Vegan Waakye + Avocado • Lentil Tomato Curry + Rice',
+        'Thu: Hausa Koko & Koose • Sweet Potato Black Bean Bowl • Garden Egg Stew + Plantain',
+        'Fri: Almond Oats • Tofu Veggie Fried Rice • Chickpea Coconut Curry',
+        'Sat: Vegan Banana Pancakes • Spiced Mushroom Suya • Vegetable Couscous',
+        'Sun: Avocado Tomato Toast • Vegan Ampesi & Palava • Light Vegetable Broth'
+      ]
     };
-
-    document.getElementById('groceryOutput').innerHTML = `
-      <div class="ticket">
-        <div class="ticket-head">
-          <div>
-            <div class="tk-brand">KoraPlan Grocery Optimizer</div>
-            <div class="tk-title">Est. Savings: ~GHS ${totalSaved}</div>
-          </div>
-          <div class="ticket-actions">
-            <button class="copy-btn" onclick="saveCurrentToVault()">Save to Vault</button>
-            <button class="copy-btn" onclick="copyTicketText('groceryOutput')">Copy List</button>
-          </div>
+    const rows = (plans[style] || plans.ghanaian).map(d => `<div class="swap-row"><span>${d}</span></div>`).join('');
+    document.getElementById('plannerResultArea').innerHTML = `
+      <div class="result-box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <strong>📅 7-Day Plan (Budget: GHS ${budget}/wk)</strong>
+          <button class="btn btn-ghost" style="padding:4px 9px; font-size:11.5px;" onclick="saveOutputToVault('7-Day Meal Plan (GHS ${budget}/wk)')">+ Save to Vault</button>
         </div>
-        <div class="ticket-note">
-          🛒 Found <strong>${swapCount} Cedi-saving swap(s)</strong>${budget ? ` to keep your basket within your <strong>GHS ${budget}</strong> target` : ''}.
-        </div>
-        <div class="ticket-section-title">Optimized Market List</div>
-        ${results.map(r => r.old ? `
-          <div class="ticket-ing">
-            <span class="old">${escapeHtml(r.old)}</span>
-            <span class="new">&rarr; ${escapeHtml(r.next)} (-GHS ${r.save})</span>
-          </div>
-        ` : `
-          <div class="ticket-ing">
-            <span>${escapeHtml(r.next)}</span>
-            <span style="color:var(--ink-faint); font-size:12px;">Best value</span>
-          </div>
-        `).join('')}
+        ${rows}
       </div>
     `;
   }
 
-  // ===== ENGINE 03: 7-DAY MEAL & MACRO PLANNER =====
-  const MEAL_TEMPLATES = {
-    'ghanaian-modern': [
-      ['Mon', 'Tom Brown & Boiled Eggs', 'Waakye with Grilled Fish & Salad', 'Light Kontomire Stew & Boiled Yam'],
-      ['Tue', 'Oats with Groundnut Paste & Banana', 'Jollof Rice with Spiced Chicken', 'Okro Soup & Banku (1 ball)'],
-      ['Wed', 'Wheat Bread, Avocado & Omelette', 'Red-Red (Beans & Fried Ripe Plantain)', 'Grilled Tilapia & Pepper Sauce'],
-      ['Thu', 'Hausa Koko & Koose', 'Plain Rice & Palava Sauce', 'Chicken Light Soup & Fufu'],
-      ['Fri', 'Fruit Smoothie & Boiled Eggs', 'Fried Rice & Grilled Drumstick', 'Garden Egg Stew & Boiled Plantain'],
-      ['Sat', 'Pancakes with Honey & Tea', 'Assorted Jollof & Coleslaw', 'Suya Skewers & Cucumber Salad'],
-      ['Sun', 'Tea, Omelette & Roasted Plantain', 'Special Sunday Ampesi & Kontomire', 'Light Vegetable Soup & Couscous']
-    ],
-    'student-budget': [
-      ['Mon', 'Oats & Milk', 'Gari Foto with Boiled Egg', 'Indomie Stir-Fry with Veggies & Egg'],
-      ['Tue', 'Bread & Groundnut Paste', 'Plain Rice & Tomato Egg Stew', 'Beans & Gari'],
-      ['Wed', 'Tom Brown Porridge', 'Spaghetti & Sardine Sauce', 'Boiled Yam & Pepper Sardine'],
-      ['Thu', 'Oats & Banana', 'Jollof Rice & Boiled Egg', 'Gari Soakings with Groundnuts & Milk'],
-      ['Fri', 'Bread & Fried Egg', 'Fried Rice & Chicken Wing', 'Instant Noodles & Veggies'],
-      ['Sat', 'Tea & Bread', 'Waakye (Hostel Pack)', 'Boiled Plantain & Egg Stew'],
-      ['Sun', 'Pancakes', 'Sunday Rice & Chicken Stew', 'Leftover Rice Stir-Fry']
-    ],
-    'high-protein': [
-      ['Mon', '4 Egg Omelette + Oats', '200g Grilled Chicken Breast + Brown Rice', 'Grilled Tilapia + Steamed Kontomire'],
-      ['Tue', 'Greek Yogurt + Nuts + Banana', 'Tuna & Chickpea Salad Bowl', 'Lean Beef Stir-Fry + Veggies'],
-      ['Wed', 'Scrambled Eggs + Whole Wheat Toast', 'Turkey Breast Jollof + Avocado', 'Baked Mackerel + Roasted Sweet Potato'],
-      ['Thu', 'Protein Oats + Peanut Butter', 'Bambara Beans + Grilled Chicken', 'Egg White Curry + Cauliflower Rice'],
-      ['Fri', 'Boiled Eggs + Fruit Bowl', 'Grilled Salmon/Mackerel + Quinoa', 'Chicken Pepper Soup + Veggies'],
-      ['Sat', 'Protein Pancakes', 'Suya Chicken Bowl + Couscous', 'Tuna Omelette + Garden Salad'],
-      ['Sun', '3 Eggs + Avocado Toast', 'Roast Chicken + Boiled Yam', 'Light Fish Soup + Greens']
-    ],
-    'plant-based': [
-      ['Mon', 'Coconut Oats + Chia Seeds', 'Red-Red (Black-Eyed Peas & Plantain)', 'Mushroom & Kontomire Stew + Yam'],
-      ['Tue', 'Peanut Butter Toast + Banana', 'Vegetable Jollof + Spiced Chickpeas', 'Okro & Mushroom Soup + Banku'],
-      ['Wed', 'Fruit & Oat Smoothie Bowl', 'Waakye with Avocado & Shito (Vegan)', 'Lentil & Tomato Curry + Rice'],
-      ['Thu', 'Hausa Koko + Koose', 'Roasted Sweet Potato & Black Bean Bowl', 'Garden Egg Stew + Boiled Plantain'],
-      ['Fri', 'Almond Milk Oats + Berries', 'Tofu & Veggie Fried Rice', 'Chickpea Coconut Curry'],
-      ['Sat', 'Vegan Banana Pancakes', 'Spiced Mushroom Suya + Salad', 'Vegetable Couscous'],
-      ['Sun', 'Avocado & Tomato Toast', 'Sunday Vegan Ampesi & Palava Sauce', 'Light Vegetable Broth']
-    ]
-  };
+  // ===== 7. CATERING PRICING ENGINE =====
+  function runCaterPricing() {
+    const dish = document.getElementById('caterDish').value.trim() || 'Event Package';
+    const plates = Math.max(1, parseInt(document.getElementById('caterPlates').value, 10) || 1);
+    const ing = parseFloat(document.getElementById('caterIng').value) || 0;
+    const overhead = parseFloat(document.getElementById('caterOverhead').value) || 0;
+    const margin = Math.min(85, Math.max(5, parseFloat(document.getElementById('caterMargin').value) || 35));
 
-  async function generateMealPlan() {
-    const style = document.getElementById('mealStyle').value;
-    const budget = document.getElementById('mealBudget').value || 300;
-    const cals = document.getElementById('mealCalories').value || 2100;
-    const notes = document.getElementById('mealNotes').value.trim();
-    const btn = document.getElementById('runPlannerBtn');
+    const baseCost = ing + overhead;
+    const pricePerPlate = baseCost / (1 - margin / 100);
+    const totalQuote = pricePerPlate * plates;
+    const netProfit = (pricePerPlate - baseCost) * plates;
 
-    btn.disabled = true;
-    btn.textContent = 'Building 7-Day Plan...';
-
-    const aiPlan = await callGemini(`Create a concise 7-day meal plan (Mon-Sun: Breakfast, Lunch, Dinner) for style "${style}", weekly budget GHS ${budget}, ~${cals} kcal/day. Notes: ${notes || 'None'}.`);
-    btn.disabled = false;
-    btn.textContent = 'Generate 7-Day Meal Plan';
-
-    if (aiPlan) {
-      latestGeneratedItem = { type: '7-Day Meal Plan', title: `${style} (GHS ${budget}/wk)`, body: aiPlan };
-      document.getElementById('plannerOutput').innerHTML = `
-        <div class="ticket">
-          <div class="ticket-head">
-            <div>
-              <div class="tk-brand">KoraPlan Gemini AI &bull; GHS ${budget}/wk</div>
-              <div class="tk-title">7-Day Custom Meal Plan</div>
-            </div>
-            <div class="ticket-actions">
-              <button class="copy-btn" onclick="saveCurrentToVault()">Save to Vault</button>
-              <button class="copy-btn" onclick="copyTicketText('plannerOutput')">Copy</button>
-            </div>
-          </div>
-          <div style="white-space:pre-wrap; font-size:13.5px; line-height:1.65;">${escapeHtml(aiPlan)}</div>
+    document.getElementById('caterResultArea').innerHTML = `
+      <div class="result-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong>🧾 Quote: ${escapeHtml(dish)} (${plates} Plates)</strong>
+          <button class="btn btn-ghost" style="padding:4px 9px; font-size:11.5px;" onclick="saveOutputToVault('Catering Quote: ${escapeHtml(dish)} - GHS ${totalQuote.toFixed(2)}')">+ Save to Vault</button>
         </div>
-      `;
-      return;
-    }
-
-    const days = MEAL_TEMPLATES[style] || MEAL_TEMPLATES['ghanaian-modern'];
-    const summaryText = days.map(d => `${d[0]}: B: ${d[1]} | L: ${d[2]} | D: ${d[3]}`).join('\n');
-    latestGeneratedItem = { type: '7-Day Meal Plan', title: `7-Day Plan (GHS ${budget}/wk)`, body: summaryText };
-
-    document.getElementById('plannerOutput').innerHTML = `
-      <div class="ticket">
-        <div class="ticket-head">
-          <div>
-            <div class="tk-brand">KoraPlan Meal Planner &bull; ~${cals} kcal/day</div>
-            <div class="tk-title">7-Day Schedule (Budget: GHS ${budget})</div>
-          </div>
-          <div class="ticket-actions">
-            <button class="copy-btn" onclick="saveCurrentToVault()">Save to Vault</button>
-            <button class="copy-btn" onclick="copyTicketText('plannerOutput')">Copy</button>
-          </div>
-        </div>
-        ${notes ? `<div class="ticket-note">📝 Tailored with note: <strong>${escapeHtml(notes)}</strong></div>` : ''}
-        ${days.map(d => `
-          <div class="ticket-step">
-            <strong>${d[0]}:</strong> 🌅 ${d[1]} &bull; ☀️ ${d[2]} &bull; 🌙 ${d[3]}
-          </div>
-        `).join('')}
+        <div class="swap-row"><span>Recommended Client Price / Plate</span><strong style="color:var(--teal);">GHS ${pricePerPlate.toFixed(2)}</strong></div>
+        <div class="swap-row"><span>Total Client Invoice (${plates}x)</span><strong>GHS ${totalQuote.toFixed(2)}</strong></div>
+        <div class="swap-row"><span>Estimated Take-Home Profit (${margin}%)</span><strong style="color:var(--green);">+GHS ${netProfit.toFixed(2)}</strong></div>
       </div>
     `;
   }
 
-  // ===== ENGINE 04: MICRO-CATERER PRICING =====
-  function calculatePricing() {
-    const dish = document.getElementById('dishName').value.trim() || 'Catering Order';
-    const ing = parseFloat(document.getElementById('ingredientCost').value) || 0;
-    const overhead = parseFloat(document.getElementById('overheadCost').value) || 0;
-    const mins = parseFloat(document.getElementById('laborMinutes').value) || 0;
-    const rate = parseFloat(document.getElementById('laborRate').value) || 0;
-    const margin = Math.min(89, Math.max(0, parseFloat(document.getElementById('marginPct').value) || 30));
-    const plates = Math.max(1, parseInt(document.getElementById('plateCount').value, 10) || 1);
+  // ===== 8. LIVE COMMUNITY KITCHENS =====
+  const ROOMS = [
+    { id: 'accra', name: '🇬🇭 Accra Catering & Event Prep', online: 54, desc: 'Caterers & bakers pricing bulk weekend orders • 25/5 sprints' },
+    { id: 'sunday', name: '🍲 Sunday Family Meal-Prep Club', online: 41, desc: 'Batch cooking stews, jollof bases & weekly freezer packs' },
+    { id: 'fit', name: '💪 High-Protein Macro Kitchen', online: 29, desc: 'Clean meal prep & calorie tracking accountability' },
+    { id: 'student', name: '🎓 Campus & Hostel Budget Cooks', online: 18, desc: 'Fast 15-minute meals under GHS 30' }
+  ];
+  let activeRoomId = null;
 
-    const laborPerPlate = (mins / 60) * rate;
-    const baseCostPerPlate = ing + overhead + laborPerPlate;
-    const sellPricePerPlate = baseCostPerPlate / (1 - (margin / 100));
-    const profitPerPlate = sellPricePerPlate - baseCostPerPlate;
-
-    const totalRevenue = sellPricePerPlate * plates;
-    const totalCost = baseCostPerPlate * plates;
-    const totalProfit = profitPerPlate * plates;
-
-    latestGeneratedItem = {
-      type: 'Catering Quote',
-      title: `${dish} (${plates} plates)`,
-      body: `Price/Plate: GHS ${sellPricePerPlate.toFixed(2)} | Client Total: GHS ${totalRevenue.toFixed(2)} | Net Profit: GHS ${totalProfit.toFixed(2)}`
-    };
-
-    document.getElementById('caterOutput').innerHTML = `
-      <div class="ticket">
-        <div class="ticket-head">
-          <div>
-            <div class="tk-brand">KoraPlan Caterer Quote &bull; ${plates} Plates</div>
-            <div class="tk-title">${escapeHtml(dish)}</div>
-          </div>
-          <div class="ticket-actions">
-            <button class="copy-btn" onclick="saveCurrentToVault()">Save to Vault</button>
-            <button class="copy-btn" onclick="copyTicketText('caterOutput')">Copy Quote</button>
-          </div>
+  function renderRooms() {
+    document.getElementById('kitchenRoomsGrid').innerHTML = ROOMS.map(r => `
+      <div class="room-card ${activeRoomId === r.id ? 'joined' : ''}">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>${r.name}</strong>
+          <span class="pill-tag free">${r.online} online</span>
         </div>
-
-        <div class="price-hero-box">
-          <div>
-            <div class="lbl">Recommended Price / Plate</div>
-            <div class="val">GHS ${sellPricePerPlate.toFixed(2)}</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="lbl">Client Total (${plates}x)</div>
-            <div class="val" style="font-size:22px;">GHS ${totalRevenue.toFixed(2)}</div>
-          </div>
-        </div>
-
-        <div class="ticket-section-title">Per-Plate Cost Breakdown</div>
-        <div class="kv-row"><span>Ingredients</span><span>GHS ${ing.toFixed(2)}</span></div>
-        <div class="kv-row"><span>Prep Labor (${mins} mins @ GHS ${rate}/hr)</span><span>GHS ${laborPerPlate.toFixed(2)}</span></div>
-        <div class="kv-row"><span>Packaging &amp; Fuel Overhead</span><span>GHS ${overhead.toFixed(2)}</span></div>
-        <div class="kv-row"><span>True Base Cost / Plate</span><strong>GHS ${baseCostPerPlate.toFixed(2)}</strong></div>
-        <div class="kv-row"><span style="color:var(--green);">Net Profit / Plate (${margin}% margin)</span><strong style="color:var(--green);">+GHS ${profitPerPlate.toFixed(2)}</strong></div>
-
-        <div class="ticket-section-title">Order Summary (${plates} Plates)</div>
-        <div class="kv-row"><span>Total Expenses to Cover</span><span>GHS ${totalCost.toFixed(2)}</span></div>
-        <div class="kv-row total"><span>Your Take-Home Profit</span><span style="color:var(--green);">GHS ${totalProfit.toFixed(2)}</span></div>
-      </div>
-    `;
-  }
-
-  // ===== ENGINE 05: KITCHEN PREP TIMER (EXECUTIVE) =====
-  let timerSecondsLeft = 25 * 60;
-  let timerInterval = null;
-
-  function updateTimerDisplay() {
-    const m = String(Math.floor(timerSecondsLeft / 60)).padStart(2, '0');
-    const s = String(timerSecondsLeft % 60).padStart(2, '0');
-    document.getElementById('timerClock').textContent = `${m}:${s}`;
-  }
-
-  function setTimerPreset(mins) {
-    document.getElementById('timerMinutesInput').value = mins;
-    resetKitchenTimer();
-  }
-
-  function startKitchenTimer() {
-    if (timerInterval) return;
-    timerInterval = setInterval(() => {
-      if (timerSecondsLeft > 0) {
-        timerSecondsLeft--;
-        updateTimerDisplay();
-      } else {
-        pauseKitchenTimer();
-        const task = document.getElementById('timerTaskName').value || 'Kitchen Prep';
-        const log = document.getElementById('timerLogList');
-        const entry = document.createElement('div');
-        entry.className = 'ticket-step';
-        entry.innerHTML = `✅ <strong>${escapeHtml(task)}</strong> completed at ${new Date().toLocaleTimeString()}`;
-        if (log.querySelector('p')) log.innerHTML = '';
-        log.prepend(entry);
-        alert('⏰ KoraPlan Timer Done: ' + task);
-      }
-    }, 1000);
-  }
-
-  function pauseKitchenTimer() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-
-  function resetKitchenTimer() {
-    pauseKitchenTimer();
-    const mins = Math.max(1, parseInt(document.getElementById('timerMinutesInput').value, 10) || 25);
-    timerSecondsLeft = mins * 60;
-    updateTimerDisplay();
-  }
-
-  // ===== ENGINE 06: SAVED VAULT (EXECUTIVE) =====
-  function getVault() {
-    try { return JSON.parse(localStorage.getItem('koraplan_vault') || '[]'); }
-    catch { return []; }
-  }
-
-  function saveCurrentToVault() {
-    if (!hasTier('executive')) {
-      alert('👑 Saving items to your KoraPlan Vault is an Executive VIP (GHS 500/mo) feature!');
-      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-    if (!latestGeneratedItem) return;
-    const vault = getVault();
-    vault.unshift({ ...latestGeneratedItem, savedAt: new Date().toLocaleString() });
-    localStorage.setItem('koraplan_vault', JSON.stringify(vault.slice(0, 50)));
-    renderVault();
-    alert('Saved to your KoraPlan Executive Vault!');
-  }
-
-  function renderVault() {
-    const vault = getVault();
-    document.getElementById('vaultCount').textContent = vault.length;
-    const list = document.getElementById('vaultItemsList');
-    if (!vault.length) {
-      list.innerHTML = `<p style="font-size:14px; color:var(--ink-dim);">Your vault is empty. Generate a recipe rewrite, meal plan, or catering quote and click <strong>"Save to Vault"</strong>.</p>`;
-      return;
-    }
-    list.innerHTML = vault.map((item) => `
-      <div class="ticket-step" style="padding:12px 0;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <strong>[${escapeHtml(item.type)}] ${escapeHtml(item.title)}</strong>
-          <span style="font-size:11.5px; color:var(--ink-faint);">${escapeHtml(item.savedAt)}</span>
-        </div>
-        <div style="font-size:13px; color:var(--ink-dim); white-space:pre-wrap;">${escapeHtml(item.body)}</div>
+        <p style="font-size:12.5px; color:var(--ink-dim);">${r.desc}</p>
+        <button class="btn ${activeRoomId === r.id ? 'btn-ghost' : 'btn-teal'}" style="padding:7px 12px; font-size:12px;" onclick="joinKitchen('${r.id}', '${r.name}')">
+          ${activeRoomId === r.id ? '✓ Seated in Kitchen' : 'Join Kitchen'}
+        </button>
       </div>
     `).join('');
   }
 
-  function clearVault() {
-    if (confirm('Clear all saved items in your KoraPlan Vault?')) {
-      localStorage.removeItem('koraplan_vault');
-      renderVault();
+  function joinKitchen(id, name) {
+    activeRoomId = id;
+    document.getElementById('activeRoomBanner').textContent = 'LIVE: ' + name;
+    renderRooms();
+    switchView('studio');
+  }
+
+  function createCustomKitchen() {
+    if (!hasAccess('executive')) return openModal('upgradeModal');
+    const name = prompt('Name your private KoraPlan Kitchen Room:');
+    if (name && name.trim()) {
+      ROOMS.unshift({ id: 'custom-' + Date.now(), name: '👑 ' + name.trim(), online: 1, desc: 'Private Executive Kitchen Station' });
+      renderRooms();
     }
   }
 
-  // ===== UTILITIES =====
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+  // ===== 9. KORA CHEF AI & AUTO-SAVING VAULT NOTEBOOK =====
+  async function sendAiChat() {
+    const input = document.getElementById('aiPromptInput');
+    const q = input.value.trim();
+    if (!q) return;
+
+    if (!hasAccess('home') && aiPromptsUsed >= 3) {
+      return openModal('upgradeModal');
+    }
+    aiPromptsUsed++;
+    sessionStorage.setItem('koraplan_ai_uses', String(aiPromptsUsed));
+
+    const feed = document.getElementById('aiChatFeed');
+    feed.innerHTML += `<div class="chat-msg user">${escapeHtml(q)}</div>`;
+    input.value = '';
+    feed.scrollTop = feed.scrollHeight;
+
+    const apiKey = localStorage.getItem('koraplan_gemini_key');
+    let reply = null;
+
+    if (apiKey) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: `You are Kora Chef AI inside KoraPlan (Ghanaian & global culinary/catering OS). Be concise, practical, and use GHS currency when pricing:\n\n${q}` }] }] })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        }
+      } catch {}
+    }
+
+    if (!reply) {
+      reply = `🍲 Kora Chef Tip for "${q}":\n• Keep food cost at 30–35% of your selling price.\n• Batch-prep base sauces (tomato-pepper stew, marinated protein) in 45-min sprints.\n• Connect a free Gemini API Key above for full custom recipes & menus!`;
+    }
+
+    feed.innerHTML += `<div class="chat-msg ai">${escapeHtml(reply)}</div>`;
+    feed.scrollTop = feed.scrollHeight;
   }
 
-  function copyTicketText(containerId) {
-    const text = document.getElementById(containerId).innerText;
-    navigator.clipboard.writeText(text).then(() => alert('Copied to clipboard!'));
+  function quickPrompt(text) {
+    document.getElementById('aiPromptInput').value = text;
+    sendAiChat();
   }
 
-  function openApiModal() {
-    document.getElementById('geminiKeyInput').value = localStorage.getItem('koraplan_gemini_key') || '';
-    document.getElementById('apiModal').classList.add('open');
-  }
-  function closeApiModal() {
-    document.getElementById('apiModal').classList.remove('open');
-  }
-  function saveApiKey() {
-    const key = document.getElementById('geminiKeyInput').value.trim();
-    if (key) localStorage.setItem('koraplan_gemini_key', key);
-    else localStorage.removeItem('koraplan_gemini_key');
-    applyTierUI();
-    closeApiModal();
+  function attachNoteToChat() {
+    const note = document.getElementById('vaultNotebook').value.trim();
+    if (!note) return alert('Write something in your Kitchen Vault Notes first.');
+    document.getElementById('aiPromptInput').value = `Review and optimize my Kitchen Notes:\n${note}`;
   }
 
-  applyTierUI();
+  function autoSaveNotebook() {
+    const val = document.getElementById('vaultNotebook').value;
+    localStorage.setItem('koraplan_notebook', val);
+    const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+    document.getElementById('noteWordCount').textContent = `${words} words`;
+    document.getElementById('noteSaveStatus').textContent = '● Auto-saved';
+  }
+
+  function saveOutputToVault(summaryLine) {
+    const nb = document.getElementById('vaultNotebook');
+    nb.value = `• [${new Date().toLocaleTimeString()}] ${summaryLine}\n` + nb.value;
+    autoSaveNotebook();
+    alert('Saved to your Kitchen Vault Notes!');
+  }
+
+  function copyNotebook() {
+    navigator.clipboard.writeText(document.getElementById('vaultNotebook').value).then(() => alert('Kitchen Notes copied!'));
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+  }
+
+  // Init
+  document.getElementById('vaultNotebook').value = localStorage.getItem('koraplan_notebook') || '• Top priority: Price 50 plates of Event Jollof & Chicken\n• Market run: Kontomire, tomatoes, rice, packaging packs';
+  autoSaveNotebook();
+  renderRooms();
+  syncTierState();
 </script>
 </body>
 </html>
