@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="WXQgc_L6qR3iD4Y_-zJhdrlyY4TcXi1mKblhNUzvP_w" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1FB6AA">
+<link rel="apple-touch-icon" href="https://fav.farm/🍲">
 <title>KoraPlan — Smart Kitchen, Meal Planning & Catering OS by Kora Bora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -1670,6 +1673,12 @@ Imported breakfast cereal`;
   }
 
   applyTierUI();
+  // Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>
