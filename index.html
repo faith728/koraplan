@@ -899,8 +899,7 @@
         <li><span class="pf-icon">✓</span> Gemini AI key support</li>
         <li class="locked"><span class="pf-icon">🔒</span> Caterer Pricing &amp; Executive Suite</li>
       </ul>
-      https://selar.com/q468g57g29
-      <a class="pricing-cta" id="btnHome" https://selar.com/q468g57g29" target="_blank" rel="noopener" onclick="handleSelarClick(event, 'Home Cook (GHS 250)')">Pay on Selar &mdash; GHS 250</a>
+      <a class="pricing-cta" id="btnHome" href="https://selar.com/q468g57g29" target="_blank" rel="noopener">Pay on Selar &mdash; GHS 250</a>
     </div>
 
     <!-- BUSINESS -->
@@ -915,8 +914,7 @@
         <li><span class="pf-icon">✓</span> Bulk event scaling up to 50x</li>
         <li class="locked"><span class="pf-icon">🔒</span> Executive Prep Timer &amp; Vault</li>
       </ul>
-      https://selar.com/0otfvt170w
-      <a class="pricing-cta" id="btnBusiness" https://selar.com/0otfvt170w" target="_blank" rel="noopener" onclick="handleSelarClick(event, 'Food Business (GHS 300)')">Pay on Selar &mdash; GHS 300</a>
+      <a class="pricing-cta" id="btnBusiness" href="https://selar.com/0otfvt170w" target="_blank" rel="noopener">Pay on Selar &mdash; GHS 300</a>
     </div>
 
     <!-- EXECUTIVE (SPECIAL PLAN) -->
@@ -932,8 +930,7 @@
         <li><span class="pf-icon">✓</span> Full Gemini AI Custom Strategist</li>
         <li><span class="pf-icon">✓</span> Priority 1-on-1 Kora Bora support</li>
       </ul>
-      https://selar.com/0otfvt170w
-      <a class="pricing-cta" id="btnExecutive"  https://selar.com/0otfvt170w" target="_blank" rel="noopener" onclick="handleSelarClick(event, 'KoraPlan Executive (GHS 500)')">Pay on Selar &mdash; GHS 500</a>
+      <a class="pricing-cta" id="btnExecutive" href="https://selar.com/6771k99nb9" target="_blank" rel="noopener">Pay on Selar &mdash; GHS 500</a>
     </div>
   </div>
 
@@ -1052,14 +1049,6 @@
     aiBtn.classList.toggle('connected', Boolean(savedKey));
 
     renderVault();
-  }
-
-  function handleSelarClick(e, planName) {
-    const link = e.currentTarget.getAttribute('href');
-    if (link === 'https://selar.com') {
-      e.preventDefault();
-      alert('Setup Tip: Replace href="https://selar.com" in index.html with your exact Selar checkout link for ' + planName + '.\n\nSet that Selar product to redirect buyers to:\n• Home: https://faith728.github.io/koraplan/?unlock=home\n• Business: https://faith728.github.io/koraplan/?unlock=business\n• Executive: https://faith728.github.io/koraplan/?unlock=executive');
-    }
   }
 
   // ===== STUDIO TABS =====
