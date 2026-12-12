@@ -1,0 +1,25 @@
+{
+  "name": "KoraPlan Studio",
+  "short_name": "KoraPlan",
+  "description": "Smart Kitchen, Meal Planning & Catering OS by Kora Bora",
+  "start_url": "/koraplan/",
+  "scope": "/koraplan/",
+  "display": "standalone",
+  "background_color": "#0D1418",
+  "theme_color": "#1FB6AA",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "https://fav.farm/🍲",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://fav.farm/🍲",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
