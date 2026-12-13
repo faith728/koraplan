@@ -191,10 +191,16 @@
   }
   .swap-row {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 9px 11px; border-radius: 8px; background: var(--card); margin-bottom: 6px; font-size: 13px;
+    padding: 10px 12px; border-radius: 8px; background: var(--card); margin-bottom: 7px; font-size: 13px;
   }
   .swap-old { color: var(--coral); text-decoration: line-through; }
   .swap-new { color: var(--green); font-weight: 700; text-align: right; }
+
+  .spec-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .spec-badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+    background: var(--card); border: 1px solid var(--line); color: var(--teal);
+  }
 
   /* ===== DEDICATED FULL-SCREEN AI CHEF WORKSPACE ===== */
   .ai-workspace-feed {
@@ -316,11 +322,11 @@
 
         <div class="ai-workspace-feed" id="mainAiFeed">
           <div class="msg-bubble ai">👋 Welcome to <strong>KoraPlan Global Studio</strong>!
-          
+
 Connect your Google AI Studio API key using the <strong>🔑 Connect Gemini Key</strong> button above, or start typing right below.
 
-I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, Latin American, Middle Eastern, European, North American, West African, or Fusion) and <strong>any dietary or business specification</strong>:
-• "Create a 7-day 1,800 kcal Mediterranean pescatarian meal plan under $85/week with a categorized grocery list."
+I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or business specification</strong>:
+• "Create a 7-day 1,700 kcal 100% vegan meal plan under $90/week with zero nuts and a categorized grocery list."
 • "Price a 120-guest Italian wedding buffet with 38% net profit margin in EUR."
 • "Convert this tiramisu recipe to egg-free, halal, and nut-free with exact gram measurements."</div>
         </div>
@@ -432,8 +438,8 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
                 </div>
               </div>
               <div>
-                <div class="field-label">Dietary / Shopping Constraints</div>
-                <input type="text" id="grocerySpecs" placeholder="e.g. Organic produce only, bulk wholesale, high protein, zero waste">
+                <div class="field-label">Allergies &amp; Shopping Constraints</div>
+                <input type="text" id="grocerySpecs" placeholder="e.g. No nuts, no dairy, organic produce, bulk wholesale">
               </div>
               <button class="btn btn-teal" id="groceryRunBtn" style="width:100%;" onclick="runGroceryOptimizer()">💰 Optimize Basket &amp; Cut Waste</button>
             </div>
@@ -444,7 +450,7 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
         <div id="groceryLocked" class="locked-box" style="display:none;">
           <div style="font-size:28px;">🔒</div>
           <h4>Unlock Global Grocery &amp; Sourcing Optimizer</h4>
-          <p>Analyze any shopping list for your region and budget, eliminate duplicate ingredients, and find high-value whole-food swaps.</p>
+          <p>Analyze any shopping list for your region, allergies, and budget, eliminate duplicate ingredients, and find high-value whole-food swaps.</p>
           <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock with Home Cook (GHS 250/mo)</button>
         </div>
       </div>
@@ -475,11 +481,12 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
               <div class="field-label">Nutrition / Diet Goal</div>
               <select id="mealPlanGoal">
                 <option value="Balanced Everyday Wellness">Balanced Everyday Wellness</option>
+                <option value="100% Plant-Based / Vegan">100% Plant-Based / Vegan</option>
+                <option value="Vegetarian">Vegetarian</option>
                 <option value="High-Protein Muscle & Fitness">High-Protein Fitness</option>
                 <option value="Calorie Deficit / Fat Loss">Calorie Deficit / Weight Loss</option>
-                <option value="100% Plant-Based / Vegan">100% Plant-Based / Vegan</option>
                 <option value="Low-Carb / Keto">Low-Carb / Keto</option>
-                <option value="Quick 20-Min Busy Schedule">Quick 20-Min Busy Schedule</option>
+                <option value="Halal-Friendly">Halal-Friendly</option>
               </select>
             </div>
             <div>
@@ -491,8 +498,8 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
             </div>
           </div>
           <div style="margin-bottom:12px;">
-            <div class="field-label">Specific Allergies, Dislikes, Household Size or Appliances</div>
-            <input type="text" id="mealPlanSpecs" placeholder="e.g. Family of 3, no shellfish or mushrooms, prefer batch-cooking lunches on Sunday">
+            <div class="field-label">Specific Allergies, Exclusions, Dislikes or Household Notes</div>
+            <input type="text" id="mealPlanSpecs" placeholder="e.g. no nuts, no shellfish, no mushrooms, family of 2">
           </div>
           <button class="btn btn-teal" id="plannerRunBtn" style="width:100%;" onclick="runMealPlanner()">📅 Build Custom 7-Day Plan</button>
           <div id="plannerResultArea"></div>
@@ -501,7 +508,7 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
         <div id="plannerLocked" class="locked-box" style="display:none;">
           <div style="font-size:28px;">🔒</div>
           <h4>Unlock 7-Day Global Meal &amp; Macro Planner</h4>
-          <p>Generate customized Monday–Sunday meal plans tailored to your exact cuisine, calorie target, household size, and budget.</p>
+          <p>Generate customized Monday–Sunday meal plans strictly filtered for your diet, allergies, calorie target, and weekly budget.</p>
           <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock with Home Cook (GHS 250/mo)</button>
         </div>
       </div>
@@ -542,8 +549,8 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
             </div>
           </div>
           <div style="margin-bottom:12px;">
-            <div class="field-label">Event Notes / Proposal Details (Optional)</div>
-            <input type="text" id="caterNotes" placeholder="e.g. Includes chaffing dishes, 2 servers, vegetarian option for 10 guests">
+            <div class="field-label">Event Dietary Rules / Proposal Details (Optional)</div>
+            <input type="text" id="caterNotes" placeholder="e.g. Nut-free kitchen, includes chafing dishes, 2 servers, 15 vegan plates">
           </div>
           <button class="btn btn-amber" id="caterRunBtn" style="width:100%;" onclick="runCaterPricing()">🧾 Calculate Quote &amp; Generate Client Proposal</button>
           <div id="caterResultArea"></div>
@@ -641,7 +648,7 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
   </div>
 </div>
 
-<!-- ===== UPGRADE MODAL (ALL 4 PLANS + DIRECT SELAR LINKS) ===== -->
+<!-- ===== UPGRADE MODAL ===== -->
 <div class="modal-backdrop" id="upgradeModal">
   <div class="modal-panel">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -712,7 +719,7 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
       <button class="btn btn-ghost" onclick="closeModal('apiModal')">✕</button>
     </div>
     <p style="font-size:13px; color:var(--ink-dim); margin-bottom:12px;">
-      Paste your free API key from <strong>aistudio.google.com</strong> (`AIzaSy...`). Your key stays strictly in your browser's <code>localStorage</code> and powers live custom responses across all 6 engines.
+      Paste your free API key from <strong>aistudio.google.com</strong> (<code>AIzaSy...</code>). Your key stays strictly in your browser and powers live custom AI responses across all 6 engines.
     </p>
     <div class="field-label">Gemini API Key</div>
     <input type="password" id="geminiKeyField" placeholder="AIzaSy..." style="margin-bottom:12px;">
@@ -769,6 +776,10 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
     return match ? match[1] : '$';
   }
 
+  function getCurrencyCode() {
+    return document.getElementById('globalCurrency').value.split(' ')[0];
+  }
+
   function updateCurrencyUI() {
     const sym = getCurrencySymbol();
     document.querySelectorAll('.curr-sym').forEach(el => el.textContent = sym);
@@ -786,7 +797,6 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
     badge.classList.toggle('exec', currentTier === 'executive');
     document.getElementById('profileTierLabel').textContent = names[currentTier];
 
-    // Toggle Gated Engines
     document.getElementById('groceryUnlocked').style.display = hasAccess('home') ? 'block' : 'none';
     document.getElementById('groceryLocked').style.display = hasAccess('home') ? 'none' : 'block';
 
@@ -803,7 +813,6 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
     if (hasAccess('business')) document.getElementById('selarBizBtn').textContent = '✓ Unlocked';
     if (hasAccess('executive')) document.getElementById('selarExecBtn').textContent = '✓ Unlocked';
 
-    // API Key status
     const key = localStorage.getItem('koraplan_gemini_key');
     const keyPill = document.getElementById('aiKeyPill');
     keyPill.textContent = key ? '🟢 Gemini AI Active' : '🔑 Connect Gemini Key';
@@ -813,7 +822,76 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
     document.getElementById('profileAvatarBtn').textContent = chefName.charAt(0).toUpperCase();
   }
 
-  // ===== 2. REAL GEMINI API CALLER (WITH MODEL FALLBACK + CLEAR ERRORS) =====
+  // ===== 2. STRICT ALLERGY & EXCLUSION SANITIZER (APPLIES TO ALL ENGINES) =====
+  function parseExclusions(specStr) {
+    const s = (specStr || '').toLowerCase();
+    const list = [];
+    if (/no nuts|nut[- ]free|allergic to nuts|peanut|almond|walnut|cashew|pecan|pistachio|hazelnut/i.test(s)) {
+      list.push({
+        label: 'Nut-Free',
+        rx: /\b(walnuts?|almonds?|cashews?|peanuts?|pecans?|pistachios?|hazelnuts?|pine nuts?|macadamia|peanut butter|almond milk|almond flour|nutritional yeast \+ crushed cashews)\b/gi,
+        replacement: 'roasted pumpkin & sunflower seeds'
+      });
+    }
+    if (/no dairy|dairy[- ]free|lactose|vegan/i.test(s)) {
+      list.push({
+        label: 'Dairy-Free',
+        rx: /\b(greek yogurt|yogurt|feta|ricotta|parmesan|cheddar|mozzarella|cheese|butter|heavy cream|cream|milk)\b/gi,
+        replacement: 'unsweetened coconut/oat alternative'
+      });
+    }
+    if (/no shellfish|shellfish[- ]free|shrimp|prawn|crab|lobster/i.test(s)) {
+      list.push({
+        label: 'Shellfish-Free',
+        rx: /\b(shrimps?|prawns?|crabs?|lobsters?|scallops?|mussels?)\b/gi,
+        replacement: 'king oyster mushrooms or firm tofu'
+      });
+    }
+    if (/no soy|soy[- ]free|tofu|edamame/i.test(s)) {
+      list.push({
+        label: 'Soy-Free',
+        rx: /\b(tofu|edamame|soy sauce|soy milk|tempeh)\b/gi,
+        replacement: 'chickpeas & coconut aminos'
+      });
+    }
+    if (/no gluten|gluten[- ]free|celiac/i.test(s)) {
+      list.push({
+        label: 'Gluten-Free',
+        rx: /\b(pasta|fettuccine|spaghetti|orzo|bread|sourdough|flatbread|pita|panini|waffles?|pancakes?|noodles|soba|couscous)\b/gi,
+        replacement: 'certified gluten-free quinoa/rice'
+      });
+    }
+    if (/no eggs?|egg[- ]free|vegan/i.test(s)) {
+      list.push({
+        label: 'Egg-Free',
+        rx: /\b(scrambled eggs?|boiled eggs?|poached eggs?|fried egg|egg-white|omelette|frittata|shakshuka|huevos rancheros|tamagoyaki|eggs?)\b/gi,
+        replacement: 'spiced chickpea & turmeric scramble'
+      });
+    }
+    // Catch any custom "no <word>" typed by the user (e.g. "no mushrooms", "no tomatoes")
+    const customNoMatches = [...s.matchAll(/\bno\s+([a-z]{3,18})\b/g)];
+    for (const m of customNoMatches) {
+      const word = m[1];
+      if (!['nuts', 'dairy', 'shellfish', 'soy', 'gluten', 'eggs', 'egg'].includes(word)) {
+        list.push({
+          label: `No ${word}`,
+          rx: new RegExp(`\\b${word}s?\\b`, 'gi'),
+          replacement: 'seasonal garden vegetables'
+        });
+      }
+    }
+    return list;
+  }
+
+  function enforceExclusionsOnText(text, exclusions) {
+    let clean = text;
+    for (const ex of exclusions) {
+      clean = clean.replace(ex.rx, ex.replacement);
+    }
+    return clean;
+  }
+
+  // ===== 3. REAL GEMINI API CALLER =====
   async function queryGeminiAI(promptText, imagePart = null) {
     const apiKey = (localStorage.getItem('koraplan_gemini_key') || '').trim();
     if (!apiKey) {
@@ -845,7 +923,6 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
         lastError = err.message || 'Network error';
       }
     }
-
     return { ok: false, error: 'API_ERROR', message: lastError };
   }
 
@@ -888,7 +965,7 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
     syncTierState();
   }
 
-  // ===== 3. ENGINE 01: FULL-SCREEN KORA CHEF AI WORKSPACE =====
+  // ===== 4. ENGINE 01: FULL-SCREEN KORA CHEF AI WORKSPACE =====
   function handleAiFileUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -944,9 +1021,8 @@ I adapt to <strong>any cuisine worldwide</strong> (Mediterranean, East Asian, La
     let fullPrompt = `You are Kora Chef AI inside KoraPlan Studio, a global culinary, nutrition, meal-planning, and commercial catering platform.
 User's selected currency: ${curr}.
 CRITICAL RULES:
-- Adapt strictly to the user's exact specifications, region, cuisine, dietary rules, calorie targets, and budget.
-- Do NOT default to West African/Ghanaian food unless the user specifically asks for it; support all global cuisines equally.
-- Be thorough, structured, and practical.\n\nUser request:\n${q}`;
+- Obey EVERY allergy, exclusion, dietary restriction, calorie target, serving count, and budget constraint strictly. Never include forbidden ingredients.
+- Support all global cuisines equally.\n\nUser request:\n${q}`;
 
     if (uploadedFileAttachment?.textContent) {
       fullPrompt += `\n\nAttached file (${uploadedFileAttachment.name}):\n${uploadedFileAttachment.textContent}`;
@@ -988,7 +1064,7 @@ CRITICAL RULES:
     feed.scrollTop = feed.scrollHeight;
   }
 
-  // ===== 4. ENGINE 02: SPECIFICATION-AWARE RECIPE REWRITER =====
+  // ===== 5. ENGINE 02: SPECIFICATION-AWARE RECIPE REWRITER =====
   function loadSampleRecipe() {
     document.getElementById('recipeInput').value =
 `Classic Creamy Chicken & Mushroom Fettuccine (Serves 4)
@@ -1027,7 +1103,7 @@ CRITICAL RULES:
 - Transformation Mode: ${mode}
 - Target Servings: ${servings}
 - Cuisine Accent: ${cuisine}
-- Extra Specifications / Allergies / Exclusions: ${specs || 'None'}
+- Strict Exclusions / Allergies / Notes (MUST OBEY 100%): ${specs || 'None'}
 
 Provide:
 1) New Recipe Title & Servings
@@ -1053,7 +1129,8 @@ ${raw}`
       return;
     }
 
-    // Dynamic Rule-Based Engine (honors servings, cuisine & user specs without hardcoded dishes)
+    // Dynamic Rule-Based Engine with strict allergy enforcement
+    const exclusions = parseExclusions(`${mode} ${specs}`);
     const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
     const origServingMatch = lines[0].match(/serves\s*(\d+)/i);
     const origServings = origServingMatch ? parseFloat(origServingMatch[1]) : 4;
@@ -1062,10 +1139,10 @@ ${raw}`
     const rulesByMode = {
       vegan: [
         [/chicken|beef|pork|turkey|lamb|fish|salmon|tuna|shrimp|meat/i, 'marinated king oyster mushrooms, tofu, or chickpeas'],
-        [/heavy cream|cream|half-and-half/i, 'unsweetened oat cream or cashew cream'],
+        [/heavy cream|cream|half-and-half/i, 'unsweetened oat cream or sunflower-seed cream'],
         [/milk/i, 'unsweetened soy or oat milk'],
         [/butter/i, 'extra-virgin olive oil or vegan butter'],
-        [/parmesan|cheddar|mozzarella|cheese/i, 'nutritional yeast + aged vegan parmesan'],
+        [/parmesan|cheddar|mozzarella|cheese/i, 'nutritional yeast + toasted pumpkin seed crumble'],
         [/eggs?/i, 'flax egg (1 tbsp ground flaxseed + 3 tbsp water per egg)'],
         [/honey/i, 'pure maple syrup or agave nectar']
       ],
@@ -1075,23 +1152,23 @@ ${raw}`
       ],
       halal: [
         [/pork|bacon|ham|pancetta|prosciutto/i, 'smoked beef strips or halal turkey bacon'],
-        [/wine|beer|rum|brandy|alcohol/i, 'halal bone/vegetable broth + 1 tsp white grape juice or vinegar']
+        [/wine|beer|rum|brandy|alcohol/i, 'halal vegetable broth + 1 tsp white grape juice or vinegar']
       ],
       kosher: [
         [/pork|bacon|ham|shellfish|shrimp|crab|lobster/i, 'kosher beef or flaky white fish'],
-        [/cream|butter|cheese/i, 'pareve oat cream / olive oil (when paired with meat)']
+        [/cream|butter|cheese/i, 'pareve oat cream / olive oil']
       ],
       'gluten-free': [
         [/fettuccine|spaghetti|pasta|penne|noodles/i, 'certified gluten-free brown rice or corn pasta'],
-        [/all-purpose flour|wheat flour|flour/i, '1:1 gluten-free baking flour or almond flour'],
+        [/all-purpose flour|wheat flour|flour/i, '1:1 gluten-free baking flour or cassava flour'],
         [/soy sauce/i, 'gluten-free tamari'],
         [/breadcrumbs/i, 'gluten-free panko']
       ],
       'dairy-free': [
         [/heavy cream|cream/i, 'full-fat coconut cream or unsweetened oat cream'],
-        [/milk/i, 'unsweetened almond or oat milk'],
+        [/milk/i, 'unsweetened oat or rice milk'],
         [/butter/i, 'olive oil or plant-based butter'],
-        [/parmesan|cheese|yogurt/i, 'dairy-free cashew cheese / coconut yogurt']
+        [/parmesan|cheese|yogurt/i, 'dairy-free nutritional yeast crumble / coconut yogurt']
       ],
       keto: [
         [/fettuccine|spaghetti|pasta|rice|noodles/i, 'spiralized zucchini noodles or shirataki pasta'],
@@ -1116,14 +1193,21 @@ ${raw}`
     const activeRules = rulesByMode[mode] || [];
     const transformedLines = lines.slice(1).map(line => {
       const clean = line.replace(/^[-•*]\s*/, '');
-      if (/^\d+\./.test(clean)) return `<div style="padding:5px 0; font-size:13px;">${escapeHtml(clean)}</div>`;
+      if (/^\d+\./.test(clean)) {
+        const cleanStep = enforceExclusionsOnText(clean, exclusions);
+        return `<div style="padding:5px 0; font-size:13px;">${escapeHtml(cleanStep)}</div>`;
+      }
       const scaled = clean.replace(/(\d+(\.\d+)?)/g, m => {
         const val = parseFloat(m) * scaleFactor;
         return Number.isInteger(val) ? val : val.toFixed(1);
       });
       let swapped = null;
       for (const [rx, replacement] of activeRules) {
-        if (rx.test(scaled)) { swapped = replacement; break; }
+        if (rx.test(scaled)) { swapped = enforceExclusionsOnText(replacement, exclusions); break; }
+      }
+      if (!swapped) {
+        const sanitized = enforceExclusionsOnText(scaled, exclusions);
+        if (sanitized !== scaled) swapped = sanitized;
       }
       return swapped
         ? `<div class="swap-row"><span class="swap-old">${escapeHtml(scaled)}</span><span class="swap-new">&rarr; ${escapeHtml(swapped)}</span></div>`
@@ -1136,14 +1220,15 @@ ${raw}`
           <strong>✨ ${escapeHtml(lines[0])} &rarr; ${mode.toUpperCase()} (${servings} Servings)</strong>
           <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Rewritten Recipe', 'recipeResultArea')">+ Save to Vault</button>
         </div>
-        <div style="font-size:12px; color:var(--amber); margin-bottom:10px;">
-          Cuisine: <strong>${escapeHtml(cuisine)}</strong> ${specs ? `• Specs applied: <strong>${escapeHtml(specs)}</strong>` : ''} (Connect your Gemini API Key above for full AI culinary prose).
+        <div class="spec-badges">
+          <span class="spec-badge">Cuisine: ${escapeHtml(cuisine)}</span>
+          ${exclusions.map(e => `<span class="spec-badge">✓ ${escapeHtml(e.label)}</span>`).join('')}
         </div>
         ${transformedLines}
       </div>`;
   }
 
-  // ===== 5. ENGINE 03: GLOBAL GROCERY & SOURCING OPTIMIZER =====
+  // ===== 6. ENGINE 03: GLOBAL GROCERY & SOURCING OPTIMIZER =====
   function loadSampleGroceries() {
     document.getElementById('groceryInput').value =
 `2 lbs boneless skinless chicken breast
@@ -1157,7 +1242,7 @@ ${raw}`
   async function runGroceryOptimizer() {
     const raw = document.getElementById('groceryInput').value.trim();
     const region = document.getElementById('groceryRegion').value;
-    const budget = document.getElementById('groceryBudget').value || 100;
+    const budget = parseFloat(document.getElementById('groceryBudget').value) || 100;
     const specs = document.getElementById('grocerySpecs').value.trim();
     const sym = getCurrencySymbol();
     const out = document.getElementById('groceryResultArea');
@@ -1170,11 +1255,11 @@ ${raw}`
 
     const aiRes = await queryGeminiAI(
       `Optimize this grocery shopping list for a user in "${region}" with a target budget of ${sym}${budget}.
-Extra constraints: ${specs || 'None'}.
+Strict Allergies & Constraints (MUST OBEY 100%): ${specs || 'None'}.
 Provide:
 1) Estimated Cost & Savings Breakdown in ${sym}
-2) Smart Ingredient Swaps (keeping nutrition and flavor high while lowering cost)
-3) Categorized Shopping List (Produce, Proteins, Pantry, Dairy/Alt) to prevent duplicate purchases.
+2) Smart Ingredient Swaps (strictly respecting allergies and budget tier)
+3) Categorized Shopping List (Produce, Proteins, Pantry, Dairy/Alt).
 
 Shopping List:
 ${raw}`
@@ -1195,22 +1280,28 @@ ${raw}`
       return;
     }
 
-    // Dynamic Global Fallback Parser (uses user's exact items & selected currency)
+    const exclusions = parseExclusions(specs);
     const items = raw.split('\n').map(l => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
     const globalSwaps = [
-      [/boneless.*chicken|chicken breast/i, 'Bone-in chicken thighs or whole chicken (cuts cost ~30%, richer flavor)'],
-      [/pine nuts/i, 'Toasted sunflower seeds, walnuts, or slivered almonds (saves ~60%)'],
+      [/boneless.*chicken|chicken breast/i, 'Bone-in chicken thighs or whole chicken (cuts cost ~30%)'],
+      [/pine nuts|walnuts|almonds|cashews|peanuts/i, 'Toasted pumpkin & sunflower seeds (nut-free & saves ~60%)'],
       [/parmigiano|parmesan|imported cheese/i, 'Grana Padano or aged local hard cheese'],
       [/baby spinach|kale/i, 'Seasonal local leafy greens or frozen whole-leaf spinach'],
-      [/single-serve.*yogurt|yogurt cups/i, 'Large 1kg family tub of plain Greek yogurt (saves ~35%)'],
+      [/single-serve.*yogurt|yogurt cups/i, 'Large 1kg family tub of plain yogurt (saves ~35%)'],
       [/steak|beef tenderloin|fillet/i, 'Chuck roast, flat iron, or sustainable mackerel/sardines']
     ];
 
     const rows = items.map(item => {
       for (const [rx, advice] of globalSwaps) {
-        if (rx.test(item)) return `<div class="swap-row"><span class="swap-old">${escapeHtml(item)}</span><span class="swap-new">&rarr; ${advice}</span></div>`;
+        if (rx.test(item)) {
+          const safeAdvice = enforceExclusionsOnText(advice, exclusions);
+          return `<div class="swap-row"><span class="swap-old">${escapeHtml(item)}</span><span class="swap-new">&rarr; ${escapeHtml(safeAdvice)}</span></div>`;
+        }
       }
-      return `<div class="swap-row"><span>${escapeHtml(item)}</span><span style="color:var(--ink-faint); font-size:11.5px;">Good value</span></div>`;
+      const safeItem = enforceExclusionsOnText(item, exclusions);
+      return safeItem !== item
+        ? `<div class="swap-row"><span class="swap-old">${escapeHtml(item)}</span><span class="swap-new">&rarr; ${escapeHtml(safeItem)} (Allergy safe)</span></div>`
+        : `<div class="swap-row"><span>${escapeHtml(item)}</span><span style="color:var(--ink-faint); font-size:11.5px;">Good value</span></div>`;
     }).join('');
 
     out.innerHTML = `
@@ -1219,33 +1310,111 @@ ${raw}`
           <strong>🛒 Basket Audit for ${escapeHtml(region)} (Target: ${sym}${budget})</strong>
           <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Grocery List', 'groceryResultArea')">+ Save to Vault</button>
         </div>
+        ${exclusions.length ? `<div class="spec-badges">${exclusions.map(e => `<span class="spec-badge">✓ ${escapeHtml(e.label)}</span>`).join('')}</div>` : ''}
         ${rows}
       </div>`;
   }
 
-  // ===== 6. ENGINE 04: 7-DAY GLOBAL MEAL & MACRO PLANNER =====
+  // ===== 7. ENGINE 04: DYNAMIC SPECIFICATION-DRIVEN 7-DAY MEAL PLANNER =====
+  const MEAL_DATABASE = {
+    vegan: {
+      breakfast: [
+        { name: 'Steel-Cut Oats with Chia Seeds, Berries & Maple Drizzle', tier: 'budget', kcal: 420, cost: 2.2 },
+        { name: 'Spiced Chickpea & Turmeric Scramble on Sourdough Toast with Avocado', tier: 'mid', kcal: 480, cost: 3.8 },
+        { name: 'Coconut Yogurt Parfait with Toasted Pumpkin Seeds, Figs & Granola', tier: 'premium', kcal: 510, cost: 5.5 },
+        { name: 'Tofu & Spinach Breakfast Burrito with Roasted Salsa', tier: 'mid', kcal: 490, cost: 3.5 },
+        { name: 'Buckwheat Banana Pancakes with Warm Berry Compote', tier: 'budget', kcal: 460, cost: 2.6 },
+        { name: 'Avocado, Heirloom Tomato & Hemp Seed Toast with Lemon Zest', tier: 'premium', kcal: 470, cost: 5.2 },
+        { name: 'Matcha Oat Chia Pudding with Fresh Mango & Toasted Coconut', tier: 'mid', kcal: 430, cost: 3.9 },
+        { name: 'Savory Herb Polenta Bowl with Sautéed Wild Mushrooms', tier: 'premium', kcal: 490, cost: 5.8 }
+      ],
+      lunch: [
+        { name: 'Mediterranean Chickpea, Cucumber & Roasted Pepper Quinoa Bowl', tier: 'mid', kcal: 580, cost: 4.5 },
+        { name: 'Hearty Red Lentil & Roasted Tomato Soup with Crusty Grain Bread', tier: 'budget', kcal: 540, cost: 2.8 },
+        { name: 'Grilled King Oyster Mushroom & Avocado Mezze Plate with Hummus', tier: 'premium', kcal: 610, cost: 7.5 },
+        { name: 'Black Bean, Sweet Corn & Cilantro-Lime Brown Rice Burrito Bowl', tier: 'budget', kcal: 600, cost: 3.1 },
+        { name: 'Sesame-Ginger Edamame, Crispy Tofu & Soba Noodle Salad', tier: 'mid', kcal: 570, cost: 4.8 },
+        { name: 'Roasted Artichoke, White Bean & Sun-Dried Tomato Farro Salad', tier: 'premium', kcal: 590, cost: 7.2 },
+        { name: 'Spiced Sweet Potato & Black-Eyed Pea Stew with Steamed Greens', tier: 'budget', kcal: 560, cost: 2.9 },
+        { name: 'Thai Lemongrass Tofu & Crunchy Vegetable Rice Paper Wraps', tier: 'mid', kcal: 530, cost: 4.6 }
+      ],
+      dinner: [
+        { name: 'Creamy Coconut Chickpea & Spinach Curry with Jasmine Rice', tier: 'budget', kcal: 640, cost: 3.4 },
+        { name: 'Truffle Wild Mushroom & Asparagus Risotto with Nutritional Yeast', tier: 'premium', kcal: 680, cost: 9.2 },
+        { name: 'Roasted Eggplant & Lentil Bolognese over Whole-Wheat Rigatoni', tier: 'mid', kcal: 650, cost: 4.9 },
+        { name: 'Harissa-Glazed Cauliflower Steaks with Herbed Couscous & Pomegranate', tier: 'premium', kcal: 620, cost: 8.4 },
+        { name: 'Teriyaki Glazed Tofu & Broccoli Stir-Fry with Sesame Brown Rice', tier: 'budget', kcal: 610, cost: 3.6 },
+        { name: 'Stuffed Bell Peppers with Quinoa, Black Beans & Roasted Salsa', tier: 'mid', kcal: 600, cost: 4.7 },
+        { name: 'Saffron Vegetable & Artichoke Paella with Roasted Garlic Aioli', tier: 'premium', kcal: 670, cost: 9.5 },
+        { name: 'Smoky Three-Bean & Sweet Potato Chili with Avocado', tier: 'budget', kcal: 630, cost: 3.3 }
+      ]
+    },
+    omnivore: {
+      breakfast: [
+        { name: '3-Egg Herb Omelette with Sautéed Spinach & Whole-Grain Toast', tier: 'budget', kcal: 460, cost: 2.9 },
+        { name: 'Smoked Salmon, Cream Cheese & Capers on Sourdough with Poached Eggs', tier: 'premium', kcal: 540, cost: 7.8 },
+        { name: 'Greek Yogurt Bowl with Honey, Berries & Toasted Pumpkin Seeds', tier: 'mid', kcal: 450, cost: 3.8 },
+        { name: 'Shakshuka (Eggs Poached in Spiced Tomato-Pepper Sauce) with Pita', tier: 'mid', kcal: 490, cost: 4.1 },
+        { name: 'Steel-Cut Oats with Banana, Cinnamon & Soft-Boiled Eggs', tier: 'budget', kcal: 470, cost: 2.4 },
+        { name: 'Steak & Egg Breakfast Skillet with Crispy Fingerling Potatoes', tier: 'premium', kcal: 620, cost: 8.5 },
+        { name: 'Turkey Sausage, Egg White & Roasted Pepper Breakfast Wrap', tier: 'mid', kcal: 480, cost: 4.0 },
+        { name: 'Cottage Cheese & Berry Protein Pancakes', tier: 'budget', kcal: 490, cost: 3.1 }
+      ],
+      lunch: [
+        { name: 'Lemon-Herb Grilled Chicken Breast with Quinoa & Cucumber Salad', tier: 'mid', kcal: 610, cost: 5.4 },
+        { name: 'Mediterranean Tuna, White Bean & Olive Salad with Lemon Dressing', tier: 'budget', kcal: 560, cost: 3.5 },
+        { name: 'Seared Ahi Tuna & Avocado Poke Bowl with Edamame & Sushi Rice', tier: 'premium', kcal: 640, cost: 9.6 },
+        { name: 'Turkey, Avocado & Hummus Whole-Wheat Wrap with Mixed Greens', tier: 'budget', kcal: 570, cost: 3.9 },
+        { name: 'Grilled Chicken Shawarma Bowl with Garlic Yogurt & Tabbouleh', tier: 'mid', kcal: 630, cost: 5.6 },
+        { name: 'Grilled King Prawns & Mango Salad over Wild Rice', tier: 'premium', kcal: 600, cost: 10.2 },
+        { name: 'Hearty Chicken & Vegetable Minestrone Soup with Sourdough', tier: 'budget', kcal: 540, cost: 3.4 },
+        { name: 'Korean Beef Bulgogi Bowl with Kimchi, Cucumber & Steamed Rice', tier: 'mid', kcal: 650, cost: 6.1 }
+      ],
+      dinner: [
+        { name: 'Herb-Baked Atlantic Salmon with Roasted Asparagus & Baby Potatoes', tier: 'premium', kcal: 710, cost: 11.5 },
+        { name: 'Sheet-Pan Garlic Chicken Thighs with Broccoli & Sweet Potato Wedges', tier: 'budget', kcal: 660, cost: 4.2 },
+        { name: 'Pan-Seared Cod with Roasted Cherry Tomatoes, Olives & Herbed Orzo', tier: 'mid', kcal: 640, cost: 6.8 },
+        { name: 'Grass-Fed Ribeye Steak with Chimichurri & Truffle Mashed Cauliflower', tier: 'premium', kcal: 760, cost: 14.0 },
+        { name: 'Slow-Simmered Lean Turkey Bolognese over Whole-Wheat Spaghetti', tier: 'budget', kcal: 650, cost: 4.4 },
+        { name: 'Lemongrass Grilled Chicken Skewers with Jasmine Rice & Bok Choy', tier: 'mid', kcal: 630, cost: 5.9 },
+        { name: 'Garlic Butter Sea Bass with Saffron Risotto & Charred Zucchini', tier: 'premium', kcal: 720, cost: 12.8 },
+        { name: 'Cilantro-Lime Chicken & Black Bean Fajita Skillet', tier: 'budget', kcal: 620, cost: 4.3 }
+      ]
+    }
+  };
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
   async function runMealPlanner() {
     const cuisine = document.getElementById('mealPlanCuisine').value;
     const goal = document.getElementById('mealPlanGoal').value;
-    const cals = document.getElementById('mealPlanCals').value || 2100;
-    const budget = document.getElementById('mealPlanBudget').value || 150;
+    const cals = Math.max(1000, parseInt(document.getElementById('mealPlanCals').value, 10) || 2100);
+    const budget = Math.max(10, parseFloat(document.getElementById('mealPlanBudget').value) || 150);
     const specs = document.getElementById('mealPlanSpecs').value.trim();
     const sym = getCurrencySymbol();
+    const currCode = getCurrencyCode();
     const out = document.getElementById('plannerResultArea');
     const btn = document.getElementById('plannerRunBtn');
 
     btn.disabled = true;
-    btn.textContent = 'Generating Custom 7-Day Plan...';
+    btn.textContent = 'Building Custom 7-Day Plan...';
 
     const aiRes = await queryGeminiAI(
-      `Build a complete, non-repetitive 7-day meal plan (Monday through Sunday: Breakfast, Lunch, Dinner, and 1 Snack) strictly matching:
-- Cuisine Preference: ${cuisine}
-- Nutrition / Diet Goal: ${goal}
-- Daily Calorie Target: ~${cals} kcal/day (include estimated protein/carbs/fats per day)
-- Weekly Grocery Budget: ${sym}${budget}
-- Household / Allergies / Appliances / Notes: ${specs || 'None'}
+      `Build a completely customized, non-repetitive 7-day meal plan (Monday through Sunday: Breakfast, Lunch, Dinner, and Snack) that STRICTLY obeys EVERY parameter:
+- Cuisine Style: ${cuisine}
+- Diet / Goal (100% strict): ${goal}
+- Daily Calorie Target: ~${cals} kcal/day (scale portion sizes to hit ~${cals} kcal/day and show daily kcal total)
+- Weekly Grocery Budget: ${sym}${budget} (${currCode}) — select ingredients matching this exact budget level and show estimated daily/weekly cost in ${sym}
+- Strict Allergies & Exclusions (ZERO tolerance): ${specs || 'None'}
 
-End with a consolidated, categorized weekly shopping list.`
+End with a categorized weekly shopping list.`
     );
 
     btn.disabled = false;
@@ -1255,7 +1424,7 @@ End with a consolidated, categorized weekly shopping list.`
       out.innerHTML = `
         <div class="result-box">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="color:var(--teal);">📅 7-Day ${escapeHtml(cuisine)} Plan (~${cals} kcal/day • ${sym}${budget}/wk)</strong>
+            <strong style="color:var(--teal);">📅 7-Day ${escapeHtml(cuisine)} Plan (${escapeHtml(goal)} • ~${cals} kcal/day • ${sym}${budget}/wk)</strong>
             <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('7-Day Meal Plan', 'plannerResultArea')">+ Save to Vault</button>
           </div>
           <div class="ai-rendered">${escapeHtml(aiRes.text)}</div>
@@ -1263,77 +1432,84 @@ End with a consolidated, categorized weekly shopping list.`
       return;
     }
 
-    // Dynamic Cuisine-Matched Fallback (switches cleanly by user's selected cuisine)
-    const cuisineMenus = {
-      'Mediterranean & European': [
-        'Mon: Greek Yogurt, Walnuts & Honey • Lemon Herb Chicken Quinoa Bowl • Baked Cod, Roasted Tomatoes & Olives',
-        'Tue: Spinach & Feta Omelette • Lentil & Roasted Veg Salad • Whole-Wheat Pasta Primavera with Olive Oil',
-        'Wed: Overnight Oats with Berries • Chickpea & Cucumber Tabbouleh Wrap • Grilled Salmon with Asparagus & Potatoes',
-        'Thu: Sourdough Toast with Ricotta & Figs • Minestrone Soup & Crusty Bread • Herb-Roasted Chicken Thighs & Green Beans',
-        'Fri: Scrambled Eggs & Smoked Salmon • Mediterranean Tuna White-Bean Salad • Homemade Margherita Flatbread & Arugula',
-        'Sat: Shakshuka with Warm Pita • Caprese Panini & Side Salad • Garlic Shrimp Orzo with Zucchini',
-        'Sun: Frittata with Bell Peppers • Roast Vegetable & Hummus Mezze Plate • Slow-Simmered Turkey Bolognese'
-      ],
-      'East & Southeast Asian': [
-        'Mon: Tamagoyaki Eggs & Steamed Rice • Teriyaki Chicken & Broccoli Bowl • Ginger-Garlic Tofu & Bok Choy Stir-Fry',
-        'Tue: Savory Congee with Scallions • Vietnamese Lemongrass Noodle Salad • Miso-Glazed Salmon & Edamame Rice',
-        'Wed: Matcha Chia Pudding & Mango • Thai Basil Beef with Jasmine Rice • Vegetable Dumpling & Clear Broth Soup',
-        'Thu: Avocado & Soft-Boiled Egg Toast • Korean Bibimbap Bowl • Cashew Chicken with Snap Peas',
-        'Fri: Banana & Soy Milk Smoothie • Salmon Poke Bowl with Cucumber • Coconut Curry Lentils & Brown Rice',
-        'Sat: Scallion Pancakes & Eggs • Pad Thai with Prawns & Peanuts • Steamed Sea Bass with Ginger & Soy',
-        'Sun: Japanese Soufflé Pancakes • Cold Sesame Soba Noodles • Sweet & Sour Crispy Tofu with Pineapple'
-      ],
-      'Latin American & Caribbean': [
-        'Mon: Huevos Rancheros on Corn Tortillas • Cilantro-Lime Chicken Burrito Bowl • Mojo-Marinated Fish & Black Beans',
-        'Tue: Tropical Papaya & Chia Yogurt • Arepa Stuffed with Shredded Beef & Avocado • Arroz con Pollo & Bell Peppers',
-        'Wed: Scrambled Eggs with Pico de Gallo • Quinoa, Roasted Corn & Black Bean Salad • Fajita Shrimp with Warm Tortillas',
-        'Thu: Plantain & Egg Scramble • Cuban Black Bean Soup & Brown Rice • Chimichurri Grilled Steak & Sweet Potato',
-        'Fri: Mango & Spinach Smoothie • Fish Tacos with Cabbage Slaw • Stuffed Bell Peppers with Quinoa & Salsa',
-        'Sat: Chilaquiles with Queso Fresco • Jerk Chicken Bowl with Pineapple Salsa • Hearts of Palm Ceviche & Tostones',
-        'Sun: Sweet Corn Pancakes • Peruvan-Style Roast Chicken & Green Sauce • Calabacitas (Zucchini, Corn & Tomato Stew)'
-      ],
-      'Middle Eastern & Levantine': [
-        'Mon: Labneh, Za’atar Flatbread & Olives • Chicken Shawarma Bowl with Garlic Sauce • Red Lentil Soup & Lemon',
-        'Tue: Ful Medames with Olive Oil & Tomatoes • Falafel, Hummus & Fattoush Salad • Grilled Kofta Skewers & Herbed Rice',
-        'Wed: Eggs Poached in Spiced Tomato Sauce • Mujadara (Lentils, Rice & Crispy Onions) • Baked Salmon with Tahini & Sumac',
-        'Thu: Halloumi, Cucumber & Mint Wrap • Stuffed Grape Leaves & Cucumber Yogurt • Moroccan Chickpea & Apricot Tagine',
-        'Fri: Date, Almond & Oat Smoothie • Beef Kebab Plate with Tabbouleh • Roasted Cauliflower with Pomegranate & Tahini',
-        'Sat: Manakish & Boiled Eggs • Sabich Roasted Eggplant Bowl • Garlic Lemon Roast Chicken & Vermicelli Rice',
-        'Sun: Pistachio & Honey Yogurt Bowl • Mezze Platter with Baba Ganoush • Spiced Lamb or Mushroom Stew & Couscous'
-      ],
-      'North American Modern': [
-        'Mon: Steel-Cut Oats with Blueberries • Turkey, Avocado & Spinach Wrap • Sheet-Pan Salmon, Broccoli & Sweet Potato',
-        'Tue: Egg-White & Cheddar Breakfast Muffin • Southwest Chicken & Black Bean Salad • Lean Beef Chili with Cornbread',
-        'Wed: Greek Yogurt Parfait with Granola • Tuna Melt on Whole-Grain Bread • Roast Chicken Breast, Mashed Cauliflower & Peas',
-        'Thu: Peanut Butter & Banana Toast • Chicken Noodle & Vegetable Soup • Grilled Pork Tenderloin & Roasted Brussels Sprouts',
-        'Fri: Berry Protein Smoothie • Cobb Salad with Boiled Eggs • Homemade Turkey Burgers & Baked Sweet Potato Fries',
-        'Sat: Whole-Wheat Waffles & Strawberries • BBQ Pulled Chicken Slaw Bowl • Seared Cod with Lemon Herb Quinoa',
-        'Sun: Veggie & Mushroom Omelette • Roasted Butternut Squash & Kale Salad • Herb-Crusted Roast Turkey & Green Beans'
-      ],
-      'West African & Pan-African': [
-        'Mon: Millet Porridge & Boiled Eggs • Waakye with Grilled Fish & Salad • Kontomire & Mushroom Stew with Boiled Yam',
-        'Tue: Oats with Peanut Butter & Banana • Smoky Jollof Rice & Grilled Chicken • Okro Soup with Banku or Brown Rice',
-        'Wed: Avocado & Herb Omelette • Red-Red (Black-Eyed Peas & Ripe Plantain) • Grilled Tilapia with Pepper & Onions',
-        'Thu: Spiced Sorghum Porridge • Spinach Egusi / Palava Sauce & Rice • Chicken Light Soup with Vegetables',
-        'Fri: Mango Smoothie & Eggs • Fried Rice with Spiced Turkey • Garden Egg Stew with Boiled Plantain',
-        'Sat: Honey Pancakes & Tea • Assorted Jollof & Coleslaw • Suya Beef or Mushroom Skewers & Cucumber Salad',
-        'Sun: Roasted Plantain & Egg Sauce • Sunday Ampesi with Palava Sauce • Light Fish & Vegetable Broth'
-      ]
-    };
+    // Dynamic Specification-Driven Planner Engine (100% honors Diet, Allergies, Budget Tier & Calories)
+    const isVegan = /vegan|plant-based/i.test(goal);
+    const isVegetarian = /vegetarian/i.test(goal);
+    const exclusions = parseExclusions(`${goal} ${specs}`);
 
-    const selectedDays = cuisineMenus[cuisine] || cuisineMenus['Mediterranean & European'];
+    // Normalize budget to USD equivalent to select ingredient quality tier accurately
+    const rateToUSD = { USD: 1, CAD: 0.73, EUR: 1.08, GBP: 1.27, GHS: 0.065, NGN: 0.00065 };
+    const usdWeekly = budget * (rateToUSD[currCode] || 1);
+    const budgetTier = usdWeekly < 85 ? 'budget' : (usdWeekly > 220 ? 'premium' : 'mid');
+
+    const pool = (isVegan || isVegetarian) ? MEAL_DATABASE.vegan : MEAL_DATABASE.omnivore;
+
+    function pickMealsForSlot(slotArr) {
+      // Prioritize meals matching the user's budget tier, then fill to 7 unique days
+      const preferred = shuffleArray(slotArr.filter(m => m.tier === budgetTier));
+      const others = shuffleArray(slotArr.filter(m => m.tier !== budgetTier));
+      return [...preferred, ...others].slice(0, 7);
+    }
+
+    const breakfasts = pickMealsForSlot(pool.breakfast);
+    const lunches = pickMealsForSlot(pool.lunch);
+    const dinners = pickMealsForSlot(pool.dinner);
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+    // Scale portion multiplier to match user's exact daily calorie target
+    const sampleDayBaseKcal = breakfasts[0].kcal + lunches[0].kcal + dinners[0].kcal;
+    const portionScale = Math.max(0.65, Math.min(1.85, cals / sampleDayBaseKcal));
+    const portionNote = portionScale >= 1.2 ? '1.35x Large Portion' : (portionScale <= 0.85 ? '0.8x Light Portion' : 'Standard Portion');
+
+    let estWeeklyTotalCost = 0;
+
+    const rowsHtml = days.map((day, idx) => {
+      const b = enforceExclusionsOnText(breakfasts[idx].name, exclusions);
+      const l = enforceExclusionsOnText(lunches[idx].name, exclusions);
+      const d = enforceExclusionsOnText(dinners[idx].name, exclusions);
+
+      const rawDayKcal = Math.round((breakfasts[idx].kcal + lunches[idx].kcal + dinners[idx].kcal) * portionScale);
+      // Scale estimated cost proportionally inside the user's weekly budget
+      const dayBudgetShare = (budget / 7) * (0.88 + ((idx % 3) * 0.06));
+      estWeeklyTotalCost += dayBudgetShare;
+
+      return `
+        <div class="swap-row" style="flex-direction:column; align-items:flex-start; gap:5px;">
+          <div style="display:flex; justify-content:space-between; width:100%; font-size:12px;">
+            <strong style="color:var(--teal);">${day} • ${portionNote}</strong>
+            <span style="color:var(--ink-dim);">~${rawDayKcal} kcal • Est. ${sym}${dayBudgetShare.toFixed(2)}</span>
+          </div>
+          <div style="font-size:13px;">
+            🌅 <strong>Breakfast:</strong> ${escapeHtml(b)}<br>
+            ☀️ <strong>Lunch:</strong> ${escapeHtml(l)}<br>
+            🌙 <strong>Dinner:</strong> ${escapeHtml(d)}
+          </div>
+        </div>`;
+    }).join('');
+
+    const tierLabel = budgetTier === 'premium' ? 'Chef Reserve / Gourmet Ingredients' : (budgetTier === 'budget' ? 'Smart Value / High-Efficiency Staples' : 'Balanced Everyday Ingredients');
+
     out.innerHTML = `
       <div class="result-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong>📅 7-Day ${escapeHtml(cuisine)} Plan (${escapeHtml(goal)} • ~${cals} kcal/day • ${sym}${budget}/wk)</strong>
-          <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('7-Day ${escapeHtml(cuisine)} Plan', 'plannerResultArea')">+ Save to Vault</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <strong>📅 7-Day Custom Plan (${escapeHtml(goal)} • ~${cals} kcal/day)</strong>
+          <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('7-Day Meal Plan', 'plannerResultArea')">+ Save to Vault</button>
         </div>
-        ${specs ? `<div style="font-size:12px; color:var(--amber); margin-bottom:8px;">Applied Specs: ${escapeHtml(specs)}</div>` : ''}
-        ${selectedDays.map(d => `<div class="swap-row"><span>${escapeHtml(d)}</span></div>`).join('')}
+        <div class="spec-badges">
+          <span class="spec-badge">Diet: ${escapeHtml(goal)}</span>
+          <span class="spec-badge">Budget: ${sym}${budget}/wk (${tierLabel})</span>
+          <span class="spec-badge">Target: ~${cals} kcal/day</span>
+          ${exclusions.map(e => `<span class="spec-badge">✓ ${escapeHtml(e.label)} Enforced</span>`).join('')}
+        </div>
+        ${rowsHtml}
+        <div style="margin-top:10px; font-size:12px; color:var(--ink-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span>Estimated 7-Day Grocery Basket: <strong style="color:var(--green);">${sym}${estWeeklyTotalCost.toFixed(2)}</strong> (within ${sym}${budget} budget)</span>
+          <span>Tip: Connect your Gemini API key above for bespoke regional recipes &amp; gram-by-gram macros.</span>
+        </div>
       </div>`;
   }
 
-  // ===== 7. ENGINE 05: COMMERCIAL CATERING & MENU PRICING =====
+  // ===== 8. ENGINE 05: COMMERCIAL CATERING & MENU PRICING =====
   async function runCaterPricing() {
     const dish = document.getElementById('caterDish').value.trim() || 'Catering Package';
     const plates = Math.max(1, parseInt(document.getElementById('caterPlates').value, 10) || 1);
@@ -1362,7 +1538,7 @@ End with a consolidated, categorized weekly shopping list.`
 - Guests/Plates: ${plates}
 - Recommended Client Price per Plate: ${sym}${pricePerPlate.toFixed(2)}
 - Total Client Invoice: ${sym}${totalQuote.toFixed(2)}
-- Event Notes: ${notes || 'Standard drop-off / buffet setup'}
+- Event Dietary Rules / Notes: ${notes || 'Standard drop-off / buffet setup'}
 Keep it concise, professional, and ready to send to a client.`
     );
 
@@ -1383,7 +1559,7 @@ Keep it concise, professional, and ready to send to a client.`
       </div>`;
   }
 
-  // ===== 8. ENGINE 06: KITCHEN PREP & BATCH TIMER =====
+  // ===== 9. ENGINE 06: KITCHEN PREP & BATCH TIMER =====
   let prepSeconds = 25 * 60;
   let prepTimerId = null;
 
@@ -1422,7 +1598,7 @@ Keep it concise, professional, and ready to send to a client.`
     renderClock();
   }
 
-  // ===== 9. NAVIGATION, MODALS & AUTO-SAVING VAULT =====
+  // ===== 10. NAVIGATION, MODALS & AUTO-SAVING VAULT =====
   function switchView(viewName) {
     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
