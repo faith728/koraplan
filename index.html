@@ -917,7 +917,7 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
       return { ok: false, error: 'NO_KEY', message: 'No Gemini API key connected yet. Click "🔑 Connect Gemini Key" in the top bar and paste your Google AI Studio key.' };
     }
 
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const models = ['gemini-3.8-flash', 'gemini-4-neon', 'gemini-3.6-flash'];
     let lastError = 'Unable to reach Gemini API.';
 
     for (const model of models) {
