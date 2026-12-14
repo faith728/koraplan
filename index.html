@@ -200,14 +200,38 @@
   .btn-purple { background: var(--purple); color: #fff; }
   .btn-amber { background: var(--amber); color: #190F01; }
 
-  /* ===== OUTPUT RESULT CARDS ===== */
+  /* ===== OUTPUT RESULT CARDS & CLEAN FORMATTED AI RENDERING ===== */
   .result-box {
     background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 12px;
     padding: 18px; margin-top: 16px;
   }
   .ai-rendered {
-    font-size: 13.8px; line-height: 1.7; color: var(--ink); white-space: pre-wrap;
+    font-size: 13.8px; line-height: 1.65; color: var(--ink);
   }
+  .ai-rendered h3, .ai-rendered h4 {
+    font-family: 'Sora', sans-serif;
+    color: var(--teal);
+    margin: 14px 0 6px;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  .ai-rendered h3:first-child, .ai-rendered h4:first-child { margin-top: 0; }
+  .ai-rendered strong { color: #FFFFFF; font-weight: 700; }
+  .ai-rendered em { color: var(--ink-dim); font-style: italic; }
+  .ai-rendered ul, .ai-rendered ol {
+    margin: 6px 0 10px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ai-rendered hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 12px 0;
+  }
+  .ai-rendered p { margin-bottom: 8px; }
+  .ai-rendered p:last-child { margin-bottom: 0; }
+
   .swap-row {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 10px 12px; border-radius: 8px; background: var(--card); margin-bottom: 7px; font-size: 13px;
@@ -229,10 +253,10 @@
   }
   .msg-bubble {
     padding: 12px 15px; border-radius: 12px; font-size: 13.5px; line-height: 1.65;
-    max-width: 88%; white-space: pre-wrap;
+    max-width: 88%;
   }
   .msg-bubble.ai { background: var(--card); border: 1px solid var(--line); align-self: flex-start; }
-  .msg-bubble.user { background: var(--teal-tint); border: 1px solid rgba(31,182,170,0.35); align-self: flex-end; }
+  .msg-bubble.user { background: var(--teal-tint); border: 1px solid rgba(31,182,170,0.35); align-self: flex-end; white-space: pre-wrap; }
   .msg-bubble.err { background: var(--coral-tint); border: 1px solid rgba(244,63,94,0.4); color: #FDA4AF; align-self: flex-start; }
 
   /* ===== LOCKED OVERLAY CARD ===== */
@@ -340,14 +364,16 @@
         </div>
 
         <div class="ai-workspace-feed" id="mainAiFeed">
-          <div class="msg-bubble ai">👋 Welcome to <strong>KoraPlan Global Studio</strong>!
-
-Connect your Google AI Studio API key using the <strong>🔑 Connect Gemini Key</strong> button above, or start typing right below.
-
-I stream responses live and adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or business specification</strong>:
-• "Create a 7-day 1,700 kcal 100% vegan meal plan under $90/week with zero nuts and a categorized grocery list."
-• "Price a 120-guest Italian wedding buffet with 38% net profit margin in EUR."
-• "Convert this tiramisu recipe to egg-free, halal, and nut-free with exact gram measurements."</div>
+          <div class="msg-bubble ai ai-rendered">
+            <p>👋 Welcome to <strong>KoraPlan Global Studio</strong>!</p>
+            <p>Connect your Google AI Studio API key using the <strong>🔑 Connect Gemini Key</strong> button above, or start typing right below.</p>
+            <p>I stream clean, structured responses live and adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or business specification</strong>:</p>
+            <ul>
+              <li>"Create a 7-day 1,700 kcal 100% vegan meal plan under $90/week with zero nuts and a categorized grocery list."</li>
+              <li>"Price a 120-guest Italian wedding buffet with 38% net profit margin in EUR."</li>
+              <li>"Convert this tiramisu recipe to egg-free, halal, and nut-free with exact gram measurements."</li>
+            </ul>
+          </div>
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
@@ -645,7 +671,7 @@ I stream responses live and adapt to <strong>any cuisine worldwide</strong> and 
         <button class="btn btn-ghost" style="padding:4px 9px; font-size:11.5px;" onclick="switchView('ai-studio')">Expand &nearr;</button>
       </div>
       <div class="mini-feed" id="miniAiFeed">
-        <div class="msg-bubble ai" style="max-width:100%;">Need a fast substitution, cooking temp, or portion conversion? Ask here or open the full <strong>01. Kora AI Chef</strong> tab.</div>
+        <div class="msg-bubble ai ai-rendered" style="max-width:100%;">Need a fast substitution, cooking temp, or portion conversion? Ask here or open the full <strong>01. Kora AI Chef</strong> tab.</div>
       </div>
       <div style="display:flex; gap:8px;">
         <input type="text" id="miniAiInput" placeholder="Quick question..." onkeydown="if(event.key==='Enter') sendMiniAiRequest()">
@@ -915,7 +941,38 @@ I stream responses live and adapt to <strong>any cuisine worldwide</strong> and 
     return clean;
   }
 
-  // ===== 3. FAST LIVE SSE STREAMING GEMINI ENGINE =====
+  // ===== 3. CLEAN MARKDOWN-TO-HTML RENDERER (NO RAW ### OR ** SYMBOLS) =====
+  function renderAiMarkdown(rawText) {
+    let html = escapeHtml(rawText);
+
+    // Horizontal rules (---)
+    html = html.replace(/^---+$/gm, '<hr>');
+
+    // Headings (####, ###, ##)
+    html = html.replace(/^####\s+(.+)$/gm, '<h4>$1</h4>');
+    html = html.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+    html = html.replace(/^##\s+(.+)$/gm, '<h3>$1</h3>');
+
+    // Bold (**text**) and Italic (*text*)
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+
+    // Bullet points (* item or - item)
+    html = html.replace(/^[*-]\s+(.+)$/gm, '<li>$1</li>');
+    html = html.replace(/(<li>.*<\/li>\n?)+/g, match => `<ul>${match.replace(/\n/g, '')}</ul>`);
+
+    // Clean spacing around block tags and line breaks
+    html = html
+      .replace(/\n{2,}/g, '</p><p>')
+      .replace(/\n/g, '<br>')
+      .replace(/<p>(<(?:h3|h4|ul|hr)>)/g, '$1')
+      .replace(/(<\/(?:h3|h4|ul)>|<hr>)<\/p>/g, '$1')
+      .replace(/(<\/(?:h3|h4|ul)>|<hr>)<br>/g, '$1');
+
+    return `<p>${html}</p>`;
+  }
+
+  // ===== 4. FAST LIVE SSE STREAMING GEMINI ENGINE =====
   async function queryGeminiAI(promptText, imagePart = null, onChunk = null, options = {}) {
     const apiKey = (localStorage.getItem('koraplan_gemini_key') || '').trim();
     if (!apiKey) {
@@ -1031,7 +1088,7 @@ I stream responses live and adapt to <strong>any cuisine worldwide</strong> and 
     syncTierState();
   }
 
-  // ===== 4. ENGINE 01: FULL-SCREEN KORA CHEF AI WORKSPACE (STREAMING) =====
+  // ===== 5. ENGINE 01: FULL-SCREEN KORA CHEF AI WORKSPACE (STREAMING) =====
   function handleAiFileUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -1097,13 +1154,13 @@ CRITICAL RULES:
     }
 
     const aiBubble = document.createElement('div');
-    aiBubble.className = 'msg-bubble ai';
+    aiBubble.className = 'msg-bubble ai ai-rendered';
     aiBubble.textContent = '⚡ Connecting...';
     feed.appendChild(aiBubble);
     feed.scrollTop = feed.scrollHeight;
 
     const res = await queryGeminiAI(fullPrompt, uploadedFileAttachment?.imagePart || null, (partial) => {
-      aiBubble.textContent = partial;
+      aiBubble.innerHTML = renderAiMarkdown(partial);
       feed.scrollTop = feed.scrollHeight;
     });
 
@@ -1120,7 +1177,7 @@ CRITICAL RULES:
   }
 
   function clearMainAiChat() {
-    document.getElementById('mainAiFeed').innerHTML = `<div class="msg-bubble ai">Chat cleared. Tell me your cuisine, ingredients, calorie target, or catering order!</div>`;
+    document.getElementById('mainAiFeed').innerHTML = `<div class="msg-bubble ai ai-rendered"><p>Chat cleared. Tell me your cuisine, ingredients, calorie target, or catering order!</p></div>`;
   }
 
   async function sendMiniAiRequest() {
@@ -1137,7 +1194,7 @@ CRITICAL RULES:
     input.value = '';
 
     const aiBubble = document.createElement('div');
-    aiBubble.className = 'msg-bubble ai';
+    aiBubble.className = 'msg-bubble ai ai-rendered';
     aiBubble.style.maxWidth = '100%';
     aiBubble.textContent = '⚡ ...';
     feed.appendChild(aiBubble);
@@ -1147,7 +1204,7 @@ CRITICAL RULES:
       `You are Kora Chef Co-Pilot. Give a concise, direct culinary answer in ${document.getElementById('globalCurrency').value}:\n\n${q}`,
       null,
       (partial) => {
-        aiBubble.textContent = partial;
+        aiBubble.innerHTML = renderAiMarkdown(partial);
         feed.scrollTop = feed.scrollHeight;
       },
       { maxOutputTokens: 500 }
@@ -1160,7 +1217,7 @@ CRITICAL RULES:
     feed.scrollTop = feed.scrollHeight;
   }
 
-  // ===== 5. ENGINE 02: SPECIFICATION-AWARE RECIPE REWRITER (STREAMING) =====
+  // ===== 6. ENGINE 02: SPECIFICATION-AWARE RECIPE REWRITER (STREAMING) =====
   function loadSampleRecipe() {
     document.getElementById('recipeInput').value =
 `Classic Creamy Chicken & Mushroom Fettuccine (Serves 4)
@@ -1213,14 +1270,14 @@ CRITICAL RULES:
 - Strict Exclusions / Allergies / Notes (MUST OBEY 100%): ${specs || 'None'}
 
 Format:
-1) New Recipe Title & Servings
-2) Exact Scaled Ingredient List (with brief swap notes)
-3) Concise Step-by-Step Instructions
+### Recipe Title & Servings
+### Scaled Ingredient List & Swaps
+### Step-by-Step Instructions
 
 Original Recipe:
 ${raw}`,
         null,
-        (partial) => { target.textContent = partial; },
+        (partial) => { target.innerHTML = renderAiMarkdown(partial); },
         { maxOutputTokens: 1100 }
       );
 
@@ -1328,7 +1385,7 @@ ${raw}`,
       </div>`;
   }
 
-  // ===== 6. ENGINE 03: GLOBAL GROCERY & SOURCING OPTIMIZER (STREAMING) =====
+  // ===== 7. ENGINE 03: GLOBAL GROCERY & SOURCING OPTIMIZER (STREAMING) =====
   function loadSampleGroceries() {
     document.getElementById('groceryInput').value =
 `2 lbs boneless skinless chicken breast
@@ -1367,15 +1424,15 @@ ${raw}`,
       const aiRes = await queryGeminiAI(
         `Optimize this grocery shopping list concisely (bullet points, no filler intro) for a user in "${region}" with a target budget of ${sym}${budget}.
 Strict Allergies & Constraints (MUST OBEY 100%): ${specs || 'None'}.
-Provide:
-1) Estimated Cost & Savings Breakdown in ${sym}
-2) Smart Ingredient Swaps (strictly respecting allergies and budget tier)
-3) Categorized Shopping List (Produce, Proteins, Pantry, Dairy/Alt).
+Format with:
+### Cost & Savings Breakdown (${sym})
+### Smart Ingredient Swaps
+### Categorized Shopping List
 
 Shopping List:
 ${raw}`,
         null,
-        (partial) => { target.textContent = partial; },
+        (partial) => { target.innerHTML = renderAiMarkdown(partial); },
         { maxOutputTokens: 1000 }
       );
 
@@ -1419,7 +1476,7 @@ ${raw}`,
       </div>`;
   }
 
-  // ===== 7. ENGINE 04: DYNAMIC SPECIFICATION-DRIVEN 7-DAY MEAL PLANNER (STREAMING) =====
+  // ===== 8. ENGINE 04: DYNAMIC SPECIFICATION-DRIVEN 7-DAY MEAL PLANNER (STREAMING) =====
   const MEAL_DATABASE = {
     vegan: {
       breakfast: [
@@ -1522,7 +1579,7 @@ ${raw}`,
       const target = document.getElementById('plannerStreamTarget');
 
       const aiRes = await queryGeminiAI(
-        `Build a concise, non-repetitive 7-day meal plan (Mon–Sun: Breakfast, Lunch, Dinner) with a compact categorized grocery list at the bottom. Keep each meal to 1 crisp line with kcal & est. cost (no filler intro).
+        `Build a concise, non-repetitive 7-day meal plan (Mon–Sun: Breakfast, Lunch, Dinner) with a compact categorized grocery list at the bottom. Keep each meal to 1 crisp bullet with kcal & est. cost (no filler intro).
 STRICT PARAMETERS (100% MANDATORY):
 - Cuisine Style: ${cuisine}
 - Diet / Goal: ${goal}
@@ -1530,7 +1587,7 @@ STRICT PARAMETERS (100% MANDATORY):
 - Weekly Grocery Budget: ${sym}${budget} (${currCode})
 - Strict Allergies & Exclusions (ZERO tolerance): ${specs || 'None'}`,
         null,
-        (partial) => { target.textContent = partial; },
+        (partial) => { target.innerHTML = renderAiMarkdown(partial); },
         { maxOutputTokens: 1300 }
       );
 
@@ -1612,7 +1669,7 @@ STRICT PARAMETERS (100% MANDATORY):
       </div>`;
   }
 
-  // ===== 8. ENGINE 05: COMMERCIAL CATERING & MENU PRICING (STREAMING) =====
+  // ===== 9. ENGINE 05: COMMERCIAL CATERING & MENU PRICING (STREAMING) =====
   async function runCaterPricing() {
     const dish = document.getElementById('caterDish').value.trim() || 'Catering Package';
     const plates = Math.max(1, parseInt(document.getElementById('caterPlates').value, 10) || 1);
@@ -1660,7 +1717,7 @@ STRICT PARAMETERS (100% MANDATORY):
 - Total Client Invoice: ${sym}${totalQuote.toFixed(2)}
 - Event Dietary Rules / Notes: ${notes || 'Standard drop-off / buffet setup'}`,
       null,
-      (partial) => { if (target) target.textContent = partial; },
+      (partial) => { if (target) target.innerHTML = renderAiMarkdown(partial); },
       { maxOutputTokens: 650 }
     );
 
@@ -1671,7 +1728,7 @@ STRICT PARAMETERS (100% MANDATORY):
     }
   }
 
-  // ===== 9. ENGINE 06: KITCHEN PREP & BATCH TIMER =====
+  // ===== 10. ENGINE 06: KITCHEN PREP & BATCH TIMER =====
   let prepSeconds = 25 * 60;
   let prepTimerId = null;
 
@@ -1710,7 +1767,7 @@ STRICT PARAMETERS (100% MANDATORY):
     renderClock();
   }
 
-  // ===== 10. NAVIGATION, MODALS & AUTO-SAVING VAULT =====
+  // ===== 11. NAVIGATION, MODALS & AUTO-SAVING VAULT =====
   function switchView(viewName) {
     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
