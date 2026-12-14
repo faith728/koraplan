@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="WXQgc_L6qR3iD4Y_-zJhdrlyY4TcXi1mKblhNUzvP_w" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KoraPlan Studio — Global Culinary, Meal Planning & Catering OS</title>
-  <meta name="description" content="KoraPlan (Kora Plan) by Kora Bora is a global AI meal planner, precision recipe rewriter, grocery optimizer, and commercial catering pricing calculator.">
+<title>KoraPlan (Kora Plan) — Global AI Meal Planner, Recipe Rewriter &amp; Catering OS</title>
+<meta name="description" content="KoraPlan (Kora Plan) by Kora Bora is a global AI meal planner, precision recipe rewriter, grocery optimizer, and commercial catering pricing calculator.">
 <meta name="keywords" content="KoraPlan, Kora Plan, Kora Bora, AI meal planner, recipe rewriter, grocery optimizer, catering pricing calculator">
 <link rel="canonical" href="https://faith728.github.io/koraplan/">
-<meta property="og:title" content="KoraPlan (Kora Plan) — Global AI Meal Planner & Catering OS">
+<meta property="og:title" content="KoraPlan (Kora Plan) — Global AI Meal Planner &amp; Catering OS">
 <meta property="og:description" content="Plan 7-day meals, rewrite recipes for any allergy or diet, optimize grocery budgets, and price catering events in any currency.">
 <meta property="og:url" content="https://faith728.github.io/koraplan/">
 <meta property="og:type" content="website">
@@ -328,7 +328,7 @@
       <div class="panel-card">
         <div class="panel-header">
           <div>
-            <div class="panel-title">✨ 01. Kora Chef AI Workspace <span class="pill-tag free">Live Gemini Engine</span></div>
+            <div class="panel-title">✨ 01. Kora Chef AI Workspace <span class="pill-tag free">Live Streaming AI</span></div>
             <p style="font-size:12.5px; color:var(--ink-dim); margin-top:4px;">
               Type any custom request, paste a menu, upload a recipe/receipt photo, or specify exact dietary, cultural, calorie, and budget rules.
             </p>
@@ -344,7 +344,7 @@
 
 Connect your Google AI Studio API key using the <strong>🔑 Connect Gemini Key</strong> button above, or start typing right below.
 
-I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or business specification</strong>:
+I stream responses live and adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or business specification</strong>:
 • "Create a 7-day 1,700 kcal 100% vegan meal plan under $90/week with zero nuts and a categorized grocery list."
 • "Price a 120-guest Italian wedding buffet with 38% net profit margin in EUR."
 • "Convert this tiramisu recipe to egg-free, halal, and nut-free with exact gram measurements."</div>
@@ -667,6 +667,12 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
   </div>
 </div>
 
+<!-- ===== SEO & BRAND FOOTER ===== -->
+<footer style="max-width:1400px; width:100%; margin:0 auto 24px; padding:16px 20px; border-top:1px solid #253642; color:#9CB0BC; font-size:12.5px;">
+  <h1 style="font-size:15px; color:#F1F6F8; margin-bottom:6px;">KoraPlan (Kora Plan) — Global AI Meal Planner, Recipe Rewriter &amp; Catering Pricing Studio</h1>
+  <p>KoraPlan by Kora Bora helps home cooks, nutritionists, and commercial caterers worldwide generate custom 7-day meal plans, convert recipes for vegan, halal, kosher, gluten-free, keto, and allergy-safe diets, optimize grocery budgets in USD, GHS, EUR, GBP, and NGN, and calculate profitable catering quotes.</p>
+</footer>
+
 <!-- ===== UPGRADE MODAL ===== -->
 <div class="modal-backdrop" id="upgradeModal">
   <div class="modal-panel">
@@ -738,7 +744,7 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
       <button class="btn btn-ghost" onclick="closeModal('apiModal')">✕</button>
     </div>
     <p style="font-size:13px; color:var(--ink-dim); margin-bottom:12px;">
-      Paste your free API key from <strong>aistudio.google.com</strong> (<code>AIzaSy...</code>). Your key stays strictly in your browser and powers live custom AI responses across all 6 engines.
+      Paste your free API key from <strong>aistudio.google.com</strong> (<code>AIzaSy...</code>). Your key stays strictly in your browser and powers live streaming AI responses across all engines.
     </p>
     <div class="field-label">Gemini API Key</div>
     <input type="password" id="geminiKeyField" placeholder="AIzaSy..." style="margin-bottom:12px;">
@@ -841,7 +847,7 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
     document.getElementById('profileAvatarBtn').textContent = chefName.charAt(0).toUpperCase();
   }
 
-  // ===== 2. STRICT ALLERGY & EXCLUSION SANITIZER (APPLIES TO ALL ENGINES) =====
+  // ===== 2. STRICT ALLERGY & EXCLUSION SANITIZER =====
   function parseExclusions(specStr) {
     const s = (specStr || '').toLowerCase();
     const list = [];
@@ -887,7 +893,6 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
         replacement: 'spiced chickpea & turmeric scramble'
       });
     }
-    // Catch any custom "no <word>" typed by the user (e.g. "no mushrooms", "no tomatoes")
     const customNoMatches = [...s.matchAll(/\bno\s+([a-z]{3,18})\b/g)];
     for (const m of customNoMatches) {
       const word = m[1];
@@ -910,14 +915,15 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
     return clean;
   }
 
-  // ===== 3. REAL GEMINI API CALLER =====
-  async function queryGeminiAI(promptText, imagePart = null) {
+  // ===== 3. FAST LIVE SSE STREAMING GEMINI ENGINE =====
+  async function queryGeminiAI(promptText, imagePart = null, onChunk = null, options = {}) {
     const apiKey = (localStorage.getItem('koraplan_gemini_key') || '').trim();
     if (!apiKey) {
       return { ok: false, error: 'NO_KEY', message: 'No Gemini API key connected yet. Click "🔑 Connect Gemini Key" in the top bar and paste your Google AI Studio key.' };
     }
 
-    const models = ['gemini-3.8-flash', 'gemini-4-neon', 'gemini-3.6-flash'];
+    const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+    const maxOutputTokens = options.maxOutputTokens || 1400;
     let lastError = 'Unable to reach Gemini API.';
 
     for (const model of models) {
@@ -925,19 +931,60 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
         const parts = [{ text: promptText }];
         if (imagePart) parts.push(imagePart);
 
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts }] })
-        });
+        const bodyPayload = {
+          contents: [{ parts }],
+          generationConfig: {
+            maxOutputTokens
+          }
+        };
 
-        const data = await res.json();
+        if (model === 'gemini-3.8-flash') {
+          bodyPayload.generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+        }
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyPayload)
+          }
+        );
+
         if (!res.ok) {
-          lastError = data?.error?.message || `HTTP ${res.status}`;
+          const errData = await res.json().catch(() => ({}));
+          lastError = errData?.error?.message || `HTTP ${res.status}`;
           continue;
         }
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) return { ok: true, text };
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let fullText = '';
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop();
+
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const jsonStr = line.slice(6).trim();
+            if (!jsonStr || jsonStr === '[DONE]') continue;
+            try {
+              const parsed = JSON.parse(jsonStr);
+              const delta = parsed?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              if (delta) {
+                fullText += delta;
+                if (onChunk) onChunk(fullText);
+              }
+            } catch (_) {}
+          }
+        }
+
+        if (fullText) return { ok: true, text: fullText };
       } catch (err) {
         lastError = err.message || 'Network error';
       }
@@ -959,17 +1006,17 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
     btn.disabled = true;
     btn.textContent = 'Testing Key...';
     statusEl.style.color = 'var(--ink-dim)';
-    statusEl.textContent = 'Verifying connection with Google Gemini...';
+    statusEl.textContent = 'Verifying fast streaming connection with Gemini 3.8 Flash...';
 
-    const test = await queryGeminiAI('Reply with the exact words: KoraPlan Gemini Connected.');
+    const test = await queryGeminiAI('Reply with the exact words: KoraPlan Gemini Connected.', null, null, { maxOutputTokens: 40 });
     btn.disabled = false;
     btn.textContent = 'Save & Test Key';
 
     if (test.ok) {
       statusEl.style.color = 'var(--green)';
-      statusEl.textContent = '✅ Connected! Gemini AI is live across all 6 KoraPlan engines.';
+      statusEl.textContent = '✅ Connected! Fast live streaming is active across all engines.';
       syncTierState();
-      setTimeout(() => closeModal('apiModal'), 900);
+      setTimeout(() => closeModal('apiModal'), 850);
     } else {
       statusEl.style.color = 'var(--coral)';
       statusEl.textContent = '❌ Key saved, but Google returned: ' + test.message;
@@ -984,7 +1031,7 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
     syncTierState();
   }
 
-  // ===== 4. ENGINE 01: FULL-SCREEN KORA CHEF AI WORKSPACE =====
+  // ===== 4. ENGINE 01: FULL-SCREEN KORA CHEF AI WORKSPACE (STREAMING) =====
   function handleAiFileUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -1030,33 +1077,44 @@ I adapt to <strong>any cuisine worldwide</strong> and <strong>any dietary or bus
     const curr = document.getElementById('globalCurrency').value;
 
     const displayUserMsg = q + (uploadedFileAttachment ? `\n[Attached: ${uploadedFileAttachment.name}]` : '');
-    feed.innerHTML += `<div class="msg-bubble user">${escapeHtml(displayUserMsg)}</div>`;
-    input.value = '';
-    feed.scrollTop = feed.scrollHeight;
+    const userBubble = document.createElement('div');
+    userBubble.className = 'msg-bubble user';
+    userBubble.textContent = displayUserMsg;
+    feed.appendChild(userBubble);
 
+    input.value = '';
     btn.disabled = true;
-    btn.textContent = 'Thinking...';
+    btn.textContent = 'Streaming...';
 
     let fullPrompt = `You are Kora Chef AI inside KoraPlan Studio, a global culinary, nutrition, meal-planning, and commercial catering platform.
 User's selected currency: ${curr}.
 CRITICAL RULES:
 - Obey EVERY allergy, exclusion, dietary restriction, calorie target, serving count, and budget constraint strictly. Never include forbidden ingredients.
-- Support all global cuisines equally.\n\nUser request:\n${q}`;
+- Be clear, structured, and concise (use crisp bullet points, no filler intros).\n\nUser request:\n${q}`;
 
     if (uploadedFileAttachment?.textContent) {
       fullPrompt += `\n\nAttached file (${uploadedFileAttachment.name}):\n${uploadedFileAttachment.textContent}`;
     }
 
-    const res = await queryGeminiAI(fullPrompt, uploadedFileAttachment?.imagePart || null);
+    const aiBubble = document.createElement('div');
+    aiBubble.className = 'msg-bubble ai';
+    aiBubble.textContent = '⚡ Connecting...';
+    feed.appendChild(aiBubble);
+    feed.scrollTop = feed.scrollHeight;
+
+    const res = await queryGeminiAI(fullPrompt, uploadedFileAttachment?.imagePart || null, (partial) => {
+      aiBubble.textContent = partial;
+      feed.scrollTop = feed.scrollHeight;
+    });
+
     uploadedFileAttachment = null;
     document.getElementById('attachedFileTag').textContent = '';
     btn.disabled = false;
     btn.textContent = 'Run AI →';
 
-    if (res.ok) {
-      feed.innerHTML += `<div class="msg-bubble ai">${escapeHtml(res.text)}</div>`;
-    } else {
-      feed.innerHTML += `<div class="msg-bubble err">⚠️ ${escapeHtml(res.message)}</div>`;
+    if (!res.ok) {
+      aiBubble.className = 'msg-bubble err';
+      aiBubble.textContent = '⚠️ ' + res.message;
     }
     feed.scrollTop = feed.scrollHeight;
   }
@@ -1070,20 +1128,39 @@ CRITICAL RULES:
     const q = input.value.trim();
     if (!q) return;
     const feed = document.getElementById('miniAiFeed');
-    feed.innerHTML += `<div class="msg-bubble user" style="max-width:100%;">${escapeHtml(q)}</div>`;
+
+    const userBubble = document.createElement('div');
+    userBubble.className = 'msg-bubble user';
+    userBubble.style.maxWidth = '100%';
+    userBubble.textContent = q;
+    feed.appendChild(userBubble);
     input.value = '';
+
+    const aiBubble = document.createElement('div');
+    aiBubble.className = 'msg-bubble ai';
+    aiBubble.style.maxWidth = '100%';
+    aiBubble.textContent = '⚡ ...';
+    feed.appendChild(aiBubble);
     feed.scrollTop = feed.scrollHeight;
 
-    const res = await queryGeminiAI(`You are Kora Chef Co-Pilot. Give a concise, globally relevant culinary answer in ${document.getElementById('globalCurrency').value}:\n\n${q}`);
-    if (res.ok) {
-      feed.innerHTML += `<div class="msg-bubble ai" style="max-width:100%;">${escapeHtml(res.text)}</div>`;
-    } else {
-      feed.innerHTML += `<div class="msg-bubble err" style="max-width:100%;">⚠️ ${escapeHtml(res.message)}</div>`;
+    const res = await queryGeminiAI(
+      `You are Kora Chef Co-Pilot. Give a concise, direct culinary answer in ${document.getElementById('globalCurrency').value}:\n\n${q}`,
+      null,
+      (partial) => {
+        aiBubble.textContent = partial;
+        feed.scrollTop = feed.scrollHeight;
+      },
+      { maxOutputTokens: 500 }
+    );
+
+    if (!res.ok) {
+      aiBubble.className = 'msg-bubble err';
+      aiBubble.textContent = '⚠️ ' + res.message;
     }
     feed.scrollTop = feed.scrollHeight;
   }
 
-  // ===== 5. ENGINE 02: SPECIFICATION-AWARE RECIPE REWRITER =====
+  // ===== 5. ENGINE 02: SPECIFICATION-AWARE RECIPE REWRITER (STREAMING) =====
   function loadSampleRecipe() {
     document.getElementById('recipeInput').value =
 `Classic Creamy Chicken & Mushroom Fettuccine (Serves 4)
@@ -1114,41 +1191,45 @@ CRITICAL RULES:
       return openModal('upgradeModal');
     }
 
-    btn.disabled = true;
-    btn.textContent = 'Rewriting to Spec...';
+    const hasKey = Boolean((localStorage.getItem('koraplan_gemini_key') || '').trim());
+    if (hasKey) {
+      btn.disabled = true;
+      btn.textContent = 'Streaming Recipe...';
+      out.innerHTML = `
+        <div class="result-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:var(--teal);">✨ Rewritten Recipe (${escapeHtml(mode.toUpperCase())} • ${escapeHtml(String(servings))} Servings)</strong>
+            <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Rewritten Recipe (${escapeHtml(mode)})', 'recipeResultArea')">+ Save to Vault</button>
+          </div>
+          <div class="ai-rendered" id="recipeStreamTarget">⚡ Rewriting recipe to spec...</div>
+        </div>`;
+      const target = document.getElementById('recipeStreamTarget');
 
-    const aiRes = await queryGeminiAI(
-      `Rewrite the following recipe strictly according to these specifications:
+      const aiRes = await queryGeminiAI(
+        `Rewrite the following recipe concisely and strictly according to these specifications (no filler intro):
 - Transformation Mode: ${mode}
 - Target Servings: ${servings}
 - Cuisine Accent: ${cuisine}
 - Strict Exclusions / Allergies / Notes (MUST OBEY 100%): ${specs || 'None'}
 
-Provide:
+Format:
 1) New Recipe Title & Servings
-2) Exact Ingredient List with Scaled Quantities & Explanations of Swaps
-3) Updated Step-by-Step Cooking Instructions
+2) Exact Scaled Ingredient List (with brief swap notes)
+3) Concise Step-by-Step Instructions
 
 Original Recipe:
-${raw}`
-    );
+${raw}`,
+        null,
+        (partial) => { target.textContent = partial; },
+        { maxOutputTokens: 1100 }
+      );
 
-    btn.disabled = false;
-    btn.textContent = '✨ Rewrite Recipe to Spec';
-
-    if (aiRes.ok) {
-      out.innerHTML = `
-        <div class="result-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="color:var(--teal);">✨ Rewritten Recipe (${mode.toUpperCase()} • ${servings} Servings)</strong>
-            <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Rewritten Recipe (${mode})', 'recipeResultArea')">+ Save to Vault</button>
-          </div>
-          <div class="ai-rendered">${escapeHtml(aiRes.text)}</div>
-        </div>`;
-      return;
+      btn.disabled = false;
+      btn.textContent = '✨ Rewrite Recipe to Spec';
+      if (aiRes.ok) return;
     }
 
-    // Dynamic Rule-Based Engine with strict allergy enforcement
+    // Dynamic Rule-Based Fallback Engine with strict allergy enforcement
     const exclusions = parseExclusions(`${mode} ${specs}`);
     const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
     const origServingMatch = lines[0].match(/serves\s*(\d+)/i);
@@ -1247,7 +1328,7 @@ ${raw}`
       </div>`;
   }
 
-  // ===== 6. ENGINE 03: GLOBAL GROCERY & SOURCING OPTIMIZER =====
+  // ===== 6. ENGINE 03: GLOBAL GROCERY & SOURCING OPTIMIZER (STREAMING) =====
   function loadSampleGroceries() {
     document.getElementById('groceryInput').value =
 `2 lbs boneless skinless chicken breast
@@ -1269,11 +1350,22 @@ ${raw}`
 
     if (!raw) return alert('Paste your shopping list first.');
 
-    btn.disabled = true;
-    btn.textContent = 'Optimizing Basket...';
+    const hasKey = Boolean((localStorage.getItem('koraplan_gemini_key') || '').trim());
+    if (hasKey) {
+      btn.disabled = true;
+      btn.textContent = 'Streaming Basket Audit...';
+      out.innerHTML = `
+        <div class="result-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:var(--green);">🛒 Optimized Basket (${escapeHtml(region)} • Target ${sym}${budget})</strong>
+            <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Optimized Grocery List', 'groceryResultArea')">+ Save to Vault</button>
+          </div>
+          <div class="ai-rendered" id="groceryStreamTarget">⚡ Optimizing prices and checking allergies...</div>
+        </div>`;
+      const target = document.getElementById('groceryStreamTarget');
 
-    const aiRes = await queryGeminiAI(
-      `Optimize this grocery shopping list for a user in "${region}" with a target budget of ${sym}${budget}.
+      const aiRes = await queryGeminiAI(
+        `Optimize this grocery shopping list concisely (bullet points, no filler intro) for a user in "${region}" with a target budget of ${sym}${budget}.
 Strict Allergies & Constraints (MUST OBEY 100%): ${specs || 'None'}.
 Provide:
 1) Estimated Cost & Savings Breakdown in ${sym}
@@ -1281,22 +1373,15 @@ Provide:
 3) Categorized Shopping List (Produce, Proteins, Pantry, Dairy/Alt).
 
 Shopping List:
-${raw}`
-    );
+${raw}`,
+        null,
+        (partial) => { target.textContent = partial; },
+        { maxOutputTokens: 1000 }
+      );
 
-    btn.disabled = false;
-    btn.textContent = '💰 Optimize Basket & Cut Waste';
-
-    if (aiRes.ok) {
-      out.innerHTML = `
-        <div class="result-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="color:var(--green);">🛒 Optimized Basket (${region} • Target ${sym}${budget})</strong>
-            <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Optimized Grocery List', 'groceryResultArea')">+ Save to Vault</button>
-          </div>
-          <div class="ai-rendered">${escapeHtml(aiRes.text)}</div>
-        </div>`;
-      return;
+      btn.disabled = false;
+      btn.textContent = '💰 Optimize Basket & Cut Waste';
+      if (aiRes.ok) return;
     }
 
     const exclusions = parseExclusions(specs);
@@ -1334,7 +1419,7 @@ ${raw}`
       </div>`;
   }
 
-  // ===== 7. ENGINE 04: DYNAMIC SPECIFICATION-DRIVEN 7-DAY MEAL PLANNER =====
+  // ===== 7. ENGINE 04: DYNAMIC SPECIFICATION-DRIVEN 7-DAY MEAL PLANNER (STREAMING) =====
   const MEAL_DATABASE = {
     vegan: {
       breakfast: [
@@ -1422,41 +1507,43 @@ ${raw}`
     const out = document.getElementById('plannerResultArea');
     const btn = document.getElementById('plannerRunBtn');
 
-    btn.disabled = true;
-    btn.textContent = 'Building Custom 7-Day Plan...';
-
-    const aiRes = await queryGeminiAI(
-      `Build a completely customized, non-repetitive 7-day meal plan (Monday through Sunday: Breakfast, Lunch, Dinner, and Snack) that STRICTLY obeys EVERY parameter:
-- Cuisine Style: ${cuisine}
-- Diet / Goal (100% strict): ${goal}
-- Daily Calorie Target: ~${cals} kcal/day (scale portion sizes to hit ~${cals} kcal/day and show daily kcal total)
-- Weekly Grocery Budget: ${sym}${budget} (${currCode}) — select ingredients matching this exact budget level and show estimated daily/weekly cost in ${sym}
-- Strict Allergies & Exclusions (ZERO tolerance): ${specs || 'None'}
-
-End with a categorized weekly shopping list.`
-    );
-
-    btn.disabled = false;
-    btn.textContent = '📅 Build Custom 7-Day Plan';
-
-    if (aiRes.ok) {
+    const hasKey = Boolean((localStorage.getItem('koraplan_gemini_key') || '').trim());
+    if (hasKey) {
+      btn.disabled = true;
+      btn.textContent = 'Streaming 7-Day Plan...';
       out.innerHTML = `
         <div class="result-box">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <strong style="color:var(--teal);">📅 7-Day ${escapeHtml(cuisine)} Plan (${escapeHtml(goal)} • ~${cals} kcal/day • ${sym}${budget}/wk)</strong>
             <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('7-Day Meal Plan', 'plannerResultArea')">+ Save to Vault</button>
           </div>
-          <div class="ai-rendered">${escapeHtml(aiRes.text)}</div>
+          <div class="ai-rendered" id="plannerStreamTarget">⚡ Crafting your custom 7-day menu...</div>
         </div>`;
-      return;
+      const target = document.getElementById('plannerStreamTarget');
+
+      const aiRes = await queryGeminiAI(
+        `Build a concise, non-repetitive 7-day meal plan (Mon–Sun: Breakfast, Lunch, Dinner) with a compact categorized grocery list at the bottom. Keep each meal to 1 crisp line with kcal & est. cost (no filler intro).
+STRICT PARAMETERS (100% MANDATORY):
+- Cuisine Style: ${cuisine}
+- Diet / Goal: ${goal}
+- Daily Calorie Target: ~${cals} kcal/day
+- Weekly Grocery Budget: ${sym}${budget} (${currCode})
+- Strict Allergies & Exclusions (ZERO tolerance): ${specs || 'None'}`,
+        null,
+        (partial) => { target.textContent = partial; },
+        { maxOutputTokens: 1300 }
+      );
+
+      btn.disabled = false;
+      btn.textContent = '📅 Build Custom 7-Day Plan';
+      if (aiRes.ok) return;
     }
 
-    // Dynamic Specification-Driven Planner Engine (100% honors Diet, Allergies, Budget Tier & Calories)
+    // Dynamic Specification-Driven Fallback Planner
     const isVegan = /vegan|plant-based/i.test(goal);
     const isVegetarian = /vegetarian/i.test(goal);
     const exclusions = parseExclusions(`${goal} ${specs}`);
 
-    // Normalize budget to USD equivalent to select ingredient quality tier accurately
     const rateToUSD = { USD: 1, CAD: 0.73, EUR: 1.08, GBP: 1.27, GHS: 0.065, NGN: 0.00065 };
     const usdWeekly = budget * (rateToUSD[currCode] || 1);
     const budgetTier = usdWeekly < 85 ? 'budget' : (usdWeekly > 220 ? 'premium' : 'mid');
@@ -1464,7 +1551,6 @@ End with a categorized weekly shopping list.`
     const pool = (isVegan || isVegetarian) ? MEAL_DATABASE.vegan : MEAL_DATABASE.omnivore;
 
     function pickMealsForSlot(slotArr) {
-      // Prioritize meals matching the user's budget tier, then fill to 7 unique days
       const preferred = shuffleArray(slotArr.filter(m => m.tier === budgetTier));
       const others = shuffleArray(slotArr.filter(m => m.tier !== budgetTier));
       return [...preferred, ...others].slice(0, 7);
@@ -1475,7 +1561,6 @@ End with a categorized weekly shopping list.`
     const dinners = pickMealsForSlot(pool.dinner);
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-    // Scale portion multiplier to match user's exact daily calorie target
     const sampleDayBaseKcal = breakfasts[0].kcal + lunches[0].kcal + dinners[0].kcal;
     const portionScale = Math.max(0.65, Math.min(1.85, cals / sampleDayBaseKcal));
     const portionNote = portionScale >= 1.2 ? '1.35x Large Portion' : (portionScale <= 0.85 ? '0.8x Light Portion' : 'Standard Portion');
@@ -1488,7 +1573,6 @@ End with a categorized weekly shopping list.`
       const d = enforceExclusionsOnText(dinners[idx].name, exclusions);
 
       const rawDayKcal = Math.round((breakfasts[idx].kcal + lunches[idx].kcal + dinners[idx].kcal) * portionScale);
-      // Scale estimated cost proportionally inside the user's weekly budget
       const dayBudgetShare = (budget / 7) * (0.88 + ((idx % 3) * 0.06));
       estWeeklyTotalCost += dayBudgetShare;
 
@@ -1523,12 +1607,12 @@ End with a categorized weekly shopping list.`
         ${rowsHtml}
         <div style="margin-top:10px; font-size:12px; color:var(--ink-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
           <span>Estimated 7-Day Grocery Basket: <strong style="color:var(--green);">${sym}${estWeeklyTotalCost.toFixed(2)}</strong> (within ${sym}${budget} budget)</span>
-          <span>Tip: Connect your Gemini API key above for bespoke regional recipes &amp; gram-by-gram macros.</span>
+          <span>Tip: Connect your Gemini API key above for live AI regional recipes &amp; macro breakdowns.</span>
         </div>
       </div>`;
   }
 
-  // ===== 8. ENGINE 05: COMMERCIAL CATERING & MENU PRICING =====
+  // ===== 8. ENGINE 05: COMMERCIAL CATERING & MENU PRICING (STREAMING) =====
   async function runCaterPricing() {
     const dish = document.getElementById('caterDish').value.trim() || 'Catering Package';
     const plates = Math.max(1, parseInt(document.getElementById('caterPlates').value, 10) || 1);
@@ -1547,22 +1631,7 @@ End with a categorized weekly shopping list.`
     const totalCost = baseCost * plates;
     const netProfit = totalQuote - totalCost;
     const foodCostPct = pricePerPlate > 0 ? ((ing / pricePerPlate) * 100).toFixed(1) : '0.0';
-
-    btn.disabled = true;
-    btn.textContent = 'Generating Quote & Proposal...';
-
-    const aiProposal = await queryGeminiAI(
-      `Write a short, polished client catering proposal and cost summary for:
-- Package: ${dish}
-- Guests/Plates: ${plates}
-- Recommended Client Price per Plate: ${sym}${pricePerPlate.toFixed(2)}
-- Total Client Invoice: ${sym}${totalQuote.toFixed(2)}
-- Event Dietary Rules / Notes: ${notes || 'Standard drop-off / buffet setup'}
-Keep it concise, professional, and ready to send to a client.`
-    );
-
-    btn.disabled = false;
-    btn.textContent = '🧾 Calculate Quote & Generate Client Proposal';
+    const hasKey = Boolean((localStorage.getItem('koraplan_gemini_key') || '').trim());
 
     out.innerHTML = `
       <div class="result-box">
@@ -1574,8 +1643,32 @@ Keep it concise, professional, and ready to send to a client.`
         <div class="swap-row"><span>Total Client Invoice (${plates} plates)</span><strong>${sym}${totalQuote.toFixed(2)}</strong></div>
         <div class="swap-row"><span>Total Production Cost (Food + Packaging + Labor)</span><span>${sym}${totalCost.toFixed(2)} (Food Cost: ${foodCostPct}%)</span></div>
         <div class="swap-row"><span>Your Net Take-Home Profit (${margin}% Margin)</span><strong style="color:var(--green); font-size:15px;">+${sym}${netProfit.toFixed(2)}</strong></div>
-        ${aiProposal.ok ? `<div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);"><div class="field-label">Client-Ready Proposal Draft</div><div class="ai-rendered">${escapeHtml(aiProposal.text)}</div></div>` : ''}
+        ${hasKey ? `<div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);"><div class="field-label">Client-Ready Proposal Draft</div><div class="ai-rendered" id="caterStreamTarget">⚡ Drafting client proposal...</div></div>` : ''}
       </div>`;
+
+    if (!hasKey) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Streaming Proposal...';
+    const target = document.getElementById('caterStreamTarget');
+
+    const aiProposal = await queryGeminiAI(
+      `Write a concise, polished client catering proposal ready to send via email/WhatsApp for:
+- Package: ${dish}
+- Guests/Plates: ${plates}
+- Recommended Client Price per Plate: ${sym}${pricePerPlate.toFixed(2)}
+- Total Client Invoice: ${sym}${totalQuote.toFixed(2)}
+- Event Dietary Rules / Notes: ${notes || 'Standard drop-off / buffet setup'}`,
+      null,
+      (partial) => { if (target) target.textContent = partial; },
+      { maxOutputTokens: 650 }
+    );
+
+    btn.disabled = false;
+    btn.textContent = '🧾 Calculate Quote & Generate Client Proposal';
+    if (!aiProposal.ok && target) {
+      target.textContent = '⚠️ ' + aiProposal.message;
+    }
   }
 
   // ===== 9. ENGINE 06: KITCHEN PREP & BATCH TIMER =====
@@ -1675,9 +1768,5 @@ Keep it concise, professional, and ready to send to a client.`
     });
   }
 </script>
-  <footer style="max-width:1400px; width:100%; margin:0 auto 24px; padding:16px 20px; border-top:1px solid #253642; color:#9CB0BC; font-size:12.5px;">
-  <h1 style="font-size:15px; color:#F1F6F8; margin-bottom:6px;">KoraPlan (Kora Plan) — Global AI Meal Planner, Recipe Rewriter &amp; Catering Pricing Studio</h1>
-  <p>KoraPlan by Kora Bora helps home cooks, nutritionists, and commercial caterers worldwide generate custom 7-day meal plans, convert recipes for vegan, halal, kosher, gluten-free, keto, and allergy-safe diets, optimize grocery budgets in USD, GHS, EUR, GBP, and NGN, and calculate profitable catering quotes.</p>
-</footer>
 </body>
 </html>
