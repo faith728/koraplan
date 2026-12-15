@@ -5,11 +5,11 @@
 <meta name="google-site-verification" content="WXQgc_L6qR3iD4Y_-zJhdrlyY4TcXi1mKblhNUzvP_w" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KoraPlan (Kora Plan) — Global AI Meal Planner, Diet Tracker, Recipe Rewriter &amp; Catering OS</title>
-<meta name="description" content="KoraPlan (Kora Plan) by Kora Bora is a global AI meal planner, daily diet & calorie tracker, precision recipe rewriter, grocery optimizer, and commercial catering pricing calculator.">
-<meta name="keywords" content="KoraPlan, Kora Plan, Kora Bora, AI meal planner, diet tracker, calorie log, recipe rewriter, grocery optimizer, catering pricing calculator">
+<meta name="description" content="KoraPlan (Kora Plan) by Kora Bora is a global AI meal planner, daily diet & calorie tracker, precision recipe rewriter, grocery optimizer, and commercial catering operating system.">
+<meta name="keywords" content="KoraPlan, Kora Plan, Kora Bora, AI meal planner, diet tracker, calorie log, recipe rewriter, grocery optimizer, catering pricing calculator, catering invoice generator">
 <link rel="canonical" href="https://faith728.github.io/koraplan/">
 <meta property="og:title" content="KoraPlan (Kora Plan) — Global AI Meal Planner, Diet Log &amp; Catering OS">
-<meta property="og:description" content="Track daily calories & macros, plan 7-day meals, rewrite recipes for any allergy or diet, optimize grocery budgets, and price catering events in any currency.">
+<meta property="og:description" content="Track daily calories & macros, plan 7-day meals, rewrite recipes for any allergy or diet, price multi-dish catering events, and generate branded client invoices.">
 <meta property="og:url" content="https://faith728.github.io/koraplan/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
@@ -19,9 +19,9 @@
   "name": "KoraPlan",
   "alternateName": "Kora Plan",
   "url": "https://faith728.github.io/koraplan/",
-  "applicationCategory": "LifestyleApplication",
+  "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web, Android, iOS",
-  "description": "Global culinary, daily diet tracking, meal planning, recipe rewriting, and commercial catering pricing web app by Kora Bora."
+  "description": "Global culinary, daily diet tracking, meal planning, recipe rewriting, and commercial catering operating system by Kora Bora."
 }
 </script>
 <link rel="manifest" href="manifest.json">
@@ -176,7 +176,7 @@
     font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: var(--ink-dim);
     text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between;
   }
-  input[type=text], input[type=number], input[type=password], input[type=date], select, textarea {
+  input[type=text], input[type=number], input[type=password], input[type=date], input[type=time], select, textarea {
     width: 100%; background: var(--bg); border: 1px solid var(--line); color: var(--ink);
     font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; padding: 10px 12px;
     border-radius: 10px; transition: border-color .15s;
@@ -246,13 +246,13 @@
     background: var(--card); border: 1px solid var(--line); color: var(--teal);
   }
 
-  /* ===== DIET TRACKING LOG METRICS & PROGRESS ===== */
+  /* ===== DIET & REVENUE METRICS ===== */
   .macro-stat-card {
     background: var(--bg); border: 1px solid var(--line); border-radius: 11px;
     padding: 12px; text-align: center;
   }
   .macro-stat-val {
-    font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 800; margin-top: 3px;
+    font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 800; margin-top: 3px;
   }
   .progress-track {
     width: 100%; height: 10px; background: var(--bg); border-radius: 99px;
@@ -263,6 +263,18 @@
     width: 0%; transition: width .25s ease;
   }
   .progress-fill.over { background: linear-gradient(90deg, var(--amber), var(--coral)); }
+
+  /* ===== MULTI-DISH LINE ITEM TABLE ===== */
+  .cost-line-row {
+    display: grid; grid-template-columns: 1fr 130px 36px; gap: 8px; margin-bottom: 8px; align-items: center;
+  }
+  .invoice-sheet {
+    background: #0F171D; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-top: 14px;
+  }
+  .invoice-header {
+    display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--line);
+    padding-bottom: 12px; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;
+  }
 
   /* ===== DEDICATED FULL-SCREEN AI CHEF WORKSPACE ===== */
   .ai-workspace-feed {
@@ -284,13 +296,13 @@
     padding: 30px 20px; text-align: center;
   }
   .locked-box h4 { font-family: 'Sora', sans-serif; font-size: 16px; margin: 8px 0 6px; }
-  .locked-box p { font-size: 13px; color: var(--ink-dim); margin-bottom: 14px; max-width: 440px; margin-inline: auto; }
+  .locked-box p { font-size: 13px; color: var(--ink-dim); margin-bottom: 14px; max-width: 480px; margin-inline: auto; }
 
   /* ===== PREP TIMER WIDGET ===== */
   .clock-digits {
-    font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 700;
-    color: var(--teal); text-align: center; padding: 18px; background: var(--bg);
-    border: 1px solid var(--line); border-radius: 12px; margin: 12px 0;
+    font-family: 'IBM Plex Mono', monospace; font-size: 40px; font-weight: 700;
+    color: var(--teal); text-align: center; padding: 14px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 12px; margin: 10px 0;
   }
 
   /* ===== RIGHT SIDEBAR: MINI AI & AUTO-SAVING VAULT ===== */
@@ -326,7 +338,14 @@
   @media print {
     body * { visibility: hidden; }
     #caterResultArea, #caterResultArea * { visibility: visible; }
-    #caterResultArea { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; }
+    #caterResultArea { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; padding: 16px; }
+    #caterResultArea .invoice-sheet, #caterResultArea .swap-row, #caterResultArea .result-box {
+      background: #fff !important; color: #000 !important; border-color: #ccc !important;
+    }
+    #caterResultArea strong, #caterResultArea span, #caterResultArea div, #caterResultArea h3, #caterResultArea h4 {
+      color: #000 !important;
+    }
+    .no-print { display: none !important; }
   }
 </style>
 </head>
@@ -348,8 +367,8 @@
     <button class="nav-tab" id="nav-dietlog" onclick="switchView('dietlog')">📊 03. Diet Log</button>
     <button class="nav-tab" id="nav-grocery" onclick="switchView('grocery')">🛒 04. Grocery Optimizer</button>
     <button class="nav-tab" id="nav-planner" onclick="switchView('planner')">📅 05. 7-Day Planner</button>
-    <button class="nav-tab" id="nav-catering" onclick="switchView('catering')">🍱 06. Caterer Pricing</button>
-    <button class="nav-tab" id="nav-timer" onclick="switchView('timer')">⏱️ 07. Prep Timer</button>
+    <button class="nav-tab" id="nav-catering" onclick="switchView('catering')">🍱 06. Caterer Pro</button>
+    <button class="nav-tab" id="nav-timer" onclick="switchView('timer')">👑 07. Kitchen VIP &amp; Timer</button>
   </div>
 
   <div class="top-actions">
@@ -364,7 +383,7 @@
     <span class="ai-status-pill" id="aiKeyPill" onclick="openModal('apiModal')">🔑 Connect Gemini Key</span>
     <span class="tier-badge" id="tierBadge" onclick="openModal('upgradeModal')">Starter Plan</span>
     <button class="upgrade-pill-btn" onclick="openModal('upgradeModal')">⚡ Upgrade</button>
-    <button class="profile-btn" id="profileAvatarBtn" onclick="openModal('profileModal')">C</button>
+    <button class="profile-btn" id="profileAvatarBtn" onclick="openModal('profileModal')" title="Chef & Business Invoice Profile">C</button>
   </div>
 </header>
 
@@ -492,7 +511,6 @@
           </div>
         </div>
 
-        <!-- Daily Target & Macro Progress Summary -->
         <div class="grid-4" style="margin-bottom:8px;">
           <div class="macro-stat-card">
             <div style="font-size:11px; color:var(--ink-dim); font-weight:700;">CALORIES</div>
@@ -521,7 +539,6 @@
         </div>
         <div class="progress-track"><div class="progress-fill" id="dietProgressBar"></div></div>
 
-        <!-- Fast AI Natural-Language Food Logger -->
         <div style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px;">
           <div class="grid-3" style="margin-bottom:10px;">
             <div>
@@ -557,7 +574,6 @@
 
         <div id="dietCoachResult"></div>
 
-        <!-- Logged Meals List -->
         <div class="field-label">
           <span>Logged Meals for Selected Date</span>
           <button style="background:none; border:none; color:var(--teal); font-size:11px; font-weight:700; cursor:pointer;" onclick="saveDietDayToVault()">+ Save Day Summary to Vault</button>
@@ -612,7 +628,7 @@
           <div style="font-size:28px;">🔒</div>
           <h4>Unlock Global Grocery &amp; Sourcing Optimizer</h4>
           <p>Analyze any shopping list for your region, allergies, and budget, eliminate duplicate ingredients, and find high-value whole-food swaps.</p>
-          <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock Home Cook Pass — GHS 49 (One-Time 30-Day Pass)</button>
+          <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock Home Cook Pass — GHS 49 (30-Day Pass)</button>
         </div>
       </div>
     </div>
@@ -670,69 +686,168 @@
           <div style="font-size:28px;">🔒</div>
           <h4>Unlock 7-Day Global Meal &amp; Macro Planner</h4>
           <p>Generate customized Monday–Sunday meal plans strictly filtered for your diet, allergies, calorie target, and weekly budget.</p>
-          <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock Home Cook Pass — GHS 49 (One-Time 30-Day Pass)</button>
+          <button class="btn btn-teal" onclick="openModal('upgradeModal')">Unlock Home Cook Pass — GHS 49 (30-Day Pass)</button>
         </div>
       </div>
     </div>
 
-    <!-- ENGINE 06: COMMERCIAL CATERING & MENU PRICING ENGINE -->
+    <!-- ENGINE 06: CATERER PRO OPERATING SYSTEM (MULTI-DISH COSTING, 70/30 INVOICE & BULK MARKET SCALER) -->
     <div class="view-section" id="view-catering">
       <div class="panel-card">
         <div class="panel-header">
-          <div class="panel-title">🍱 06. Commercial Catering &amp; Menu Pricing Engine <span class="pill-tag biz">Caterer Pro • GHS 250</span></div>
+          <div>
+            <div class="panel-title">🍱 06. Caterer Pro — Multi-Dish Costing, Invoicing &amp; Bulk Market Scaler <span class="pill-tag biz">Caterer Pro • GHS 250</span></div>
+            <p style="font-size:12.5px; color:var(--ink-dim); margin-top:4px;">
+              Build multi-dish event quotes, generate branded invoices with automatic 70% deposit / 30% balance math, and scale bulk market shopping lists.
+            </p>
+          </div>
+          <button class="btn btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="openModal('profileModal')">🏢 Set Business &amp; MoMo Details</button>
         </div>
 
         <div id="caterUnlocked">
           <div class="grid-3" style="margin-bottom:12px;">
             <div>
-              <div class="field-label">Event / Menu Package Name</div>
-              <input type="text" id="caterDish" value="Wedding / Event Buffet (Jollof, Grilled Chicken & Sides)">
+              <div class="field-label">Client / Event Name</div>
+              <input type="text" id="caterClientName" value="Mensah Wedding Reception">
+            </div>
+            <div>
+              <div class="field-label">Event Date</div>
+              <input type="date" id="caterEventDate">
             </div>
             <div>
               <div class="field-label">Guest / Plate Count</div>
-              <input type="number" id="caterPlates" min="1" value="80">
-            </div>
-            <div>
-              <div class="field-label">Target Profit Margin (%)</div>
-              <input type="number" id="caterMargin" min="5" max="85" value="38">
-            </div>
-            <div>
-              <div class="field-label">Ingredient Cost / Plate (<span class="curr-sym">₵</span>)</div>
-              <input type="number" id="caterIng" min="0" step="0.5" value="45">
-            </div>
-            <div>
-              <div class="field-label">Takeaway Packs, Gas/Charcoal &amp; Delivery / Plate (<span class="curr-sym">₵</span>)</div>
-              <input type="number" id="caterOverhead" min="0" step="0.5" value="12">
-            </div>
-            <div>
-              <div class="field-label">Kitchen Staff &amp; Server Labor / Plate (<span class="curr-sym">₵</span>)</div>
-              <input type="number" id="caterLabor" min="0" step="0.5" value="15">
+              <input type="number" id="caterPlates" min="1" value="100">
             </div>
           </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <div class="field-label">Menu Package Title</div>
+              <input type="text" id="caterDish" value="Royal Event Buffet (Jollof, Grilled Chicken, Kelewele & Coleslaw)">
+            </div>
+            <div class="grid-2">
+              <div>
+                <div class="field-label">Target Profit Margin (%)</div>
+                <input type="number" id="caterMargin" min="5" max="85" value="38">
+              </div>
+              <div>
+                <div class="field-label">Deposit Split (%)</div>
+                <input type="number" id="caterDepositPct" min="10" max="100" value="70">
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Dish & Overhead Line-Item Builder -->
+          <div style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px;">
+            <div class="field-label">
+              <span>Per-Plate Cost Breakdown (Add Every Dish, Pack, Gas &amp; Staff Line)</span>
+              <span style="color:var(--teal);">Cost / Plate (<span class="curr-sym">₵</span>)</span>
+            </div>
+            <div id="caterLineItemsContainer"></div>
+            <button class="btn btn-ghost" style="padding:6px 12px; font-size:12px; margin-top:4px;" onclick="addCaterLineItem('', 0)">+ Add Dish / Overhead Line</button>
+          </div>
+
           <div style="margin-bottom:12px;">
-            <div class="field-label">Event Dietary Rules / Proposal Details (Optional)</div>
-            <input type="text" id="caterNotes" placeholder="e.g. Nut-free kitchen, includes chafing dishes, 2 servers, 15 vegetarian packs">
+            <div class="field-label">Event Dietary Rules, Delivery Location &amp; Terms</div>
+            <input type="text" id="caterNotes" placeholder="e.g. Delivery to East Legon, includes chafing dishes, 2 servers, 15 vegetarian packs">
           </div>
-          <button class="btn btn-amber" id="caterRunBtn" style="width:100%;" onclick="runCaterPricing()">🧾 Calculate Quote &amp; Generate Client Proposal</button>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-amber" style="flex:1;" id="caterRunBtn" onclick="runCaterPricing()">🧾 Generate Branded Invoice &amp; Profit Math</button>
+            <button class="btn btn-teal" style="flex:1;" id="caterMarketBtn" onclick="runCaterBulkMarketScaler()">🛒 Generate Bulk Market Shopping List</button>
+          </div>
+
           <div id="caterResultArea"></div>
+          <div id="caterMarketArea"></div>
         </div>
 
         <div id="caterLocked" class="locked-box" style="display:none;">
           <div style="font-size:28px;">🔒</div>
-          <h4>Unlock Commercial Catering &amp; Menu Pricing Engine</h4>
-          <p>Never lose money forgetting gas/charcoal, takeaway packs, or delivery. Calculate true food cost percentage, net profit, and generate printable client quotes.</p>
+          <h4>Unlock Caterer Pro Commercial Operating System</h4>
+          <p>Stop losing profit on forgotten charcoal, gas, takeaway packs, and transport. Build multi-dish event quotes, generate branded invoices with 70% deposit / 30% balance math, and auto-scale bulk market shopping lists for 20–500+ guests.</p>
           <button class="btn btn-amber" onclick="openModal('upgradeModal')">Unlock Caterer Pro Pass — GHS 250</button>
         </div>
       </div>
     </div>
 
-    <!-- ENGINE 07: KITCHEN PREP & BATCH EXECUTION TIMER (FREE FOR ALL USERS) -->
+    <!-- ENGINE 07: KITCHEN VIP SUITE (EVENT PIPELINE CRM, RUN-OF-SHOW TIMELINE & PREP TIMER) -->
     <div class="view-section" id="view-timer">
+      <!-- VIP Commercial Section -->
       <div class="panel-card">
         <div class="panel-header">
-          <div class="panel-title">⏱️ 07. Kitchen Prep &amp; Batch Timer Studio <span class="pill-tag free">Starter Free</span></div>
+          <div>
+            <div class="panel-title">👑 07A. Kitchen VIP — Event Profit Pipeline &amp; Production Timeline <span class="pill-tag exec">Kitchen VIP • GHS 500</span></div>
+            <p style="font-size:12.5px; color:var(--ink-dim); margin-top:4px;">
+              Track all booked catering orders, deposits collected, balances owed, and net monthly profits—plus generate backward-scheduled kitchen prep timelines.
+            </p>
+          </div>
         </div>
 
+        <div id="vipUnlocked">
+          <!-- Pipeline Revenue & Profit KPIs -->
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="macro-stat-card">
+              <div style="font-size:11px; color:var(--ink-dim); font-weight:700;">BOOKED REVENUE</div>
+              <div class="macro-stat-val" style="color:var(--teal);"><span class="curr-sym">₵</span><span id="crmTotalRev">0</span></div>
+            </div>
+            <div class="macro-stat-card">
+              <div style="font-size:11px; color:var(--ink-dim); font-weight:700;">DEPOSITS COLLECTED</div>
+              <div class="macro-stat-val" style="color:var(--green);"><span class="curr-sym">₵</span><span id="crmTotalPaid">0</span></div>
+            </div>
+            <div class="macro-stat-card">
+              <div style="font-size:11px; color:var(--ink-dim); font-weight:700;">BALANCE OWED</div>
+              <div class="macro-stat-val" style="color:var(--amber);"><span class="curr-sym">₵</span><span id="crmTotalOwed">0</span></div>
+            </div>
+            <div class="macro-stat-card">
+              <div style="font-size:11px; color:var(--ink-dim); font-weight:700;">NET TAKE-HOME PROFIT</div>
+              <div class="macro-stat-val" style="color:#C4B5FD;"><span class="curr-sym">₵</span><span id="crmTotalProfit">0</span></div>
+            </div>
+          </div>
+
+          <!-- Add Event to Pipeline -->
+          <div style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px;">
+            <div class="field-label">Log Booked Catering Order into Pipeline</div>
+            <div class="grid-3" style="margin-bottom:8px;">
+              <input type="text" id="crmClient" placeholder="Client & Event Name">
+              <input type="date" id="crmDate">
+              <input type="number" id="crmGuests" placeholder="Guests (e.g. 100)">
+            </div>
+            <div class="grid-3" style="margin-bottom:10px;">
+              <input type="number" id="crmQuote" placeholder="Total Quote Amount">
+              <input type="number" id="crmPaid" placeholder="Deposit Paid So Far">
+              <input type="number" id="crmProfit" placeholder="Estimated Net Profit">
+            </div>
+            <button class="btn btn-purple" onclick="addCrmEvent()">+ Add Order to Event Pipeline</button>
+          </div>
+
+          <div id="crmEventsList" style="margin-bottom:18px;"></div>
+
+          <!-- Backward-Scheduled Kitchen Run-of-Show Generator -->
+          <div style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:12px; padding:14px;">
+            <div class="field-label">⏱️ AI Kitchen Production &amp; Staff Dispatch Timeline Generator</div>
+            <div class="grid-3" style="margin-bottom:10px;">
+              <input type="text" id="rosMenu" placeholder="Menu (e.g. 150-guest Jollof & Chicken Buffet)">
+              <input type="time" id="rosDeliveryTime" value="13:00" title="Event Service / Delivery Time">
+              <input type="number" id="rosStaffCount" value="3" min="1" placeholder="Kitchen Staff Count">
+            </div>
+            <button class="btn btn-teal" id="rosRunBtn" onclick="generateKitchenTimeline()">📋 Build Backward-Scheduled Prep Timeline</button>
+            <div id="rosResultArea"></div>
+          </div>
+        </div>
+
+        <div id="vipLocked" class="locked-box" style="display:none;">
+          <div style="font-size:28px;">👑</div>
+          <h4>Unlock Kitchen VIP Commercial Command Center</h4>
+          <p>Manage your entire catering order pipeline (deposits paid vs. balances owed, net monthly profits), generate backward-scheduled kitchen prep &amp; staff timelines for big events, and get a 1-on-1 menu costing audit.</p>
+          <button class="btn btn-purple" onclick="openModal('upgradeModal')">Unlock Kitchen VIP — GHS 500</button>
+        </div>
+      </div>
+
+      <!-- Free Prep Timer Tool Below -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">⏱️ 07B. Kitchen Prep &amp; Batch Execution Timer <span class="pill-tag free">Starter Free</span></div>
+        </div>
         <div class="grid-2">
           <div>
             <div class="field-label">Prep Stage / Recipe Task</div>
@@ -761,7 +876,7 @@
           </div>
           <div>
             <div class="field-label">Completed Kitchen Batch Log</div>
-            <div class="result-box" style="margin-top:0; min-height:240px;" id="timerBatchLog">
+            <div class="result-box" style="margin-top:0; min-height:220px;" id="timerBatchLog">
               <p style="font-size:13px; color:var(--ink-dim);">No completed batches logged yet. Start a prep timer to track kitchen execution.</p>
             </div>
           </div>
@@ -796,7 +911,7 @@
         <span style="font-size:11.5px; color:var(--ink-faint);" id="noteWordCount">0 words</span>
         <div style="display:flex; gap:5px; flex-wrap:wrap;">
           <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="copyNotebook()" title="Copy notes">📋 Copy</button>
-          <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="exportVaultBackup()" title="Download full backup of notes, diet logs & settings">⬇ Backup</button>
+          <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="exportVaultBackup()" title="Download full backup of notes, diet logs, catering CRM & settings">⬇ Backup</button>
           <button class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="document.getElementById('vaultRestoreInput').click()" title="Restore from backup file">⬆ Restore</button>
           <input type="file" id="vaultRestoreInput" accept=".json" style="display:none;" onchange="importVaultBackup(event)">
         </div>
@@ -807,11 +922,11 @@
 
 <!-- ===== SEO & BRAND FOOTER ===== -->
 <footer style="max-width:1400px; width:100%; margin:0 auto 24px; padding:16px 20px; border-top:1px solid #253642; color:#9CB0BC; font-size:12.5px;">
-  <h1 style="font-size:15px; color:#F1F6F8; margin-bottom:6px;">KoraPlan (Kora Plan) — Global AI Meal Planner, Daily Diet Log, Recipe Rewriter &amp; Catering Pricing Studio</h1>
-  <p>KoraPlan by Kora Bora helps home cooks, nutritionists, and commercial caterers worldwide track daily calories &amp; macros, generate custom 7-day meal plans, convert recipes for vegan, halal, kosher, gluten-free, keto, and allergy-safe diets, optimize grocery budgets in GHS, USD, EUR, GBP, and NGN, and calculate profitable catering quotes.</p>
+  <h1 style="font-size:15px; color:#F1F6F8; margin-bottom:6px;">KoraPlan (Kora Plan) — Global AI Meal Planner, Daily Diet Log, Recipe Rewriter &amp; Commercial Catering OS</h1>
+  <p>KoraPlan by Kora Bora helps home cooks, nutritionists, and commercial caterers worldwide track daily calories &amp; macros, generate custom 7-day meal plans, convert recipes for vegan, halal, kosher, gluten-free, keto, and allergy-safe diets, price multi-dish catering events, scale bulk market shopping lists, and generate branded client invoices.</p>
 </footer>
 
-<!-- ===== UPGRADE MODAL (RE-BALANCED FOR HOME COOKS & CATERERS) ===== -->
+<!-- ===== UPGRADE MODAL ===== -->
 <div class="modal-backdrop" id="upgradeModal">
   <div class="modal-panel">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -854,9 +969,9 @@
         <div class="display" style="font-size:24px; font-weight:800;">GHS 250 <span style="font-size:12px; color:var(--ink-dim);">/30-day pass</span></div>
         <ul>
           <li>✅ Everything in Home Cook Pass</li>
-          <li>✅ Commercial Catering Pricing Engine</li>
-          <li>✅ Printable / Save-as-PDF Client Quotes</li>
-          <li>✅ Full Overhead, Gas &amp; Labor Costing</li>
+          <li>✅ Multi-Dish Event Costing Sheet</li>
+          <li>✅ Branded Invoices + 70% / 30% Deposit Split</li>
+          <li>✅ Bulk Market Shopping List Scaler (20–500+ guests)</li>
         </ul>
         <a class="btn btn-amber" id="selarBizBtn" href="https://selar.com/0otfvt170w" target="_blank" rel="noopener">Unlock Caterer Pro — GHS 250</a>
       </div>
@@ -864,11 +979,12 @@
       <div class="plan-box vip">
         <span class="pill-tag exec" style="width:fit-content;">Commercial VIP 👑</span>
         <strong class="display">Kitchen VIP</strong>
-        <div class="display" style="font-size:24px; font-weight:800;">GHS 500 <span style="font-size:12px; color:var(--ink-dim);">/pass</span></div>
+        <div class="display" style="font-size:24px; font-weight:800;">GHS 500 <span style="font-size:12px; color:var(--ink-dim);">/lifetime pass</span></div>
         <ul>
           <li>✅ Everything in Caterer Pro</li>
+          <li>✅ Catering Order &amp; Profit Pipeline CRM</li>
+          <li>✅ Backward-Scheduled Kitchen Prep Timelines</li>
           <li>✅ 1-on-1 Menu Costing &amp; Margin Audit</li>
-          <li>✅ Priority WhatsApp / Direct Support</li>
         </ul>
         <a class="btn btn-purple" id="selarExecBtn" href="https://selar.com/6771k99nb9" target="_blank" rel="noopener">Unlock Kitchen VIP — GHS 500</a>
       </div>
@@ -899,16 +1015,23 @@
   </div>
 </div>
 
-<!-- ===== CHEF PROFILE MODAL ===== -->
+<!-- ===== CHEF & BUSINESS INVOICE PROFILE MODAL ===== -->
 <div class="modal-backdrop" id="profileModal">
   <div class="modal-panel narrow">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3 class="display">👨‍🍳 Chef &amp; Kitchen Profile</h3>
+      <h3 class="display">🏢 Chef &amp; Catering Business Profile</h3>
       <button class="btn btn-ghost" onclick="closeModal('profileModal')">✕</button>
     </div>
+    <p style="font-size:12.5px; color:var(--ink-dim); margin-bottom:12px;">
+      These details automatically appear on your printable client catering invoices.
+    </p>
     <div class="field-label">Chef / Catering Business Name</div>
-    <input type="text" id="chefNameInput" placeholder="e.g. Chef Faith • Kora Bora Kitchen" style="margin-bottom:12px;">
-    <button class="btn btn-teal" style="width:100%; margin-bottom:14px;" onclick="saveChefProfile()">Save Profile</button>
+    <input type="text" id="chefNameInput" placeholder="e.g. Kora Bora Catering & Events" style="margin-bottom:10px;">
+    <div class="field-label">Business Phone / WhatsApp</div>
+    <input type="text" id="bizPhoneInput" placeholder="e.g. +233 24 000 0000" style="margin-bottom:10px;">
+    <div class="field-label">MoMo / Bank Payment Details (Printed on Invoices)</div>
+    <input type="text" id="bizPaymentInput" placeholder="e.g. MTN MoMo: 024-000-0000 (Kora Bora Kitchen)" style="margin-bottom:12px;">
+    <button class="btn btn-teal" style="width:100%; margin-bottom:14px;" onclick="saveChefProfile()">Save Business Profile</button>
     <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
       <div>Active Plan: <strong id="profileTierLabel">Starter</strong></div>
     </div>
@@ -973,6 +1096,9 @@
 
     document.getElementById('caterUnlocked').style.display = hasAccess('business') ? 'block' : 'none';
     document.getElementById('caterLocked').style.display = hasAccess('business') ? 'none' : 'block';
+
+    document.getElementById('vipUnlocked').style.display = hasAccess('executive') ? 'block' : 'none';
+    document.getElementById('vipLocked').style.display = hasAccess('executive') ? 'none' : 'block';
 
     if (hasAccess('home')) document.getElementById('selarHomeBtn').textContent = '✓ Unlocked';
     if (hasAccess('business')) document.getElementById('selarBizBtn').textContent = '✓ Unlocked';
@@ -2028,69 +2154,358 @@ STRICT PARAMETERS (100% MANDATORY):
       </div>`;
   }
 
-  // ===== 10. ENGINE 06: COMMERCIAL CATERING & MENU PRICING + PRINTABLE PDF =====
+  // ===== 10. ENGINE 06: CATERER PRO (MULTI-DISH COSTING, 70/30 INVOICE & BULK MARKET SCALER) =====
+  const DEFAULT_CATER_LINES = [
+    { name: 'Main Dish (Assorted Jollof & Fried Rice)', cost: 18 },
+    { name: 'Protein (Grilled Spicy Chicken & Fish)', cost: 24 },
+    { name: 'Sides (Coleslaw, Kelewele & Shito)', cost: 8 },
+    { name: 'Takeaway Packs, Foil, Gas/Charcoal & Transport', cost: 12 },
+    { name: 'Kitchen Prep & Event Server Labor', cost: 13 }
+  ];
+
+  function initCaterLineItems() {
+    const container = document.getElementById('caterLineItemsContainer');
+    if (!container || container.children.length > 0) return;
+    DEFAULT_CATER_LINES.forEach(item => addCaterLineItem(item.name, item.cost));
+  }
+
+  function addCaterLineItem(name = '', cost = 0) {
+    const container = document.getElementById('caterLineItemsContainer');
+    const row = document.createElement('div');
+    row.className = 'cost-line-row';
+    row.innerHTML = `
+      <input type="text" class="cater-item-name" placeholder="Dish or expense item (e.g. Jollof Rice, Gas, Packs)" value="${escapeHtml(name)}">
+      <input type="number" class="cater-item-cost" min="0" step="0.5" placeholder="Cost/plate" value="${cost}">
+      <button class="btn btn-ghost" style="padding:8px; color:var(--coral);" onclick="this.parentElement.remove()" title="Remove line">✕</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function getCaterLineItems() {
+    const rows = document.querySelectorAll('#caterLineItemsContainer .cost-line-row');
+    const items = [];
+    rows.forEach(r => {
+      const name = r.querySelector('.cater-item-name').value.trim();
+      const cost = parseFloat(r.querySelector('.cater-item-cost').value) || 0;
+      if (name || cost > 0) {
+        items.push({ name: name || 'Menu / Overhead Item', cost });
+      }
+    });
+    return items;
+  }
+
   async function runCaterPricing() {
-    const dish = document.getElementById('caterDish').value.trim() || 'Catering Package';
+    const clientName = document.getElementById('caterClientName').value.trim() || 'Valued Client';
+    const eventDateInput = document.getElementById('caterEventDate');
+    if (!eventDateInput.value) eventDateInput.value = getTodayISO();
+    const eventDate = eventDateInput.value;
+    const dish = document.getElementById('caterDish').value.trim() || 'Catering Buffet Package';
     const plates = Math.max(1, parseInt(document.getElementById('caterPlates').value, 10) || 1);
-    const ing = parseFloat(document.getElementById('caterIng').value) || 0;
-    const overhead = parseFloat(document.getElementById('caterOverhead').value) || 0;
-    const labor = parseFloat(document.getElementById('caterLabor').value) || 0;
-    const margin = Math.min(85, Math.max(5, parseFloat(document.getElementById('caterMargin').value) || 35));
+    const margin = Math.min(85, Math.max(5, parseFloat(document.getElementById('caterMargin').value) || 38));
+    const depositPct = Math.min(100, Math.max(10, parseFloat(document.getElementById('caterDepositPct').value) || 70));
     const notes = document.getElementById('caterNotes').value.trim();
     const sym = getCurrencySymbol();
     const out = document.getElementById('caterResultArea');
     const btn = document.getElementById('caterRunBtn');
 
-    const baseCost = ing + overhead + labor;
-    const pricePerPlate = baseCost / (1 - margin / 100);
+    const lineItems = getCaterLineItems();
+    const baseCostPerPlate = lineItems.reduce((sum, it) => sum + it.cost, 0);
+    const pricePerPlate = baseCostPerPlate / (1 - margin / 100);
     const totalQuote = pricePerPlate * plates;
-    const totalCost = baseCost * plates;
-    const netProfit = totalQuote - totalCost;
-    const foodCostPct = pricePerPlate > 0 ? ((ing / pricePerPlate) * 100).toFixed(1) : '0.0';
+    const totalProductionCost = baseCostPerPlate * plates;
+    const netProfit = totalQuote - totalProductionCost;
+    const depositDue = totalQuote * (depositPct / 100);
+    const balanceDue = totalQuote - depositDue;
+
+    const bizName = localStorage.getItem('koraplan_chef_name') || 'KoraPlan Catering Studio';
+    const bizPhone = localStorage.getItem('koraplan_biz_phone') || '';
+    const bizPay = localStorage.getItem('koraplan_biz_payment') || 'Mobile Money / Bank Transfer upon Mobilization';
+    const invNumber = 'KP-' + String(Date.now()).slice(-6);
+
     const hasKey = Boolean((localStorage.getItem('koraplan_gemini_key') || '').trim());
 
+    const lineBreakdownHtml = lineItems.map(it => `
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; padding:4px 0; border-bottom:1px dashed var(--line);">
+        <span>${escapeHtml(it.name)}</span>
+        <span>${sym}${it.cost.toFixed(2)} / plate (${sym}${(it.cost * plates).toFixed(2)} total)</span>
+      </div>
+    `).join('');
+
     out.innerHTML = `
-      <div class="result-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-          <strong>🧾 Commercial Quote: ${escapeHtml(dish)} (${plates} Guests)</strong>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="window.print()">🖨️ Print / Save PDF</button>
-            <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Catering Quote: ${escapeHtml(dish)}', 'caterResultArea')">+ Save to Vault</button>
+      <div class="invoice-sheet">
+        <div class="invoice-header">
+          <div>
+            <div style="font-size:11px; color:var(--teal); font-weight:800; letter-spacing:0.06em;">OFFICIAL CATERING QUOTATION &amp; INVOICE</div>
+            <h3 class="display" style="font-size:18px; margin-top:2px;">${escapeHtml(bizName)}</h3>
+            ${bizPhone ? `<div style="font-size:12px; color:var(--ink-dim);">Tel / WhatsApp: ${escapeHtml(bizPhone)}</div>` : ''}
+          </div>
+          <div style="text-align:right; font-size:12.5px;">
+            <div><strong>Invoice #:</strong> ${invNumber}</div>
+            <div><strong>Client:</strong> ${escapeHtml(clientName)}</div>
+            <div><strong>Event Date:</strong> ${escapeHtml(eventDate)} • <strong>Guests:</strong> ${plates}</div>
           </div>
         </div>
-        <div class="swap-row"><span>Client Price / Plate</span><strong style="color:var(--teal); font-size:15px;">${sym}${pricePerPlate.toFixed(2)}</strong></div>
-        <div class="swap-row"><span>Total Client Invoice (${plates} plates)</span><strong>${sym}${totalQuote.toFixed(2)}</strong></div>
-        <div class="swap-row"><span>Total Production Cost (Food + Gas/Packaging + Labor)</span><span>${sym}${totalCost.toFixed(2)} (Food Cost: ${foodCostPct}%)</span></div>
-        <div class="swap-row"><span>Your Net Take-Home Profit (${margin}% Margin)</span><strong style="color:var(--green); font-size:15px;">+${sym}${netProfit.toFixed(2)}</strong></div>
-        ${hasKey ? `<div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);"><div class="field-label">Client-Ready Proposal Draft</div><div class="ai-rendered" id="caterStreamTarget">⚡ Drafting client proposal...</div></div>` : ''}
+
+        <div style="margin-bottom:12px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:6px;">Package: ${escapeHtml(dish)}</div>
+          <div class="swap-row"><span>Client Rate per Guest / Plate</span><strong style="color:var(--teal); font-size:15px;">${sym}${pricePerPlate.toFixed(2)}</strong></div>
+          <div class="swap-row"><span>Total Event Invoice (${plates} Guests)</span><strong style="font-size:16px;">${sym}${totalQuote.toFixed(2)}</strong></div>
+          <div class="swap-row" style="border:1px solid rgba(245,158,11,0.35);">
+            <span><strong>${depositPct}% Mobilization Deposit Due Now</strong></span>
+            <strong style="color:var(--amber); font-size:15px;">${sym}${depositDue.toFixed(2)}</strong>
+          </div>
+          <div class="swap-row">
+            <span>Remaining ${100 - depositPct}% Balance Due on Event Day</span>
+            <strong>${sym}${balanceDue.toFixed(2)}</strong>
+          </div>
+        </div>
+
+        <div class="no-print" style="background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:11px; font-weight:800; color:var(--ink-dim); text-transform:uppercase; margin-bottom:6px;">Internal Kitchen Cost &amp; Profit Audit (Hidden when printing)</div>
+          ${lineBreakdownHtml}
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:8px; font-weight:700;">
+            <span>Total Production Cost: ${sym}${totalProductionCost.toFixed(2)}</span>
+            <span style="color:var(--green);">Your Net Take-Home Profit (${margin}%): +${sym}${netProfit.toFixed(2)}</span>
+          </div>
+        </div>
+
+        <div style="font-size:12px; color:var(--ink-dim); background:var(--bg); padding:10px 12px; border-radius:8px; border:1px solid var(--line); margin-bottom:12px;">
+          <strong style="color:var(--ink);">Payment Instructions:</strong> ${escapeHtml(bizPay)}<br>
+          ${notes ? `<strong style="color:var(--ink);">Event Notes:</strong> ${escapeHtml(notes)}` : ''}
+        </div>
+
+        ${hasKey ? `<div style="margin-bottom:12px;"><div class="field-label">Client Cover Message (Copy &amp; Send on WhatsApp)</div><div class="ai-rendered" id="caterStreamTarget">⚡ Writing client cover note...</div></div>` : ''}
+
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-teal" onclick="window.print()">🖨️ Print / Save Client Invoice PDF</button>
+          <button class="btn btn-ghost" onclick="saveTextToVault('Invoice ${invNumber} - ${escapeHtml(clientName)}', 'caterResultArea')">+ Save to Vault</button>
+          <button class="btn btn-purple" onclick="pushQuoteToCrm('${escapeHtml(clientName)}', '${escapeHtml(eventDate)}', ${plates}, ${totalQuote.toFixed(2)}, ${depositDue.toFixed(2)}, ${netProfit.toFixed(2)})">📊 Track in VIP Pipeline</button>
+        </div>
       </div>`;
 
     if (!hasKey) return;
 
     btn.disabled = true;
-    btn.textContent = 'Streaming Proposal...';
+    btn.textContent = 'Streaming Invoice...';
     const target = document.getElementById('caterStreamTarget');
 
-    const aiProposal = await queryGeminiAI(
-      `Write a concise, polished client catering proposal ready to send via WhatsApp or email for:
-- Package: ${dish}
-- Guests/Plates: ${plates}
-- Recommended Client Price per Plate: ${sym}${pricePerPlate.toFixed(2)}
-- Total Client Invoice: ${sym}${totalQuote.toFixed(2)}
-- Event Dietary Rules / Notes: ${notes || 'Standard drop-off / buffet setup'}`,
+    await queryGeminiAI(
+      `Write a brief, warm, professional WhatsApp/email message from "${bizName}" to "${clientName}" presenting their catering quote for ${plates} guests (${dish}) totaling ${sym}${totalQuote.toFixed(2)}, noting the ${depositPct}% mobilization deposit of ${sym}${depositDue.toFixed(2)} to lock in the event date (${eventDate}). Keep it under 90 words.`,
       null,
       (partial) => { if (target) target.innerHTML = renderAiMarkdown(partial); },
-      { maxOutputTokens: 650 }
+      { maxOutputTokens: 260 }
     );
 
     btn.disabled = false;
-    btn.textContent = '🧾 Calculate Quote & Generate Client Proposal';
-    if (!aiProposal.ok && target) {
-      target.textContent = '⚠️ ' + aiProposal.message;
+    btn.textContent = '🧾 Generate Branded Invoice & Profit Math';
+  }
+
+  async function runCaterBulkMarketScaler() {
+    const dish = document.getElementById('caterDish').value.trim() || 'Catering Buffet';
+    const plates = Math.max(1, parseInt(document.getElementById('caterPlates').value, 10) || 100);
+    const lineItems = getCaterLineItems().map(i => i.name).join(', ');
+    const notes = document.getElementById('caterNotes').value.trim();
+    const sym = getCurrencySymbol();
+    const currCode = getCurrencyCode();
+    const out = document.getElementById('caterMarketArea');
+    const btn = document.getElementById('caterMarketBtn');
+    const hasKey = Boolean((localStorage.getItem('koraplan_gemini_key') || '').trim());
+
+    if (!hasKey) {
+      out.innerHTML = `<div class="result-box"><strong>🛒 Bulk Market Scaling (${plates} Guests):</strong> Connect your free Google Gemini API key in the top bar to automatically convert "${escapeHtml(dish)}" into exact bulk bags of rice, crates of eggs, gallons of oil, and kilos of protein in ${currCode}.</div>`;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Scaling Market Quantities...';
+    out.innerHTML = `
+      <div class="result-box no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="color:var(--teal);">🛒 Bulk Market Shopping List (${plates} Guests)</strong>
+          <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Bulk Market List (${plates} Guests)', 'caterMarketArea')">+ Save to Vault</button>
+        </div>
+        <div class="ai-rendered" id="marketScaleStream">⚡ Calculating bulk market quantities &amp; estimated costs...</div>
+      </div>`;
+    const target = document.getElementById('marketScaleStream');
+
+    await queryGeminiAI(
+      `You are an executive catering procurement manager. Create a practical bulk market shopping list for ${plates} guests for:
+- Menu: ${dish}
+- Line items included: ${lineItems}
+- Event notes: ${notes || 'Standard service'}
+- Currency: ${sym} (${currCode})
+
+Use bulk market units (e.g., 25kg/50kg bags of rice, gallons of cooking oil, crates of eggs, kg of chicken/fish, cartons of takeaway packs) and estimate market cost per item in ${sym}. Format cleanly with ### category headings and bullet points.`,
+      null,
+      (partial) => { target.innerHTML = renderAiMarkdown(partial); },
+      { maxOutputTokens: 1100 }
+    );
+
+    btn.disabled = false;
+    btn.textContent = '🛒 Generate Bulk Market Shopping List';
+  }
+
+  // ===== 11. ENGINE 07: KITCHEN VIP (CRM PIPELINE, RUN-OF-SHOW & PREP TIMER) =====
+  function getCrmStore() {
+    try {
+      return JSON.parse(localStorage.getItem('koraplan_crm_events') || '[]');
+    } catch (_) {
+      return [];
     }
   }
 
-  // ===== 11. ENGINE 07: KITCHEN PREP & BATCH TIMER =====
+  function saveCrmStore(list) {
+    localStorage.setItem('koraplan_crm_events', JSON.stringify(list));
+  }
+
+  function pushQuoteToCrm(client, date, guests, quote, paid, profit) {
+    if (!hasAccess('executive')) {
+      return openModal('upgradeModal');
+    }
+    const list = getCrmStore();
+    list.unshift({
+      id: Date.now(),
+      client,
+      date,
+      guests,
+      quote: parseFloat(quote) || 0,
+      paid: parseFloat(paid) || 0,
+      profit: parseFloat(profit) || 0
+    });
+    saveCrmStore(list);
+    renderCrmPipeline();
+    switchView('timer');
+    alert('✅ Added "' + client + '" to your Kitchen VIP Event Pipeline!');
+  }
+
+  function addCrmEvent() {
+    const client = document.getElementById('crmClient').value.trim();
+    const date = document.getElementById('crmDate').value || getTodayISO();
+    const guests = Math.max(1, parseInt(document.getElementById('crmGuests').value, 10) || 50);
+    const quote = Math.max(0, parseFloat(document.getElementById('crmQuote').value) || 0);
+    const paid = Math.max(0, parseFloat(document.getElementById('crmPaid').value) || 0);
+    const profit = Math.max(0, parseFloat(document.getElementById('crmProfit').value) || 0);
+
+    if (!client || !quote) return alert('Enter the Client/Event name and Total Quote amount.');
+
+    const list = getCrmStore();
+    list.unshift({ id: Date.now(), client, date, guests, quote, paid, profit });
+    saveCrmStore(list);
+
+    document.getElementById('crmClient').value = '';
+    document.getElementById('crmGuests').value = '';
+    document.getElementById('crmQuote').value = '';
+    document.getElementById('crmPaid').value = '';
+    document.getElementById('crmProfit').value = '';
+    renderCrmPipeline();
+  }
+
+  function markCrmPaidFull(id) {
+    const list = getCrmStore();
+    const item = list.find(e => e.id === id);
+    if (item) {
+      item.paid = item.quote;
+      saveCrmStore(list);
+      renderCrmPipeline();
+    }
+  }
+
+  function deleteCrmEvent(id) {
+    const list = getCrmStore().filter(e => e.id !== id);
+    saveCrmStore(list);
+    renderCrmPipeline();
+  }
+
+  function renderCrmPipeline() {
+    const list = getCrmStore();
+    const sym = getCurrencySymbol();
+    let rev = 0, paid = 0, profit = 0;
+
+    list.forEach(e => {
+      rev += e.quote;
+      paid += e.paid;
+      profit += e.profit;
+    });
+    const owed = Math.max(0, rev - paid);
+
+    document.getElementById('crmTotalRev').textContent = rev.toFixed(0);
+    document.getElementById('crmTotalPaid').textContent = paid.toFixed(0);
+    document.getElementById('crmTotalOwed').textContent = owed.toFixed(0);
+    document.getElementById('crmTotalProfit').textContent = profit.toFixed(0);
+
+    const container = document.getElementById('crmEventsList');
+    if (!list.length) {
+      container.innerHTML = `<div style="font-size:12.5px; color:var(--ink-dim); text-align:center; padding:12px; border:1px dashed var(--line); border-radius:10px;">No catering orders in your VIP pipeline yet. Log a booking above or push any quote directly from Caterer Pro.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map(e => {
+      const bal = Math.max(0, e.quote - e.paid);
+      const isSettled = bal <= 0.01;
+      return `
+        <div class="swap-row" style="flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:700;">${escapeHtml(e.client)} <span style="color:var(--teal); font-size:12px;">(${e.guests} guests • ${escapeHtml(e.date)})</span></div>
+            <div style="font-size:12px; color:var(--ink-dim);">
+              Quote: ${sym}${e.quote.toFixed(2)} • Paid: <span style="color:var(--green);">${sym}${e.paid.toFixed(2)}</span> •
+              ${isSettled ? '<strong style="color:var(--green);">✓ Settled</strong>' : `<strong style="color:var(--amber);">Balance Owed: ${sym}${bal.toFixed(2)}</strong>`} •
+              Est. Profit: <span style="color:#C4B5FD;">+${sym}${e.profit.toFixed(2)}</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            ${!isSettled ? `<button class="btn btn-ghost" style="padding:4px 9px; font-size:11px; color:var(--green);" onclick="markCrmPaidFull(${e.id})">✓ Mark Settled</button>` : ''}
+            <button class="btn btn-ghost" style="padding:4px 8px; font-size:11px; color:var(--coral);" onclick="deleteCrmEvent(${e.id})">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function generateKitchenTimeline() {
+    const menu = document.getElementById('rosMenu').value.trim() || '150-guest Wedding Buffet';
+    const time = document.getElementById('rosDeliveryTime').value || '13:00';
+    const staff = document.getElementById('rosStaffCount').value || 3;
+    const out = document.getElementById('rosResultArea');
+    const btn = document.getElementById('rosRunBtn');
+    const hasKey = Boolean((localStorage.getItem('koraplan_gemini_key') || '').trim());
+
+    if (!hasKey) {
+      out.innerHTML = `<div class="result-box">Connect your free Gemini API key in the top bar to generate backward-scheduled kitchen prep &amp; dispatch timelines.</div>`;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Building Timeline...';
+    out.innerHTML = `
+      <div class="result-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="color:var(--teal);">📋 Kitchen Run-of-Show (Dispatch for ${escapeHtml(time)})</strong>
+          <button class="btn btn-ghost" style="padding:4px 10px; font-size:11.5px;" onclick="saveTextToVault('Kitchen Timeline - ${escapeHtml(menu)}', 'rosResultArea')">+ Save to Vault</button>
+        </div>
+        <div class="ai-rendered" id="rosStreamTarget">⚡ Scheduling prep &amp; staff roles backward from ${escapeHtml(time)}...</div>
+      </div>`;
+    const target = document.getElementById('rosStreamTarget');
+
+    await queryGeminiAI(
+      `Create a crisp backward-scheduled Kitchen Production & Staff Dispatch Timeline for a catering order:
+- Menu & Guest Count: ${menu}
+- Target Delivery / Service Time: ${time}
+- Kitchen Staff Available: ${staff} people
+
+Include:
+### Day-Before Prep (Marinating & Dry Prep)
+### Event-Day Backward Timeline (Exact Clock Times leading up to ${time})
+### Staff Role Assignment (${staff} Staff)`,
+      null,
+      (partial) => { target.innerHTML = renderAiMarkdown(partial); },
+      { maxOutputTokens: 900 }
+    );
+
+    btn.disabled = false;
+    btn.textContent = '📋 Build Backward-Scheduled Prep Timeline';
+  }
+
+  // Prep Timer Logic
   let prepSeconds = 25 * 60;
   let prepTimerId = null;
 
@@ -2138,7 +2553,11 @@ STRICT PARAMETERS (100% MANDATORY):
   }
 
   function openModal(id) {
-    if (id === 'profileModal') document.getElementById('chefNameInput').value = localStorage.getItem('koraplan_chef_name') || '';
+    if (id === 'profileModal') {
+      document.getElementById('chefNameInput').value = localStorage.getItem('koraplan_chef_name') || '';
+      document.getElementById('bizPhoneInput').value = localStorage.getItem('koraplan_biz_phone') || '';
+      document.getElementById('bizPaymentInput').value = localStorage.getItem('koraplan_biz_payment') || '';
+    }
     if (id === 'apiModal') document.getElementById('geminiKeyField').value = localStorage.getItem('koraplan_gemini_key') || '';
     document.getElementById(id).classList.add('open');
   }
@@ -2146,7 +2565,11 @@ STRICT PARAMETERS (100% MANDATORY):
 
   function saveChefProfile() {
     const val = document.getElementById('chefNameInput').value.trim() || 'Chef';
+    const phone = document.getElementById('bizPhoneInput').value.trim();
+    const pay = document.getElementById('bizPaymentInput').value.trim();
     localStorage.setItem('koraplan_chef_name', val);
+    localStorage.setItem('koraplan_biz_phone', phone);
+    localStorage.setItem('koraplan_biz_payment', pay);
     syncTierState();
     closeModal('profileModal');
   }
@@ -2177,9 +2600,12 @@ STRICT PARAMETERS (100% MANDATORY):
       exportedAt: new Date().toISOString(),
       tier: currentTier,
       chefName: localStorage.getItem('koraplan_chef_name') || '',
+      bizPhone: localStorage.getItem('koraplan_biz_phone') || '',
+      bizPayment: localStorage.getItem('koraplan_biz_payment') || '',
       notebook: document.getElementById('vaultNotebook').value,
       dietGoal: localStorage.getItem('koraplan_diet_goal') || '2000',
-      dietStore: getDietStore()
+      dietStore: getDietStore(),
+      crmEvents: getCrmStore()
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -2205,14 +2631,18 @@ STRICT PARAMETERS (100% MANDATORY):
           saveDietStore(data.dietStore);
           renderDietLog();
         }
+        if (Array.isArray(data.crmEvents)) {
+          saveCrmStore(data.crmEvents);
+          renderCrmPipeline();
+        }
         if (data.dietGoal) {
           localStorage.setItem('koraplan_diet_goal', String(data.dietGoal));
           renderDietLog();
         }
-        if (data.chefName) {
-          localStorage.setItem('koraplan_chef_name', data.chefName);
-          syncTierState();
-        }
+        if (data.chefName) localStorage.setItem('koraplan_chef_name', data.chefName);
+        if (data.bizPhone) localStorage.setItem('koraplan_biz_phone', data.bizPhone);
+        if (data.bizPayment) localStorage.setItem('koraplan_biz_payment', data.bizPayment);
+        syncTierState();
         alert('✅ KoraPlan backup restored successfully!');
       } catch (_) {
         alert('Invalid backup file.');
@@ -2231,6 +2661,8 @@ STRICT PARAMETERS (100% MANDATORY):
   updateCurrencyUI();
   syncTierState();
   renderDietLog();
+  initCaterLineItems();
+  renderCrmPipeline();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
